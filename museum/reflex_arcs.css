@@ -1,0 +1,1425 @@
+/* Reflex Arcs: every style on this exhibit page.
+   Gathered on November 27, 2026 from the page's former <style> blocks, in their original order, with rules
+   for parts that no longer exist removed. Later layers override earlier ones (same as before), so to change
+   a look, find the last rule that sets it (search for the class name from the bottom up) and edit that one.
+   It loads after Bootstrap (../assets/bootstrap/bootstrap.min.css) and the brand theme (../assets/bc-bootstrap.css),
+   which supply the header, the exhibit bar, the footer, and the buttons; this file styles the exhibit itself.
+   Every number and color has a comment saying what it is: px = screen pixels, rem = multiples of 16px,
+   em = a share of the text size; colors are named from the palette in bc-bootstrap.css, section 1.
+   Kid mode: body.kid shows .t-k text and hides .t-a text. Colors follow the BrainsConnected palette; every
+   text color passes WCAG AA contrast on its ground.
+
+   Contents:
+     Layer 1: PAGE / SECTION SHELL
+     Layer 2: Reflex hub cards
+     Layer 3: Accessibility and sizing layer for exhibits (WCAG 2.1 AA)
+     Layer 4: Home page look (November 27, 2026)
+*/
+/* ==================== Layer 1 of 4: PAGE / SECTION SHELL ==================== */
+:root {
+  --white: #FFFFFF;   /* setting white: white */
+  --dark-blue: #5A5348;   /* setting dark blue: ink soft (secondary text) */
+  --purple: #8B9199;   /* setting purple: silver */
+  --black: #000;   /* setting black: black */
+  --muted: #5A5348;   /* setting muted: ink soft (secondary text) */
+  --rule: #E6D9C6;   /* setting rule: light tan line */
+  --faint: #F7F1E8;   /* setting faint: pale tan */
+  --teal: #8B9199;   /* setting teal: silver */
+}
+* {
+  box-sizing: border-box;
+  margin: 0;   /* space outside the edge: 0 on every side */
+  padding: 0;   /* space inside the edge: 0 on every side */
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+h1,
+h2,
+h3,
+h4 {
+  color: var(--charcoal);   /* text color: charcoal */
+  line-height: 1.1;   /* line spacing: 1.1 times the text size */
+  font-weight: 600;   /* semibold weight */
+}
+:focus-visible {
+  outline: 2px solid var(--purple);   /* outline: 2px solid purple */
+  outline-offset: 2px;   /* gap between the line and the element: 2px */
+}
+/* PAGE / SECTION SHELL */
+.page {
+  max-width: 1180px;   /* widest it gets: 1180px */
+  margin: 0 auto;   /* space outside the edge: 0 top and bottom, auto left and right */
+  padding: 72px 56px;   /* space inside the edge: 72px top and bottom, 56px left and right */
+  scroll-margin-top: 70px;   /* room left above it when the page scrolls to it: 70px */
+}
+.page h2.title {
+  font-size: 40px;   /* text size: 40px */
+  font-weight: 600;   /* semibold weight */
+  margin-bottom: 8px;   /* space outside, bottom: 8px */
+  max-width: 26ch;   /* widest it gets: 26ch */
+}
+.page .intro {
+  font-size: 16.5px;   /* text size: 16.5px */
+  color: var(--muted);   /* text color: muted */
+  max-width: 1000px;   /* widest it gets: 1000px */
+  line-height: 1.65;   /* line spacing: 1.65 times the text size */
+  margin-bottom: 8px;   /* space outside, bottom: 8px */
+}
+.page .intro.tight {
+  margin-bottom: 28px;   /* space outside, bottom: 28px */
+}
+.kicker {
+  font-size: 11px;   /* text size: 11px */
+  text-transform: uppercase;
+  margin-bottom: 14px;   /* space outside, bottom: 14px */
+}
+/* NAV */
+/* HERO */
+.hero-text {
+  max-width: 1180px;   /* widest it gets: 1180px */
+  margin: 0 auto;   /* space outside the edge: 0 top and bottom, auto left and right */
+  padding: 88px 56px 64px;   /* space inside the edge: 88px top, 56px left and right, 64px bottom */
+}
+.hero h1 {
+  letter-spacing: .3px;   /* space between letters: .3px */
+  margin-bottom: 20px;   /* space outside, bottom: 20px */
+  max-width: 20ch;   /* widest it gets: 20ch */
+}
+.hero .sub {
+  margin-bottom: 14px;   /* space outside, bottom: 14px */
+  max-width: 58ch;   /* widest it gets: 58ch */
+}
+.hero .byline {
+  font-size: 13px;   /* text size: 13px */
+}
+.hero-cta {
+  display: flex;
+  gap: 14px;   /* space between items: 14px */
+  flex-wrap: wrap;
+  align-items: center;
+}
+.adv-note {
+  margin-top: 22px;   /* space outside, top: 22px */
+}
+/* GRID / CARDS */
+.card {
+  padding: 24px 22px;   /* space inside the edge: 24px top and bottom, 22px left and right */
+  transition: border-color .15s,box-shadow .15s;   /* motion timing: .15s, .15s (s = seconds, ms = thousandths of a second) */
+}
+.card:hover {
+  border-color: #E6D9C6;   /* border color: light tan line */
+}
+.card h3 {
+  font-size: 21px;   /* text size: 21px */
+  font-weight: 600;   /* semibold weight */
+  margin-bottom: 9px;   /* space outside, bottom: 9px */
+  color: var(--charcoal);   /* text color: charcoal */
+}
+.card h4 {
+  font-size: 18.5px;   /* text size: 18.5px */
+  font-weight: 600;   /* semibold weight */
+  margin-bottom: 8px;   /* space outside, bottom: 8px */
+  color: var(--charcoal);   /* text color: charcoal */
+}
+.card p {
+  font-size: 14.5px;   /* text size: 14.5px */
+  color: var(--muted);   /* text color: muted */
+  margin-bottom: 12px;   /* space outside, bottom: 12px */
+  line-height: 1.6;   /* line spacing: 1.6 times the text size */
+}
+.card p:last-child {
+  margin-bottom: 0;   /* space outside, bottom: 0 */
+}
+/* KID MODE */
+.t-k {
+  display: none;
+}
+body.kid .t-k {
+  display: inline;
+}
+body.kid .t-a {
+  display: none;
+}
+.kswitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;   /* space between items: 9px */
+  border: 1.5px solid var(--charcoal);   /* line around the edge: 1.5px solid charcoal */
+  padding: 7px 14px;   /* space inside the edge: 7px top and bottom, 14px left and right */
+  background: var(--white);   /* background: white */
+  cursor: pointer;
+  font-size: 11px;   /* text size: 11px */
+  letter-spacing: 2px;   /* space between letters: 2px */
+  transition: background .15s;   /* motion timing: .15s (s = seconds, ms = thousandths of a second) */
+  flex-shrink: 0;   /* flex shrink: 0 */
+}
+.kswitch:hover {
+  background: var(--faint);   /* background: faint */
+}
+.kd {
+  width: 32px;   /* width: 32px */
+  height: 17px;   /* height: 17px */
+  border-radius: 12px;   /* corner rounding: 12px */
+  background: var(--faint);   /* background: faint */
+  border: 1px solid var(--rule);   /* line around the edge: 1px solid rule */
+  position: relative;
+  transition: background .15s,border-color .15s;   /* motion timing: .15s, .15s (s = seconds, ms = thousandths of a second) */
+  flex: none;
+}
+.kd::after {
+  content: "";
+  position: absolute;
+  top: 1.5px;   /* position: 1.5px from the top */
+  left: 2px;   /* position: 2px from the left */
+  width: 12px;   /* width: 12px */
+  height: 12px;   /* height: 12px */
+  border-radius: 50%;   /* corner rounding: a circle */
+  background: #FFFFFF;   /* background: white */
+  box-shadow: inset 0 0 0 1px #E6D9C6;   /* inner shadow 0 across, 0 down, 0 blur, 1px spread, light tan line */
+  transition: transform .18s,background .18s;   /* motion timing: .18s, .18s (s = seconds, ms = thousandths of a second) */
+}
+.kswitch[aria-checked="true"] .kd::after {
+  transform: translateX(14px);   /* moves 14px right */
+}
+.kswitch-hero {
+  padding: 11px 18px;   /* space inside the edge: 11px top and bottom, 18px left and right */
+  font-size: 12px;   /* text size: 12px */
+}
+/* INTERACTIVE STAGE */
+/* PULL QUOTE */
+/* STEPS LIST */
+.steps {
+  list-style: none;
+  margin-top: 14px;   /* space outside, top: 14px */
+}
+.steps li {
+  display: flex;
+  gap: 14px;   /* space between items: 14px */
+  padding: 14px 0;   /* space inside the edge: 14px top and bottom, 0 left and right */
+  border-bottom: 1px solid var(--rule);   /* bottom edge line: 1px solid rule */
+  font-size: 15px;   /* text size: 15px */
+  color: var(--ink);   /* text color: ink */
+  line-height: 1.55;   /* line spacing: 1.55 times the text size */
+}
+.steps li:last-child {
+  border-bottom: none;
+}
+/* CHIPS AND STATUS */
+/* FOOTER */
+.license {
+  max-width: 1180px;   /* widest it gets: 1180px */
+  margin: 36px auto 0;   /* space outside the edge: 36px top, auto left and right, 0 bottom */
+  padding-top: 22px;   /* space inside, top: 22px */
+  border-top: 1px solid #E6D9C6;   /* top edge line: 1px solid light tan line */
+  font-size: 12.5px;   /* text size: 12.5px */
+  color: #5A5348;   /* text color: ink soft (secondary text) */
+  line-height: 1.7;   /* line spacing: 1.7 times the text size */
+}
+/* REVEAL */
+.reveal {
+  opacity: 0;   /* 0% opaque */
+  transform: translateY(24px);   /* moves 24px down */
+  transition: opacity .6s ease,transform .6s ease;   /* motion timing: .6s, .6s (s = seconds, ms = thousandths of a second) */
+}
+.reveal.in {
+  opacity: 1;   /* 100% opaque */
+  transform: none;
+}
+@media (prefers-reduced-motion:reduce) {   /* applies to visitors who asked their device for less motion */
+  .reveal {
+    opacity: 1;   /* 100% opaque */
+    transform: none;
+    transition: none;
+  }
+}
+/* TWO COL */
+@media (max-width:900px) {   /* applies to windows 900px wide and narrower */
+  .hero-text {
+    padding: 56px 24px 40px;   /* space inside the edge: 56px top, 24px left and right, 40px bottom */
+  }
+  .page {
+    padding: 48px 24px;   /* space inside the edge: 48px top and bottom, 24px left and right */
+  }
+  .page h2.title {
+    font-size: 32px;   /* text size: 32px */
+  }
+}
+/* recovered diagram styles */
+/* ===== clarity layer: calm type, generous space, fewer micro labels ===== */
+body {
+  font-size: 17px;   /* text size: 17px */
+  line-height: 1.7;   /* line spacing: 1.7 times the text size */
+}
+p {
+  max-width: 68ch;   /* widest it gets: 68ch */
+}
+.adv-note {
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+  text-transform: none;
+  letter-spacing: 0;   /* space between letters: 0 */
+  font-size: 15px;   /* text size: 15px */
+  color: var(--ink-soft);   /* text color: ink soft */
+  max-width: 60ch;   /* widest it gets: 60ch */
+}
+.hero .byline {
+  margin-bottom: 26px;   /* space outside, bottom: 26px */
+}
+/* ===== Reflex scenes: routes, signal pulses, and the effect each reflex causes ===== */
+.rx-stage svg {
+  width: 100%;   /* width: 100% of the box around it */
+  height: auto;
+  display: block;
+}
+.rx-stage .rx-route {
+  opacity: .35;   /* 35% opaque */
+  transition: opacity .2s;   /* motion timing: .2s (s = seconds, ms = thousandths of a second) */
+}
+.rx-stage .rx-route.lit {
+  opacity: 1;   /* 100% opaque */
+}
+.rx-stage .rx-kick,
+.rx-stage .rx-forearm,
+.rx-stage .rx-lift,
+.rx-stage .rx-wall {
+  transition: transform .35s ease-out;   /* motion timing: .35s (s = seconds, ms = thousandths of a second) */
+}
+.rx-stage .rx-kick.on {
+  transform: rotate(-32deg);   /* turns -32deg */
+}
+.rx-stage .rx-forearm.on {
+  transform: rotate(var(--rx-rot));   /* turns var(--rx-rot */
+}
+.rx-stage .rx-lift.on {
+  transform: translateY(-44px);   /* moves 44px up */
+}
+.rx-stage .rx-lift-in {
+  transition: transform .35s ease-out;   /* motion timing: .35s (s = seconds, ms = thousandths of a second) */
+}
+.rx-stage .rx-lift-in.on {
+  transform: translateY(-37.3px);   /* moves 37.3px up */
+}
+/* same 44px lift inside the body drawing, which is scaled 1.18 */
+.rx-stage .rx-wall.on {
+  transform: translateX(4px);   /* moves 4px right */
+}
+.rx-stage .rx-pupil {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform .5s ease-out;   /* motion timing: .5s (s = seconds, ms = thousandths of a second) */
+}
+.rx-stage .rx-pupil.on {
+  transform: scale(.5);   /* scales to 50% */
+}
+.rx-stage .rx-lid {
+  transform-box: fill-box;
+  transform-origin: top;
+  transform: scaleY(0);   /* scales height to 0% */
+  transition: transform .12s ease-in;   /* motion timing: .12s (s = seconds, ms = thousandths of a second) */
+}
+.rx-stage .rx-lid.on {
+  transform: scaleY(1);   /* scales height to 100% */
+}
+.rx-stage .rx-swab,
+.rx-stage .rx-stick {
+  transition: transform .3s ease-out;   /* motion timing: .3s (s = seconds, ms = thousandths of a second) */
+  transform: translateX(-24px);   /* moves 24px left */
+}
+.rx-stage .rx-stick {
+  transform: translateX(24px);   /* moves 24px right */
+}
+.rx-stage .rx-swab.on,
+.rx-stage .rx-stick.on {
+  transform: none;
+}
+.rx-stage .rx-hammer {
+  transition: transform .15s ease-in;   /* motion timing: .15s (s = seconds, ms = thousandths of a second) */
+}
+.rx-stage .rx-hammer.on {
+  transform: rotate(-8deg);   /* turns -8deg */
+}
+.rx-stage .rx-cell.on {
+  stroke: #9A4D36;   /* line color: coral text */
+  stroke-width: 3;   /* line thickness: 3 */
+}
+.rx-stage .rx-frame.on {
+  stroke-width: 3.5;   /* line thickness: 3.5 */
+}
+.rx-stage .rx-glow {
+  opacity: 0;   /* 0% opaque */
+  transition: opacity .3s;   /* motion timing: .3s (s = seconds, ms = thousandths of a second) */
+}
+.rx-stage .rx-glow.on {
+  opacity: .75;   /* 75% opaque */
+}
+.rx-legend {
+  list-style: none;
+  padding: 0;   /* space inside the edge: 0 on every side */
+  position: static !important;
+  margin: 12px 0 0;   /* space outside the edge: 12px top, 0 left and right, 0 bottom */
+  display: flex;
+  flex-direction: column;
+  gap: 6px;   /* space between items: 6px */
+  font-size: 15px !important;   /* text size: 15px */
+  letter-spacing: 0 !important;   /* space between letters: 0 */
+  text-transform: none !important;
+  color: #2B2620 !important;   /* text color: ink (main text) */
+}
+.rx-legend .legend-dot {
+  width: 12px;   /* width: 12px */
+  height: 12px;   /* height: 12px */
+  flex: 0 0 auto;   /* how it grows and shrinks in its row: 0 0 auto */
+  box-shadow: 0 0 0 1.5px #5A5348;   /* shadow 0 across, 0 down, 0 blur, 1.5px spread, ink soft (secondary text) */
+}
+/* Under 640px the on-art labels would fall below 14px, so they hide and the list below takes over. */
+@media (prefers-reduced-motion: reduce) {   /* applies to visitors who asked their device for less motion */
+  .rx-stage * {
+    transition: none !important;
+  }
+}
+/* ===== Reflex illustration panel: caption, scene, button, and key flow top to bottom (nothing overlaps) ===== */
+.rx-illus {
+  aspect-ratio: auto;
+  overflow: visible;
+  padding: 14px 16px 16px;   /* space inside the edge: 14px top, 16px left and right, 16px bottom */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;   /* space between items: 10px */
+}
+.rx-illus .illustration-tag {
+  position: static;
+  font-size: 13px;   /* text size: 13px */
+  letter-spacing: .06em;   /* space between letters: .06em (em: a share of the text size) */
+}
+.rx-illus .illustration-controls {
+  position: static;
+  align-self: flex-start;
+}
+.rx-illus .trigger-btn {
+  font-size: 15px;   /* text size: 15px */
+  letter-spacing: .04em;   /* space between letters: .04em (em: a share of the text size) */
+  padding: 12px 20px;   /* space inside the edge: 12px top and bottom, 20px left and right */
+}
+.rx-illus .illustration-controls {
+  order: 2;   /* order: 2 */
+}
+.rx-illus .rx-legend {
+  list-style: none;
+  padding: 0;   /* space inside the edge: 0 on every side */
+  order: 3;   /* order: 3 */
+}
+/* The scene runs full width above the text, so its labels stay large enough to read. */
+/* When the scene is drawn under 600px wide, its labels would fall below 14px: hide them and list them in the key. */
+.rx-stage.rx-narrow .rx-text {
+  display: none;
+}
+.rx-illus:not(.rx-narrow-wrap) .rx-label-item {
+  display: none;
+}
+/* ===== BrainsConnected brand layer ===== */
+:root {
+  --tan: #F5EDE1;   /* setting tan: tan (page background) */
+  --tan-deep: #EDE1D0;   /* setting tan deep: tan deep (alternate bands) */
+  --coral: #C1694F;   /* setting coral: coral */
+  --coral-soft: #DDA391;   /* setting coral soft: coral soft */
+  --silver: #8B9199;   /* setting silver: silver */
+  --silver-light: #C7CBCF;   /* setting silver light: silver light */
+  --gold: #C9A84C;   /* setting gold: gold */
+  --gold-soft: #E3CD8E;   /* setting gold soft: gold soft */
+  --ink: #2B2620;   /* setting ink: ink (main text) */
+  --ink-soft: #5A5348;   /* setting ink soft: ink soft (secondary text) */
+  --charcoal: #2E2E2E;   /* setting charcoal: charcoal */
+  --charcoal-hi: #3D3D3D;   /* setting charcoal hi: charcoal highlight */
+  --radius: 22px;   /* setting radius: 22px */
+  --shadow: 0 6px 24px rgba(43,38,32,.08);   /* setting shadow: 0 6px 24px rgba(43,38,32,.08) */
+}
+body {
+  background: var(--tan);   /* background: tan */
+  color: var(--ink);   /* text color: ink */
+}
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -.01em;   /* space between letters: -.01em (em: a share of the text size) */
+}
+h1 {
+  font-weight: 600;   /* semibold weight */
+}
+.hero h1 {
+  font-size: clamp(40px,6vw,60px);   /* text size: clamp(40px,6vw,60px) */
+  color: var(--ink);   /* text color: ink */
+}
+.page h2.title {
+  color: var(--ink);   /* text color: ink */
+}
+.hero .sub {
+  font-family: "Literata",Georgia,serif;
+  font-style: italic;
+  font-weight: 400;   /* regular weight */
+  font-size: 21px;   /* text size: 21px */
+  color: var(--ink-soft);   /* text color: ink soft */
+}
+.kicker {
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+  font-weight: 700;   /* bold weight */
+  letter-spacing: .16em;   /* space between letters: .16em (em: a share of the text size) */
+}
+:root {
+  --coral-text: #9A4D36;   /* setting coral text: coral text */
+  --gold-text: #776124;   /* setting gold text: gold text */
+  --silver-text: #5F646C;   /* setting silver text: silver text */
+  /* Slate (Nov 15, 2026): the cool second side of any contrast. Fills/nodes, words, tiles, on charcoal and pupils. */
+  --slate: #4F6FA0;   /* setting slate: slate */
+  --slate-soft: #A9BAD6;   /* setting slate soft: slate soft */
+  --slate-light: #9DB2D4;   /* setting slate light: slate light */
+}
+.hero .byline {
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+  font-weight: 600;   /* semibold weight */
+  color: var(--ink-soft);   /* text color: ink soft */
+}
+a {
+  color: var(--coral);   /* text color: coral */
+}
+.page {
+  border-bottom: none;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20 Q150 2 300 20 T600 20 T900 20 T1200 20' fill='none' stroke='%23C7CBCF' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");   /* background */
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: min(1068px,92%) 26px;   /* background size: min(1068px,92%) 26px */
+}
+.hero {
+  border-bottom: none;
+}
+.info-formal {
+  margin-top: 10px !important;   /* space outside, top: 10px */
+}
+.card {
+  border: none;
+  background: #fff;   /* background: white */
+}
+.kswitch {
+  border-color: var(--coral-soft);   /* border color: coral soft */
+  color: var(--ink);   /* text color: ink */
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+  font-weight: 700;   /* bold weight */
+  border-radius: 999px;   /* corner rounding: fully round ends */
+}
+.kswitch[aria-checked="true"] .kd {
+  background: var(--coral);   /* background: coral */
+  border-color: var(--coral);   /* border color: coral */
+}
+::selection {
+  background: var(--gold-soft);   /* background: gold soft */
+  color: var(--ink);   /* text color: ink */
+}
+:focus-visible {
+  outline-color: var(--coral);   /* outline color: coral */
+}
+.license a {
+  color: var(--gold-soft);   /* text color: gold soft */
+}
+.bc-share {
+  max-width: 1180px;   /* widest it gets: 1180px */
+  margin: 0 auto;   /* space outside the edge: 0 top and bottom, auto left and right */
+}
+.bc-share h2 {
+  margin-bottom: 8px;   /* space outside, bottom: 8px */
+}
+.bc-share p {
+  color: var(--ink-soft);   /* text color: ink soft */
+  margin: 0 auto 22px;   /* space outside the edge: 0 top, auto left and right, 22px bottom */
+  max-width: 60ch;   /* widest it gets: 60ch */
+}
+.bc-share > img {
+  width: min(540px,100%);   /* width: min(540px,100%) */
+  border-radius: var(--radius);   /* corner rounding: 22px (the shared --radius) */
+  box-shadow: var(--shadow);   /* shadow , shadow */
+  display: block;
+  margin: 0 auto 18px;   /* space outside the edge: 0 top, auto left and right, 18px bottom */
+}
+@media (max-width:760px) {   /* applies to windows 760px wide and narrower */
+  .page,
+  .hero-text,
+  .bc-share {
+    padding-left: 16px;   /* space inside, left: 16px */
+    padding-right: 16px;   /* space inside, right: 16px */
+  }
+}
+/* Share it: compact grid with watch and share for every item */
+.bc-share {
+  padding: 72px 24px 80px;   /* space inside the edge: 72px top, 24px left and right, 80px bottom */
+  background: #F5EDE1;   /* background: tan (page background) */
+  text-align: left;
+}
+.bc-share-in {
+  max-width: 1100px;   /* widest it gets: 1100px */
+  margin: 0 auto;   /* space outside the edge: 0 top and bottom, auto left and right */
+}
+.bc-share h2 {
+  font-family: "Literata",Georgia,serif;
+  font-size: clamp(28px,4vw,40px);   /* text size: clamp(28px,4vw,40px) */
+  line-height: 1.15;   /* line spacing: 1.15 times the text size */
+  color: #2B2620;   /* text color: ink (main text) */
+  margin: 6px 0 10px;   /* space outside the edge: 6px top, 0 left and right, 10px bottom */
+}
+.bc-share .share-lede {
+  font-size: 17px;   /* text size: 17px */
+  line-height: 1.6;   /* line spacing: 1.6 times the text size */
+  color: #5A5348;   /* text color: ink soft (secondary text) */
+  max-width: 640px;   /* widest it gets: 640px */
+  margin: 0 0 28px;   /* space outside the edge: 0 top, 0 left and right, 28px bottom */
+}
+.share-grid {
+  list-style: none;
+  margin: 0;   /* space outside the edge: 0 on every side */
+  padding: 0;   /* space inside the edge: 0 on every side */
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(200px,1fr));   /* columns: repeat(auto-fill,minmax(200px,1fr)) (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
+  gap: 18px;   /* space between items: 18px */
+}
+.share-item {
+  background: #FFFFFF;   /* background: white */
+  border-radius: 18px;   /* corner rounding: 18px */
+  box-shadow: 0 6px 24px rgba(43,38,32,.08);   /* shadow 0 across, 6px down, 24px blur, ink at 8% opacity */
+  padding: 12px 12px 14px;   /* space inside the edge: 12px top, 12px left and right, 14px bottom */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;   /* space between items: 10px */
+}
+.share-item img {
+  width: 100%;   /* width: 100% of the box around it */
+  aspect-ratio: 16/10;   /* shape: 16/10 (width to height) */
+  object-fit: cover;
+  object-position: top;
+  border-radius: 12px;   /* corner rounding: 12px */
+  background: #F5EDE1;   /* background: tan (page background) */
+  display: block;
+}
+.share-item img.thumb-art {
+  object-position: 50% 68%;   /* object position: 50% 68% */
+}
+.share-item img.thumb-card {
+  object-position: 50% 0;   /* object position: 50% 0 */
+}
+.share-item h3 {
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+  font-size: 16px;   /* text size: 16px */
+  font-weight: 700;   /* bold weight */
+  line-height: 1.35;   /* line spacing: 1.35 times the text size */
+  color: #2B2620;   /* text color: ink (main text) */
+  margin: 0;   /* space outside the edge: 0 on every side */
+  flex: 1;   /* how it grows and shrinks in its row: 1 */
+}
+.share-item .share-kind {
+  font-size: 13px;   /* text size: 13px */
+  font-weight: 700;   /* bold weight */
+  letter-spacing: .05em;   /* space between letters: .05em (em: a share of the text size) */
+  text-transform: uppercase;
+  color: #776124;   /* text color: gold text */
+}
+.share-actions {
+  display: flex;
+  gap: 8px;   /* space between items: 8px */
+  flex-wrap: wrap;
+}
+.share-actions .share-btn {
+  flex: 1 1 auto;   /* how it grows and shrinks in its row: 1 1 auto */
+}
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;   /* space between items: 6px */
+  min-height: 44px;   /* shortest it gets: 44px */
+  padding: 0 14px;   /* space inside the edge: 0 top and bottom, 14px left and right */
+  border-radius: 999px;   /* corner rounding: fully round ends */
+  font: 600 15px "Atkinson Hyperlegible Next",sans-serif;   /* font: 600 15px "Atkinson Hyperlegible Next",sans-serif */
+  cursor: pointer;
+  text-decoration: none;
+  border: 2px solid #9A4D36;   /* line around the edge: 2px solid coral text */
+}
+.share-btn.ghost {
+  background: #FFFFFF;   /* background: white */
+}
+.share-btn:hover {
+  filter: brightness(.95);   /* filter: brightness(.95) */
+}
+.share-btn:focus-visible,
+.share-dialog a:focus-visible,
+.share-dialog button:focus-visible {
+  outline: 3px solid #2B2620;   /* outline: 3px solid ink (main text) */
+  outline-offset: 3px;   /* gap between the line and the element: 3px */
+}
+.share-dialog {
+  border: 0;   /* line around the edge: solid */
+  border-radius: 20px;   /* corner rounding: 20px */
+  padding: 26px 26px 22px;   /* space inside the edge: 26px top, 26px left and right, 22px bottom */
+  max-width: 440px;   /* widest it gets: 440px */
+  width: calc(100% - 32px);   /* width: calc(100% - 32px) */
+  background: #FFFFFF;   /* background: white */
+  color: #2B2620;   /* text color: ink (main text) */
+  box-shadow: 0 20px 60px rgba(43,38,32,.25);   /* shadow 0 across, 20px down, 60px blur, ink at 25% opacity */
+}
+.share-dialog::backdrop {
+  background: rgba(43,38,32,.45);   /* background: ink at 45% opacity */
+}
+.share-dialog h2 {
+  font-family: "Literata",Georgia,serif;
+  font-size: 24px;   /* text size: 24px */
+  line-height: 1.2;   /* line spacing: 1.2 times the text size */
+  margin: 0 40px 6px 0;   /* space outside the edge: 0 top, 40px right, 6px bottom, 0 left */
+}
+.share-dialog p {
+  font-size: 15px;   /* text size: 15px */
+  line-height: 1.55;   /* line spacing: 1.55 times the text size */
+  color: #5A5348;   /* text color: ink soft (secondary text) */
+  margin: 0 0 16px;   /* space outside the edge: 0 top, 0 left and right, 16px bottom */
+}
+.share-dialog ul {
+  list-style: none;
+  margin: 0 0 14px;   /* space outside the edge: 0 top, 0 left and right, 14px bottom */
+  padding: 0;   /* space inside the edge: 0 on every side */
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* columns: 1fr 1fr (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
+  gap: 10px;   /* space between items: 10px */
+}
+.share-dialog li a,
+.share-dialog li button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;   /* shortest it gets: 48px */
+  border-radius: 14px;   /* corner rounding: 14px */
+  border: 2px solid #E6D9C6;   /* line around the edge: 2px solid light tan line */
+  background: #F5EDE1;   /* background: tan (page background) */
+  color: #2B2620;   /* text color: ink (main text) */
+  font: 600 16px "Atkinson Hyperlegible Next",sans-serif;   /* font: 600 16px "Atkinson Hyperlegible Next",sans-serif */
+  text-decoration: none;
+  cursor: pointer;
+  width: 100%;   /* width: 100% of the box around it */
+}
+.share-dialog li a:hover,
+.share-dialog li button:hover {
+  border-color: #9A4D36;   /* border color: coral text */
+}
+.share-dialog li.wide {
+  grid-column: 1/-1;   /* grid column: 1/-1 */
+}
+.share-dialog .share-close {
+  position: absolute;
+  top: 14px;   /* position: 14px from the top */
+  right: 14px;   /* position: 14px from the right */
+  width: 44px;   /* width: 44px */
+  height: 44px;   /* height: 44px */
+  border-radius: 50%;   /* corner rounding: a circle */
+  border: 0;   /* line around the edge: solid */
+  background: #F5EDE1;   /* background: tan (page background) */
+  color: #2B2620;   /* text color: ink (main text) */
+  font-size: 24px;   /* text size: 24px */
+  line-height: 1;   /* line spacing: 1 times the text size */
+  cursor: pointer;
+}
+.share-dialog .share-status {
+  min-height: 22px;   /* shortest it gets: 22px */
+  font-weight: 600;   /* semibold weight */
+  color: #2B2620;   /* text color: ink (main text) */
+  margin: 0;   /* space outside the edge: 0 on every side */
+}
+.share-dialog .share-tip {
+  font-size: 14px;   /* text size: 14px */
+  margin: 8px 0 0;   /* space outside the edge: 8px top, 0 left and right, 0 bottom */
+}
+@media (max-width:420px) {   /* applies to windows 420px wide and narrower */
+  .share-dialog ul {
+    grid-template-columns: 1fr;   /* columns: 1fr (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
+  }
+}
+.share-watch {
+  position: relative;
+  display: block;
+  width: 100%;   /* width: 100% of the box around it */
+  padding: 0;   /* space inside the edge: 0 on every side */
+  border: 0;   /* line around the edge: solid */
+  background: none;
+  cursor: pointer;
+  border-radius: 12px;   /* corner rounding: 12px */
+}
+.share-watch:focus-visible {
+  outline: 3px solid #2B2620;   /* outline: 3px solid ink (main text) */
+  outline-offset: 3px;   /* gap between the line and the element: 3px */
+}
+.play-badge {
+  position: absolute;
+  left: 50%;   /* position: 50% from the left */
+  top: 50%;   /* position: 50% from the top */
+  transform: translate(-50%,-50%);   /* translate(-50%,-50%) */
+  width: 52px;   /* width: 52px */
+  height: 52px;   /* height: 52px */
+  border-radius: 50%;   /* corner rounding: a circle */
+  color: #FFFFFF;   /* text color: white */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;   /* text size: 20px */
+  padding-left: 3px;   /* space inside, left: 3px */
+  box-shadow: 0 4px 14px rgba(43,38,32,.25);   /* shadow 0 across, 4px down, 14px blur, ink at 25% opacity */
+}
+.share-watch:hover .play-badge {
+  background: #9A4D36;   /* background: coral text */
+  transform: translate(-50%,-50%) scale(1.06);   /* translate(-50%,-50%), scales to 106% */
+}
+.share-actions .share-btn {
+  padding: 0 10px;   /* space inside the edge: 0 top and bottom, 10px left and right */
+  font-size: 14.5px;   /* text size: 14.5px */
+}
+.media-dialog {
+  border: 0;   /* line around the edge: solid */
+  border-radius: 20px;   /* corner rounding: 20px */
+  padding: 22px 22px 18px;   /* space inside the edge: 22px top, 22px left and right, 18px bottom */
+  width: min(520px,calc(100% - 24px));   /* width: min(520px,calc(100% - 24px)) */
+  max-height: calc(100vh - 24px);   /* tallest it gets: calc(100vh - 24px) of the window */
+  overflow: auto;
+  background: #FFFFFF;   /* background: white */
+  color: #2B2620;   /* text color: ink (main text) */
+  box-shadow: 0 20px 60px rgba(43,38,32,.3);   /* shadow 0 across, 20px down, 60px blur, ink at 30% opacity */
+}
+.media-dialog::backdrop {
+  background: rgba(43,38,32,.6);   /* background: ink at 60% opacity */
+}
+.media-dialog h2 {
+  font-family: "Literata",Georgia,serif;
+  font-size: 22px;   /* text size: 22px */
+  line-height: 1.25;   /* line spacing: 1.25 times the text size */
+  margin: 0 52px 12px 0;   /* space outside the edge: 0 top, 52px right, 12px bottom, 0 left */
+}
+.media-frame video,
+.media-frame img {
+  display: block;
+  width: 100%;   /* width: 100% of the box around it */
+  max-height: calc(100vh - 170px);   /* tallest it gets: calc(100vh - 170px) of the window */
+  object-fit: contain;
+  border-radius: 12px;   /* corner rounding: 12px */
+  background: #F5EDE1;   /* background: tan (page background) */
+}
+.media-note {
+  font-size: 14px;   /* text size: 14px */
+  color: #5A5348;   /* text color: ink soft (secondary text) */
+  margin: 10px 0 0;   /* space outside the edge: 10px top, 0 left and right, 0 bottom */
+}
+.media-dialog .share-close {
+  position: absolute;
+  top: 12px;   /* position: 12px from the top */
+  right: 12px;   /* position: 12px from the right */
+  width: 44px;   /* width: 44px */
+  height: 44px;   /* height: 44px */
+  border-radius: 50%;   /* corner rounding: a circle */
+  border: 0;   /* line around the edge: solid */
+  background: #F5EDE1;   /* background: tan (page background) */
+  color: #2B2620;   /* text color: ink (main text) */
+  font-size: 24px;   /* text size: 24px */
+  cursor: pointer;
+}
+body.kid .t-a-block {
+  display: none !important;
+}
+.t-k-block {
+  display: none;
+}
+body.kid .t-k-block {
+  display: block;
+}
+/* ==================== Layer 2 of 4: Reflex hub cards ==================== */
+/* Reflex hub cards */
+.reflex-hub {
+  max-width: 1180px;   /* widest it gets: 1180px */
+  margin: 0 auto;   /* space outside the edge: 0 top and bottom, auto left and right */
+  padding: 20px 56px 64px;   /* space inside the edge: 20px top, 56px left and right, 64px bottom */
+}
+/* Detail view */
+.reflex-hub.hidden {
+  display: none;
+}
+.illustration {
+  background: #FFFFFF;   /* background: white */
+  box-shadow: inset 0 0 0 1px #E6D9C6;   /* inner shadow 0 across, 0 down, 0 blur, 1px spread, light tan line */
+  border: 1px solid #E6D9C6;   /* line around the edge: 1px solid light tan line */
+  border-radius: 10px;   /* corner rounding: 10px */
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 7/5;   /* shape: 7/5 (width to height) */
+  position: sticky;
+  top: 76px;   /* position: 76px from the top */
+}
+.illustration svg {
+  width: 100%;   /* width: 100% of the box around it */
+  height: 100%;   /* height: 100% of the box around it */
+  display: block;
+}
+.illustration-controls {
+  position: absolute;
+  bottom: 14px;   /* position: 14px from the bottom */
+  right: 14px;   /* position: 14px from the right */
+}
+.trigger-btn {
+  background: var(--gold);   /* background: gold */
+  color: var(--charcoal);   /* text color: charcoal */
+  border: none;
+  padding: 12px 18px;   /* space inside the edge: 12px top and bottom, 18px left and right */
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+  font-weight: 600;   /* semibold weight */
+  letter-spacing: 1.8px;   /* space between letters: 1.8px */
+  text-transform: uppercase;
+  cursor: pointer;
+  font-size: 11px;   /* text size: 11px */
+  border-radius: 4px;   /* corner rounding: 4px */
+  transition: transform .15s;   /* motion timing: .15s (s = seconds, ms = thousandths of a second) */
+}
+.trigger-btn:hover {
+  transform: scale(1.04);   /* scales to 104% */
+}
+.trigger-btn:active {
+  transform: scale(0.97);   /* scales to 97% */
+}
+.trigger-btn.firing {
+  background: var(--tan-deep);   /* background: tan deep */
+  cursor: wait;
+}
+.illustration-tag {
+  position: absolute;
+  top: 14px;   /* position: 14px from the top */
+  left: 16px;   /* position: 16px from the left */
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+  font-size: 10px;   /* text size: 10px */
+  letter-spacing: 2px;   /* space between letters: 2px */
+  text-transform: uppercase;
+  color: #5A5348;   /* text color: ink soft (secondary text) */
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;   /* space between items: 8px */
+}
+.legend-dot {
+  width: 10px;   /* width: 10px */
+  height: 10px;   /* height: 10px */
+  border-radius: 50%;   /* corner rounding: a circle */
+}
+/* Info panel */
+.info-name {
+  font-family: "Literata",serif;
+  font-size: clamp(38px,5vw,52px);   /* text size: clamp(38px,5vw,52px) */
+  line-height: .98;   /* line spacing: .98 times the text size */
+  font-weight: 600;   /* semibold weight */
+  color: var(--charcoal);   /* text color: charcoal */
+  letter-spacing: -0.01em;   /* space between letters: -0.01em (em: a share of the text size) */
+}
+.info-formal {
+  font-family: "Literata",serif;
+  font-style: italic;
+  color: var(--muted);   /* text color: muted */
+  margin-top: 6px;   /* space outside, top: 6px */
+  font-size: 17px;   /* text size: 17px */
+}
+.info-tag {
+  font-size: 19px;   /* text size: 19px */
+  line-height: 1.45;   /* line spacing: 1.45 times the text size */
+  margin-top: 20px;   /* space outside, top: 20px */
+  color: var(--charcoal);   /* text color: charcoal */
+  font-family: "Literata",serif;
+  font-style: italic;
+  font-weight: 500;   /* medium weight */
+  border-left: 3px solid var(--gold);   /* left edge line: 3px solid gold */
+  padding-left: 16px;   /* space inside, left: 16px */
+}
+.info-section {
+  margin-top: 24px;   /* space outside, top: 24px */
+  padding-top: 18px;   /* space inside, top: 18px */
+  border-top: 1px solid var(--rule);   /* top edge line: 1px solid rule */
+}
+.info-label {
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+  font-size: 11px;   /* text size: 11px */
+  letter-spacing: 2px;   /* space between letters: 2px */
+  text-transform: uppercase;
+  color: var(--charcoal);   /* text color: charcoal */
+  margin-bottom: 10px;   /* space outside, bottom: 10px */
+  font-weight: 500;   /* medium weight */
+}
+.info-content {
+  font-size: 15px;   /* text size: 15px */
+  line-height: 1.65;   /* line spacing: 1.65 times the text size */
+  color: var(--ink);   /* text color: ink */
+}
+.info-content strong {
+  font-weight: 600;   /* semibold weight */
+}
+.info-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(110px,1fr));   /* columns: repeat(auto-fit,minmax(110px,1fr)) (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
+  gap: 12px;   /* space between items: 12px */
+  margin-top: 14px;   /* space outside, top: 14px */
+}
+.stat {
+  padding: 14px;   /* space inside the edge: 14px on every side */
+  background: var(--faint);   /* background: faint */
+  border-left: 3px solid var(--gold);   /* left edge line: 3px solid gold */
+  border-radius: 0 6px 6px 0;   /* corner rounding: 0 6px 6px 0 */
+}
+.stat-value {
+  font-family: "Literata",serif;
+  font-size: 22px;   /* text size: 22px */
+  color: var(--charcoal);   /* text color: charcoal */
+  font-weight: 600;   /* semibold weight */
+  line-height: 1.1;   /* line spacing: 1.1 times the text size */
+  font-style: italic;
+}
+.stat-label {
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+  font-size: 10px;   /* text size: 10px */
+  letter-spacing: 1.4px;   /* space between letters: 1.4px */
+  text-transform: uppercase;
+  color: var(--muted);   /* text color: muted */
+  margin-top: 4px;   /* space outside, top: 4px */
+}
+.pathway-list {
+  list-style: none;
+  margin-top: 8px;   /* space outside, top: 8px */
+}
+.pathway-list li {
+  position: relative;
+  padding: 12px 0 12px 34px;   /* space inside the edge: 12px top, 0 right, 12px bottom, 34px left */
+  font-size: 14.5px;   /* text size: 14.5px */
+  line-height: 1.55;   /* line spacing: 1.55 times the text size */
+  border-bottom: 1px dashed var(--rule);   /* bottom edge line: 1px dashed rule */
+  color: var(--ink);   /* text color: ink */
+  counter-increment: step;
+}
+.pathway-list li:last-child {
+  border-bottom: none;
+}
+.pathway-list li::before {
+  content: counter(step,decimal-leading-zero);
+  position: absolute;
+  left: 0;   /* position: 0 from the left */
+  top: 12px;   /* position: 12px from the top */
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+  font-style: normal;
+  color: var(--purple);   /* text color: purple */
+  font-size: 12px;   /* text size: 12px */
+  font-weight: 600;   /* semibold weight */
+  letter-spacing: 0.5px;   /* space between letters: 0.5px */
+}
+.pathway-list {
+  counter-reset: step;
+}
+/* SVG shared styles */
+@media (max-width:900px) {   /* applies to windows 900px wide and narrower */
+  .reflex-hub {
+    padding: 20px 24px 48px;   /* space inside the edge: 20px top, 24px left and right, 48px bottom */
+  }
+  .illustration {
+    position: relative;
+    top: 0;   /* position: 0 from the top */
+    aspect-ratio: 1/1;   /* shape: 1/1 (width to height) */
+  }
+}
+/* ===== One page for all seven reflexes (November 27, 2026) ===== */
+.rx-jump ul {
+  list-style: none;
+  margin: 22px 0 0;   /* space outside the edge: 22px top, 0 left and right, 0 bottom */
+  padding: 0;   /* space inside the edge: 0 on every side */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;   /* space between items: 10px */
+}
+.rx-jump a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;   /* space between items: 8px */
+  min-height: 44px;   /* shortest it gets: 44px */
+  padding: 6px 14px 6px 8px;   /* space inside the edge: 6px top, 14px right, 6px bottom, 8px left */
+  border-radius: 999px;   /* corner rounding: fully round ends */
+  background: #fff;   /* background: white */
+  border: 1.5px solid #E6D9C6;   /* line around the edge: 1.5px solid light tan line */
+  color: #2B2620;   /* text color: ink (main text) */
+  font-weight: 600;   /* semibold weight */
+  font-size: 15px;   /* text size: 15px */
+  text-decoration: none;
+}
+.rx-jump a:hover,
+.rx-jump a:focus-visible {
+  border-color: #B8452A;   /* border color: coral punch text */
+  color: #B8452A;   /* text color: coral punch text */
+}
+.rx-jump .card-icon svg {
+  width: 30px;   /* width: 30px */
+  height: 30px;   /* height: 30px */
+}
+.reflex-list {
+  max-width: 1180px;   /* widest it gets: 1180px */
+  margin: 0 auto;   /* space outside the edge: 0 top and bottom, auto left and right */
+  padding: 0 56px 64px;   /* space inside the edge: 0 top, 56px left and right, 64px bottom */
+}
+.rx-section {
+  padding: 40px 0 44px;   /* space inside the edge: 40px top, 0 left and right, 44px bottom */
+  border-top: 1px solid #E6D9C6;   /* top edge line: 1px solid light tan line */
+  scroll-margin-top: 90px;   /* room left above it when the page scrolls to it: 90px */
+}
+.rx-num {
+  font-size: 13px;   /* text size: 13px */
+  font-weight: 700;   /* bold weight */
+  letter-spacing: .06em;   /* space between letters: .06em (em: a share of the text size) */
+  text-transform: uppercase;
+  color: #776124;   /* text color: gold text */
+  margin: 0 0 6px;   /* space outside the edge: 0 top, 0 left and right, 6px bottom */
+}
+.rx-section .info-name {
+  font-size: clamp(30px,4vw,40px);   /* text size: clamp(30px,4vw,40px) */
+}
+/* The scene runs full width (up to 940px) so its labels stay at 14px or more; the notes sit below it. */
+.rx-body {
+  margin-top: 22px;   /* space outside, top: 22px */
+}
+.illustration.rx-illus {
+  position: relative;
+  top: auto;
+  margin: 0 auto;   /* space outside the edge: 0 top and bottom, auto left and right */
+  max-width: 940px;   /* widest it gets: 940px */
+  aspect-ratio: auto;
+  overflow: visible;
+}
+.rx-section .info-panel {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));   /* columns: repeat(3,minmax(0,1fr)) (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
+  gap: 0 28px;   /* space between items: 0 between rows, 28px between columns */
+  margin-top: 8px;   /* space outside, top: 8px */
+}
+.rx-section .info-panel .info-stats {
+  grid-column: 1/-1;   /* grid column: 1/-1 */
+}
+.rx-more {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));   /* columns: repeat(3,minmax(0,1fr)) (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
+  gap: 28px;   /* space between items: 28px */
+  margin-top: 6px;   /* space outside, top: 6px */
+}
+.rx-section .info-label {
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+}
+.rx-section .info-section:first-of-type {
+  margin-top: 18px;   /* space outside, top: 18px */
+}
+@media (max-width:1000px) {   /* applies to windows 1000px wide and narrower */
+  .rx-section .info-panel,
+  .rx-more {
+    grid-template-columns: 1fr;   /* columns: 1fr (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
+    gap: 0;   /* space between items: 0 */
+  }
+}
+@media (max-width:900px) {   /* applies to windows 900px wide and narrower */
+  .reflex-list {
+    padding: 0 24px 48px;   /* space inside the edge: 0 top, 24px left and right, 48px bottom */
+  }
+}
+/* ==================== Layer 3 of 4: Accessibility and sizing layer for exhibits (WCAG 2.1 AA) ==================== */
+/* Accessibility and sizing layer for exhibits (WCAG 2.1 AA) */
+html {
+  -webkit-text-size-adjust: 100%;   /* phones keep the set text size */
+  text-size-adjust: 100%;   /* phones keep the set text size */
+}
+body {
+  overflow-x: hidden;
+}
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #C9A84C;   /* outline: 3px solid gold */
+  outline-offset: 3px;   /* gap between the line and the element: 3px */
+}
+.license a {
+  text-decoration: underline;
+}
+img,
+video,
+svg {
+  max-width: 100%;   /* widest it gets: 100% of the box around it */
+}
+@media (prefers-reduced-motion: reduce) {   /* applies to visitors who asked their device for less motion */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;   /* motion timing: 0.01ms (s = seconds, ms = thousandths of a second) */
+    animation-iteration-count: 1 !important;   /* motion timing:  (s = seconds, ms = thousandths of a second) */
+    transition-duration: 0.01ms !important;   /* motion timing: 0.01ms (s = seconds, ms = thousandths of a second) */
+    scroll-behavior: auto !important;
+  }
+}
+/* AA contrast for small accent text on light grounds */
+input[type="range"]:focus-visible {
+  outline: 3px solid #C9A84C !important;   /* outline: 3px solid gold */
+  outline-offset: 4px;   /* gap between the line and the element: 4px */
+}
+/* motion control (WCAG 2.2.2) */
+.motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;   /* space between items: 8px */
+  min-height: 36px;   /* shortest it gets: 36px */
+  border: 1.5px solid currentColor;   /* line around the edge: 1.5px solid */
+  border-radius: 30px;   /* corner rounding: 30px */
+  padding: 7px 14px;   /* space inside the edge: 7px top and bottom, 14px left and right */
+  background: transparent;
+  cursor: pointer;
+  font: 600 12px "Atkinson Hyperlegible Next", sans-serif;   /* font: 600 12px "Atkinson Hyperlegible Next", sans-serif */
+  letter-spacing: 1.5px;   /* space between letters: 1.5px */
+  text-transform: uppercase;
+  color: inherit;
+}
+.motion-paused *,
+.motion-paused *::before,
+.motion-paused *::after {
+  animation-play-state: paused !important;
+}
+/* exhibit nav on tablets and phones: links stay reachable, nothing spills sideways */
+@media (max-width: 480px) {   /* applies to windows 480px wide and narrower */
+  .kswitch,
+  .motion-toggle {
+    padding: 6px 10px !important;   /* space inside the edge: 6px top and bottom, 10px left and right */
+    letter-spacing: 1px !important;   /* space between letters: 1px */
+  }
+}
+.card > p {
+  color: #5F646C;   /* text color: silver text */
+}
+.info-content strong {
+  color: #2B2620 !important;   /* text color: ink (main text) */
+}
+.motion-toggle,
+.kswitch {
+  white-space: nowrap;
+}
+.sr-only {
+  position: absolute !important;
+  width: 1px;   /* width: 1px */
+  height: 1px;   /* height: 1px */
+  padding: 0;   /* space inside the edge: 0 on every side */
+  margin: -1px;   /* space outside the edge: -1px on every side */
+  overflow: hidden;
+  clip: rect(0 0 0 0);   /* clip: rect(0 0 0 0) */
+  white-space: nowrap;
+  border: 0;   /* line around the edge: solid */
+}
+.byline {
+  white-space: nowrap !important;
+  letter-spacing: 0 !important;   /* space between letters: 0 */
+  font-size: clamp(10px, 2.9vw, 14px) !important;   /* text size: clamp(10px, 2.9vw, 14px) */
+}
+/* Site footer on exhibit pages (matches the rest of BrainsConnected) */
+footer.bc-foot {
+  background: #EDE1D0;   /* background: tan deep (alternate bands) */
+  color: #2B2620;   /* text color: ink (main text) */
+  padding: 44px 24px 40px;   /* space inside the edge: 44px top, 24px left and right, 40px bottom */
+  border-top: 1px solid #E0D2BE;   /* top edge line: 1px solid #E0D2BE, close to tan line */
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+  text-align: center;
+}
+.bc-foot p {
+  margin: 0 0 10px;   /* space outside the edge: 0 top, 0 left and right, 10px bottom */
+  font-size: 16px;   /* text size: 16px */
+  line-height: 1.6;   /* line spacing: 1.6 times the text size */
+  color: #2B2620;   /* text color: ink (main text) */
+}
+.bc-foot a {
+  color: #9A4D36;   /* text color: coral text */
+}
+.bc-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 22px;   /* space between items: 6px between rows, 22px between columns */
+  margin: 0 0 20px;   /* space outside the edge: 0 top, 0 left and right, 20px bottom */
+}
+.bc-foot nav a {
+  color: #2B2620;   /* text color: ink (main text) */
+  font-weight: 600;   /* semibold weight */
+  font-size: 16px;   /* text size: 16px */
+  text-decoration: none;
+  padding: 6px 2px;   /* space inside the edge: 6px top and bottom, 2px left and right */
+}
+.bc-foot nav a:hover,
+.bc-foot nav a:focus-visible {
+  text-decoration: underline;
+}
+.bc-foot nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;   /* gap between the line and the element: 4px */
+  color: #9A4D36;   /* text color: coral text */
+}
+.bc-foot .bc-foot-nav {
+  margin: 22px 0 14px;   /* space outside the edge: 22px top, 0 left and right, 14px bottom */
+  padding-top: 20px;   /* space inside, top: 20px */
+  border-top: 1px solid #DCCDB8;   /* top edge line: 1px solid #DCCDB8, close to tan line */
+}
+.bc-foot p {
+  max-width: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
+}
+.card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;   /* width: 56px */
+  height: 56px;   /* height: 56px */
+  border-radius: 14px;   /* corner rounding: 14px */
+  background: #F5EDE1;   /* background: tan (page background) */
+  margin: 0 0 12px;   /* space outside the edge: 0 top, 0 left and right, 12px bottom */
+  flex: none;
+}
+.card-icon svg {
+  width: 40px;   /* width: 40px */
+  height: 40px;   /* height: 40px */
+}
+/* Readability: small labels at 13px or more with light letter spacing */
+.kicker,
+.label,
+.meta,
+.value,
+dt,
+label,
+.motion-toggle,
+.kswitch span,
+.tag {
+  font-size: 13px !important;   /* text size: 13px */
+  letter-spacing: .05em !important;   /* space between letters: .05em (em: a share of the text size) */
+}
+span:has(> .swatch) {
+  font-size: 13px !important;   /* text size: 13px */
+  letter-spacing: .05em !important;   /* space between letters: .05em (em: a share of the text size) */
+}
+.bc-foot p a {
+  text-decoration: underline;
+  text-underline-offset: 2px;   /* gap between the line and the element: 2px */
+}
+/* Logo in the footer */
+/* BrainsConnected home page look: upright headings, no colored italic flourishes, gold-text kickers */
+h1 em,
+h2 em,
+h3 em {
+  font-style: normal !important;
+  color: inherit !important;
+  font-weight: inherit !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+}
+.kicker {
+  color: #776124 !important;   /* text color: gold text */
+}
+.hero .sub,
+.hero p.sub {
+  font-style: normal !important;
+  font-family: "Atkinson Hyperlegible Next",sans-serif !important;
+}
+/* breathing room between each card's formal name and its description, and under the catalog heading */
+/* ==================== Layer 4 of 4: Home page look (November 27, 2026) ==================== */
+/* ===== Home page look (November 27, 2026) =====
+   Last style block on the page, so it wins. Carries the home page's punch colors, rounded cards,
+   buttons, and footer onto the exhibit. Science colors inside figures are untouched. */
+:root {
+  --coral-punch: #E0603F;   /* setting coral punch: coral punch */
+  --coral-punch-text: #B8452A;   /* setting coral punch text: coral punch text */
+  --gold-punch: #F2B33D;   /* setting gold punch: gold punch */
+  --slate-punch: #3E6FC2;   /* setting slate punch: slate punch */
+  --slate-text: #44608C;   /* setting slate text: slate text */
+}
+body {
+  font-family: "Atkinson Hyperlegible Next", Verdana, sans-serif;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Literata", Georgia, serif;
+}
+/* Logo wordmark keeps its own typeface (the logotype) */
+.hero h1 {
+  font-weight: 600;   /* semibold weight */
+  line-height: 1.15;   /* line spacing: 1.15 times the text size */
+}
+/* Literata sits taller than Fraunces, so headings get at least 1.15 line height (words never touch) */
+h2,
+h3,
+h2.title {
+  line-height: 1.18 !important;   /* line spacing: 1.18 times the text size */
+}
+.hero .byline {
+  letter-spacing: .02em;   /* space between letters: .02em (em: a share of the text size) */
+}
+.byline-meta {
+  font-size: 14px;   /* text size: 14px */
+  color: #5A5348;   /* text color: ink soft (secondary text) */
+  margin: -18px 0 26px;   /* space outside the edge: -18px top, 0 left and right, 26px bottom */
+}
+/* Buttons in the brighter coral */
+/* Cards: rounder, with the home page's soft shadow */
+.card {
+  border-radius: 18px;   /* corner rounding: 18px */
+  box-shadow: 0 2px 10px rgba(43,38,32,.05);   /* shadow 0 across, 2px down, 10px blur, ink at 5% opacity */
+}
+.card:hover {
+  box-shadow: 0 12px 24px rgba(43,38,32,.10);   /* shadow 0 across, 12px down, 24px blur, ink at 10% opacity */
+}
+/* Footer: the home page footer, with the exhibit list above it */
+.bc-foot .foot-address {
+  color: #5A5348;   /* text color: ink soft (secondary text) */
+  font-size: 15px;   /* text size: 15px */
+  margin: 6px auto;   /* space outside the edge: 6px top and bottom, auto left and right */
+}
+.bc-foot .foot-address a {
+  color: #9A4D36;   /* text color: coral text */
+}
+/* Links inside the byline: coral text with an underline, so they read as links at small size */
+.hero .byline a {
+  color: #9A4D36 !important;   /* text color: coral text */
+  text-decoration: underline;
+  text-underline-offset: 2px;   /* gap between the line and the element: 2px */
+}
+/* Header between 901 and 1000 px: tighter side padding so the signup button never runs off the edge */
+/* Numbers with units (frequencies, timings, slider values) in IBM Plex Mono, small and warm */
+.value,
+output {
+  font-family: "IBM Plex Mono", Consolas, monospace !important;
+  font-style: normal !important;
+  letter-spacing: 0 !important;   /* space between letters: 0 */
+}
+/* Share cards: the brighter coral buttons and play badge */
+.share-btn {
+  border-color: var(--coral-punch-text) !important;   /* border color: coral punch text */
+}
+.share-btn.solid {
+  background: var(--coral-punch-text) !important;   /* background: coral punch text */
+  color: #fff !important;   /* text color: white */
+}
+.share-btn.ghost {
+  color: var(--coral-punch-text) !important;   /* text color: coral punch text */
+}
+.play-badge {
+  background: var(--coral-punch-text) !important;   /* background: coral punch text */
+}
+/* ===== Logo row, matching the site header (November 27, 2026) =====
+   Same mark (52 px), wordmark, tagline, and position as index.html; it scrolls away and the exhibit bar below stays. */
+/* Exhibit bar with the longer signup button (November 27, 2026): links never break mid name; the bar
+   moves to two rows below 1060 px, and on phones it scrolls with the page instead of covering it. */

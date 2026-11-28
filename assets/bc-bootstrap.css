@@ -1,0 +1,462 @@
+/* ==========================================================================
+   BrainsConnected theme for Bootstrap 5.3
+   --------------------------------------------------------------------------
+   What it is for: Bootstrap (assets/bootstrap/bootstrap.min.css) supplies the
+   grid, the navigation bar, buttons, cards, tabs, and the pop up window. This
+   file sets Bootstrap's own settings (its --bs-* variables) to the
+   BrainsConnected colors, fonts, and shapes, so every Bootstrap part looks
+   like the rest of the site. Page specific looks live in assets/site.css.
+
+   Load order on every page (later files win):
+     1. assets/bootstrap/bootstrap.min.css   Bootstrap itself (do not edit)
+     2. assets/fonts.css                     the fonts
+     3. assets/bc-bootstrap.css              this file: the brand theme
+     4. assets/site.css                      page parts (stories, features, quizzes, lessons)
+
+   How to read the numbers in this file:
+     px    screen pixels (1px is one dot at normal zoom)
+     rem   multiples of the base text size, 16px (so 1.5rem = 24px)
+     em    multiples of the text size of the element itself
+     %     share of the element around it
+     #RRGGBB  a color, written as red, green, blue in hexadecimal; its name is
+              given beside it and in the palette below
+     rgba(r, g, b, a)  a color plus a (opacity: 0 is invisible, 1 is solid)
+   Window widths (Bootstrap breakpoints) used in class names:
+     sm = 576px and wider (large phones), md = 768px and wider (tablets),
+     lg = 992px and wider (laptops), xl = 1200px and wider (desktops)
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. The BrainsConnected palette
+   Every color on the site comes from this list. Text colors here pass WCAG AA
+   contrast (4.5 to 1 or better) on tan, tan deep, and white.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Grounds (page backgrounds) */
+  --tan: #F5EDE1;               /* tan: the page background */
+  --tan-deep: #EDE1D0;          /* tan deep: alternate bands, such as Ways to take part */
+  --white: #FFFFFF;             /* white: cards and panels */
+
+  /* Brand hues, soft versions for fills */
+  --coral: #C1694F;             /* coral: the word "Brains" in the logo; large text only */
+  --coral-soft: #DDA391;        /* coral soft: tints and borders, never text */
+  --gold: #C9A84C;              /* gold: the word "Connected"; highlights, never text */
+  --gold-soft: #E3CD8E;         /* gold soft: tints, never text */
+  --silver: #8B9199;            /* silver: logo node, slider tracks, never small text */
+  --silver-light: #C7CBCF;      /* silver light: hairlines and wave connectors */
+
+  /* Text-safe versions of the brand hues (words and small labels) */
+  --ink: #2B2620;               /* ink: main text, near black with a warm cast */
+  --ink-soft: #5A5348;          /* ink soft: secondary text */
+  --coral-text: #9A4D36;        /* coral text: coral words */
+  --gold-text: #776124;         /* gold text: gold words, such as kickers */
+  --silver-text: #5F646C;       /* silver text: grey words */
+  --slate-text: #44608C;        /* slate text: blue words */
+
+  /* Punch colors: brighter fills and icons, first used on the home page */
+  --coral-punch: #E0603F;       /* coral punch: icon tiles and card edges (white on it is large text only) */
+  --coral-punch-text: #B8452A;  /* coral punch text: buttons and coral links (white on it passes AA) */
+  --coral-punch-deep: #9E3A22;  /* coral punch deep: buttons on hover */
+  --gold-punch: #F2B33D;        /* gold punch: icon tiles (ink on it passes AA), never text */
+  --slate-punch: #3E6FC2;       /* slate punch: icon tiles (white on it passes AA) */
+  --slate: #4F6FA0;             /* slate: drawings and nodes */
+  --slate-soft: #A9BAD6;        /* slate soft: tints, never text */
+
+  /* Shapes */
+  --font-mono: "IBM Plex Mono", Consolas, monospace;   /* numbers with units (Hz, ms, mV) and data readouts */
+  --radius: 22px;               /* corner rounding of cards and panels */
+  --radius-sm: 14px;            /* corner rounding of small boxes inside cards */
+  --shadow-card: 0 2px 10px rgba(43, 38, 32, 0.05);    /* card shadow: 0 across, 2px down, 10px blur, ink at 5% */
+  --shadow-lift: 0 12px 24px rgba(43, 38, 32, 0.10);   /* card shadow on hover: 12px down, 24px blur, ink at 10% */
+  --focus-ring: 0 0 0 3px #776124;                     /* keyboard focus outline: 3px of gold text */
+}
+
+
+/* --------------------------------------------------------------------------
+   2. Bootstrap's own settings, set to the brand
+   -------------------------------------------------------------------------- */
+:root {
+  /* Text */
+  --bs-body-font-family: "Atkinson Hyperlegible Next", Verdana, sans-serif;  /* body text font (Verdana if it fails to load) */
+  --bs-body-font-size: 1.0625rem;      /* body text size: 17px */
+  --bs-body-line-height: 1.6;          /* line spacing: 1.6 times the text size */
+  --bs-body-color: #2B2620;            /* body text color: ink */
+  --bs-body-bg: #F5EDE1;               /* page background: tan */
+  --bs-secondary-color: #5A5348;       /* muted text: ink soft */
+  --bs-heading-color: #2B2620;         /* headings: ink */
+
+  /* Links */
+  --bs-link-color: #9A4D36;            /* links: coral text */
+  --bs-link-color-rgb: 154, 77, 54;    /* the same coral text, as red, green, blue numbers (Bootstrap needs both) */
+  --bs-link-hover-color: #7F3F2C;      /* links on hover: a deeper coral */
+  --bs-link-hover-color-rgb: 127, 63, 44;
+
+  /* Brand color for Bootstrap's "primary" parts (buttons, active pills, focus) */
+  --bs-primary: #B8452A;               /* coral punch text */
+  --bs-primary-rgb: 184, 69, 42;
+  --bs-border-color: #E6D9C6;          /* hairline borders: a light tan */
+  --bs-border-radius: 14px;            /* default corner rounding */
+  --bs-border-radius-lg: 22px;         /* large corner rounding (cards) */
+  --bs-border-radius-pill: 999px;      /* fully round ends (buttons, pills) */
+  --bs-focus-ring-color: rgba(119, 97, 36, 0.9);   /* keyboard focus color: gold text at 90% */
+  --bs-focus-ring-width: 3px;          /* keyboard focus outline thickness */
+}
+
+h1, h2, h3, h4, .h1, .h2, .h3, .h4 {
+  font-family: "Literata", Georgia, serif;   /* headings: Literata (Georgia if it fails to load) */
+  font-weight: 500;                          /* medium weight */
+  letter-spacing: -0.01em;                   /* letters 1% of the text size closer together */
+}
+a { text-decoration: none; }                 /* links show no underline until hovered (body text links add one in site.css) */
+img { max-width: 100%; display: block; }     /* pictures never overflow their box */
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid #776124;                /* keyboard focus: 3px gold text outline */
+  outline-offset: 3px;                       /* 3px gap between the outline and the element */
+  border-radius: 6px;                        /* outline corners rounded 6px */
+  box-shadow: none;                          /* Bootstrap's glow is replaced by the outline above */
+}
+
+
+/* --------------------------------------------------------------------------
+   3. Containers: one content width for the whole site
+   Bootstrap steps its containers at each breakpoint; BrainsConnected uses one
+   fluid width that stops growing at 1180px.
+   -------------------------------------------------------------------------- */
+.container {
+  max-width: 1180px;                         /* widest the content gets, including the side padding */
+  padding-left: 32px;                        /* space at the left edge of the content */
+  padding-right: 32px;                       /* space at the right edge */
+}
+.container-narrow { max-width: 880px; }      /* narrower column for quizzes and long reading */
+@media (max-width: 640px) {                  /* phones: 640px wide and narrower */
+  .container { padding-left: 18px; padding-right: 18px; }   /* smaller side margins on phones */
+  :root { --bs-body-font-size: 1rem; }       /* body text 16px on phones (17px on wider screens) */
+}
+
+
+/* --------------------------------------------------------------------------
+   4. Buttons
+   btn-primary is the coral button (signup, quiz actions); btn-outline-primary
+   is the outlined button (secondary actions). Both use fully round ends.
+   -------------------------------------------------------------------------- */
+.btn {
+  --bs-btn-font-weight: 700;                 /* bold button labels */
+  --bs-btn-padding-x: 26px;                  /* space at the left and right of the label */
+  --bs-btn-padding-y: 12px;                  /* space above and below the label */
+  --bs-btn-font-size: 1rem;                  /* label size: 16px */
+  --bs-btn-border-radius: 999px;             /* fully round ends */
+  --bs-btn-border-width: 2px;                /* outline thickness (outlined buttons) */
+  min-height: 44px;                          /* at least 44px tall, so fingers can hit it (WCAG 2.5.5) */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;   /* color changes fade over 0.2 seconds */
+}
+.btn:hover { transform: translateY(-1px); } /* lifts 1px on hover */
+.btn-lg { --bs-btn-padding-x: 32px; --bs-btn-padding-y: 15px; --bs-btn-font-size: 1.05rem; }   /* larger button: 32px sides, 15px top and bottom, about 17px text */
+.btn-primary {
+  --bs-btn-color: #FFFFFF;                   /* label: white */
+  --bs-btn-bg: #B8452A;                      /* fill: coral punch text (white on it is 5.4 to 1) */
+  --bs-btn-border-color: #B8452A;
+  --bs-btn-hover-color: #FFFFFF;
+  --bs-btn-hover-bg: #9E3A22;                /* fill on hover: coral punch deep */
+  --bs-btn-hover-border-color: #9E3A22;
+  --bs-btn-active-bg: #8A321D;               /* fill while pressed: deeper still */
+  --bs-btn-active-border-color: #8A321D;
+  --bs-btn-disabled-bg: #B8452A;
+  --bs-btn-disabled-border-color: #B8452A;
+  box-shadow: 0 8px 22px rgba(224, 96, 63, 0.28);   /* soft coral glow: 8px down, 22px blur, coral punch at 28% */
+}
+.btn-outline-primary {
+  --bs-btn-color: #2B2620;                   /* label: ink */
+  --bs-btn-bg: transparent;                  /* no fill */
+  --bs-btn-border-color: #DDA391;            /* outline: coral soft */
+  --bs-btn-hover-color: #B8452A;             /* label on hover: coral punch text */
+  --bs-btn-hover-bg: #FFFFFF;                /* fill on hover: white */
+  --bs-btn-hover-border-color: #B8452A;      /* outline on hover: coral punch text */
+  --bs-btn-active-color: #B8452A;
+  --bs-btn-active-bg: #FFFFFF;
+  --bs-btn-active-border-color: #B8452A;
+}
+@media (forced-colors: active) {             /* Windows high contrast mode: keep a visible button edge */
+  .btn { border: 2px solid ButtonText; }
+}
+
+
+/* --------------------------------------------------------------------------
+   5. Site header: logo, hamburger menu, and the menu row (Bootstrap navbar)
+   The hamburger button in the upper right opens the whole menu as a
+   dropdown on every screen. On laptops and wider (992px and up) the menu
+   row also shows under the logo, with Museum and Teach under Discover.
+   -------------------------------------------------------------------------- */
+.site-header { padding: 22px 0 16px; }      /* space above (22px) and below (16px) the header */
+.site-header .navbar {
+  padding: 0;                                /* the header supplies the spacing, not the navbar */
+  --bs-navbar-nav-link-padding-x: 0;         /* no side padding on menu items: the 22px gap spaces them */
+}
+.site-header .navbar > .container { flex-wrap: wrap; row-gap: 14px; }   /* logo and menu rows, 14px apart */
+.brand { display: flex; align-items: center; gap: 14px; color: inherit; margin: 0; padding: 0; }   /* mark and words side by side, 14px apart */
+.brand:hover { color: inherit; }
+.brand-mark { width: 52px; height: 52px; flex-shrink: 0; }   /* the three node mark: 52px square */
+.brand-text { display: flex; flex-direction: column; }
+.brand-text .h1 {
+  font-family: "Fraunces", Georgia, serif;   /* the wordmark keeps its own typeface (logo only) */
+  font-weight: 500;
+  font-size: 1.65rem;                        /* wordmark size: about 26px */
+  line-height: 1;                            /* lines exactly as tall as the text */
+  margin: 0;
+}
+.brand-brains { color: #9A4D36; }            /* "Brains": coral text */
+.brand-connected { color: #776124; }         /* "Connected": gold text */
+.brand-tag {
+  margin-top: 5px;                           /* 5px under the wordmark */
+  font-size: 0.78rem;                        /* tagline size: about 12.5px */
+  color: #5A5348;                            /* ink soft */
+  letter-spacing: 0.04em;                    /* letters spaced 4% of the text size apart */
+  text-transform: uppercase;
+}
+.site-header .navbar-nav { gap: 22px; align-items: center; }   /* 22px between menu items */
+.site-header .nav-link {
+  --bs-nav-link-padding-x: 0;                /* no side padding: the 22px gap spaces the items */
+  --bs-nav-link-padding-y: 4px;              /* 4px above and below each item */
+  color: #5A5348;                            /* menu words: ink soft */
+  font-weight: 600;
+  font-size: 0.95rem;                        /* menu text: about 15px */
+  border-bottom: 2px solid transparent;      /* room for the 2px underline that marks the current page */
+}
+.site-header .nav-link:hover { color: #9A4D36; border-bottom-color: #C9A84C; }   /* hover: coral text words, gold underline */
+.site-header .nav-link[aria-current="page"] { color: #9A4D36; border-bottom-color: #C9A84C; }   /* current page: coral text, gold underline */
+.site-header .nav-signup { margin-left: 6px; }   /* the signup button sits 6px beyond the last 22px gap */
+.site-header .nav-signup .btn {
+  --bs-btn-padding-x: 22px;                  /* menu button: 22px at the sides (smaller than page buttons) */
+  --bs-btn-padding-y: 10px;                  /* 10px above and below the label */
+  --bs-btn-font-size: 0.95rem;               /* label about 15px, the same as the menu words */
+  box-shadow: 0 5px 14px rgba(224, 96, 63, 0.25);   /* soft glow: 5px down, 14px blur, coral punch at 25% */
+}
+@media (min-width: 992px) {                  /* laptops and wider */
+  .site-header .site-nav-row { flex-basis: 100%; }   /* the menu row takes a full row under the logo */
+}
+
+/* Hamburger button: upper right on every page and every screen size */
+.site-menu { margin-left: auto; }            /* pushes the button to the right edge */
+.site-menu-btn {
+  width: 48px; height: 48px;                 /* 48px square: easy to tap */
+  border-radius: 50%;                        /* a circle */
+  border: 1.5px solid #C7CBCF;               /* outline: 1.5px silver light */
+  background: #FFFFFF;                       /* white */
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: border-color 0.2s, background-color 0.2s;   /* color changes fade over 0.2 seconds */
+}
+.site-menu-btn:hover,
+.site-menu-btn[aria-expanded="true"] { border-color: #B8452A; }   /* outline turns coral punch text on hover and while open */
+.site-menu-icon, .site-menu-icon::before, .site-menu-icon::after,
+.site-menu-icon > span {
+  display: block; width: 20px; height: 2px;  /* each of the three bars: 20px wide, 2px thick */
+  background: #2B2620; border-radius: 2px;   /* ink, slightly rounded ends */
+}
+.site-menu-icon { position: relative; background: transparent; }   /* the middle bar is the inner span */
+.site-menu-icon::before, .site-menu-icon::after { content: ""; position: absolute; left: 0; }
+.site-menu-icon::before { top: -7px; }       /* top bar, 7px above the middle */
+.site-menu-icon::after { top: 7px; }         /* bottom bar, 7px below the middle */
+
+/* Dropdown menus (the hamburger's and Discover's) */
+.dropdown-menu {
+  --bs-dropdown-bg: #FFFFFF;                 /* white panel */
+  --bs-dropdown-border-width: 0;             /* no outline */
+  --bs-dropdown-border-radius: 18px;         /* corners rounded 18px */
+  --bs-dropdown-box-shadow: 0 16px 40px rgba(43, 38, 32, 0.16);   /* shadow: 16px down, 40px blur, ink at 16% */
+  --bs-dropdown-padding-y: 10px;             /* 10px above the first item and below the last */
+  --bs-dropdown-min-width: 280px;            /* at least 280px wide, so the signup button fits on one line */
+  --bs-dropdown-item-padding-x: 20px;        /* item text 20px from the sides */
+  --bs-dropdown-item-padding-y: 10px;        /* items 10px above and below: about 44px tall, finger size */
+  --bs-dropdown-link-color: #2B2620;         /* item words: ink */
+  --bs-dropdown-link-hover-color: #B8452A;   /* hover: coral punch text */
+  --bs-dropdown-link-hover-bg: #F5EDE1;      /* hover: tan background */
+  --bs-dropdown-link-active-color: #FFFFFF;  /* while pressed: white words */
+  --bs-dropdown-link-active-bg: #B8452A;     /* while pressed: coral punch text background */
+  --bs-dropdown-header-color: #776124;       /* section names (Discover): gold text */
+  --bs-dropdown-divider-bg: #EDE1D0;         /* divider lines: tan deep */
+  --bs-dropdown-font-size: 1rem;             /* 16px text */
+  box-shadow: var(--bs-dropdown-box-shadow);
+}
+.dropdown-item { font-weight: 600; }         /* semibold item words */
+.dropdown-item[aria-current="page"] { color: #9A4D36; box-shadow: inset 4px 0 0 #C9A84C; }   /* current page: coral text with a 4px gold bar at the left */
+.dropdown-header {
+  font-size: 0.78rem;                        /* section name: about 12.5px */
+  font-weight: 700;
+  letter-spacing: 0.06em;                    /* letters spaced 6% of the text size apart */
+  text-transform: uppercase;
+  padding-top: 8px;                          /* 8px above the section name */
+}
+.site-menu .dropdown-menu { margin-top: 8px !important; }   /* the hamburger's menu opens 8px below the button */
+.site-menu-signup { padding: 10px 16px 6px; }   /* signup button: 10px above, 16px at the sides, 6px below */
+
+/* Discover in the menu row: looks like the other menu words, with a small arrow */
+.site-header .dropdown-toggle { background: none; border: 0; border-bottom: 2px solid transparent; }
+.site-header .dropdown-toggle::after { margin-left: 6px; vertical-align: 2px; }   /* the arrow: 6px after the word, raised 2px */
+.site-header .dropdown-toggle.is-current { color: #9A4D36; border-bottom-color: #C9A84C; }   /* on Museum or Teach pages: coral text, gold underline */
+.site-header .site-nav-row .dropdown-menu { --bs-dropdown-min-width: 200px; margin-top: 10px; }   /* Discover's menu: at least 200px wide, 10px below the word */
+@media (max-width: 640px) {                  /* phones */
+  .site-header { padding: 16px 0 10px; }
+  .brand { gap: 10px; }
+  .brand-mark { width: 36px; height: 36px; } /* smaller mark: 36px */
+  .brand-text .h1 { font-size: 1.25rem; }    /* smaller wordmark: 20px */
+  .brand-tag { display: none; }              /* tagline hidden to save room */
+  .site-menu-btn { width: 44px; height: 44px; }   /* hamburger: 44px on phones */
+}
+
+
+/* --------------------------------------------------------------------------
+   6. Skip link (for keyboard users): hidden until it gets focus
+   Uses Bootstrap's visually-hidden-focusable class; this styles it when shown.
+   -------------------------------------------------------------------------- */
+.skip-link:focus {
+  position: absolute; left: 12px; top: 0; z-index: 1100;   /* top left, above everything */
+  background: #9A4D36; color: #FFFFFF;       /* white on coral text */
+  padding: 12px 20px;                        /* 12px above and below, 20px at the sides */
+  border-radius: 0 0 10px 10px;              /* rounded bottom corners only */
+  font-weight: 700;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. Site footer
+   -------------------------------------------------------------------------- */
+.site-footer { padding: 30px 0 42px; text-align: center; border-top: 1px solid #C7CBCF; }   /* 30px above, 42px below, silver light line on top */
+.site-footer p { color: #5A5348; font-size: 0.9rem; margin: 4px 0; }   /* ink soft, about 14px */
+.footer-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 22px; margin-bottom: 16px; }   /* links centered, 22px apart */
+.footer-nav a { font-size: 0.9rem; font-weight: 600; color: #5A5348; display: inline-block; padding: 8px 2px; }   /* 8px padding keeps each link finger size */
+.footer-nav a:hover { color: #9A4D36; }
+.foot-brand-row { display: flex; justify-content: center; margin: 10px 0 12px; }
+.foot-brand { display: inline-flex; align-items: center; gap: 12px; text-align: left; }
+.foot-brand svg { width: 46px; height: 46px; flex: none; }   /* footer mark: 46px square */
+.foot-word { display: flex; flex-direction: column; }
+.foot-name { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.15; }
+.foot-name .fb { color: #9A4D36; }           /* "Brains": coral text */
+.foot-name .fc { color: #776124; }           /* "Connected": gold text */
+.foot-tag { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5348; margin-top: 2px; }
+.foot-brand:hover .foot-name, .foot-brand:focus-visible .foot-name { text-decoration: underline; text-underline-offset: 4px; }
+.foot-address a { color: #9A4D36; text-decoration: underline; text-underline-offset: 2px; }
+.social-row { display: flex; justify-content: center; gap: 16px; margin: 12px 0 10px; }
+.social-row a {
+  width: 44px; height: 44px;                 /* round buttons, 44px across (finger size) */
+  border-radius: 50%;                        /* a circle */
+  background: #EDE1D0; color: #2B2620;       /* tan deep circle, ink letters (11.6 to 1 contrast) */
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.95rem;
+  transition: background-color 0.2s, color 0.2s;
+}
+.social-row a:hover, .social-row a:focus-visible { background: #B8452A; color: #FFFFFF; }   /* hover: white on coral punch text */
+.site-footer .fine { color: #5A5348; font-size: 14px; margin: 8px auto 0; }
+
+
+/* --------------------------------------------------------------------------
+   8. Cards (Bootstrap .card), the base for every card on the site
+   site.css adds each kind's own look (stories, features, lessons).
+   -------------------------------------------------------------------------- */
+.card {
+  --bs-card-bg: #FFFFFF;                     /* white */
+  --bs-card-border-width: 0;                 /* no outline */
+  --bs-card-border-radius: 22px;             /* corners rounded 22px */
+  --bs-card-inner-border-radius: 22px;
+  --bs-card-spacer-x: 24px;                  /* card text inset from the sides */
+  --bs-card-spacer-y: 22px;                  /* card text inset from top and bottom */
+  --bs-card-color: #2B2620;                  /* ink */
+  box-shadow: 0 2px 10px rgba(43, 38, 32, 0.05);   /* soft shadow: 2px down, 10px blur, ink at 5% */
+}
+
+
+/* --------------------------------------------------------------------------
+   9. Pills (Bootstrap .nav-pills): the four path tabs on Resources
+   -------------------------------------------------------------------------- */
+.nav-pills {
+  --bs-nav-pills-border-radius: 999px;       /* fully round ends */
+  --bs-nav-pills-link-active-bg: #B8452A;    /* chosen tab: coral punch text fill */
+  --bs-nav-pills-link-active-color: #FFFFFF; /* chosen tab: white words */
+  --bs-nav-link-color: #2B2620;              /* other tabs: ink words */
+  --bs-nav-link-hover-color: #B8452A;        /* hover: coral punch text */
+  --bs-nav-link-padding-x: 20px;             /* 20px at the sides of each tab */
+  --bs-nav-link-padding-y: 10px;             /* 10px above and below */
+  --bs-nav-link-font-weight: 700;
+  background: #FFFFFF;                       /* white track behind the tabs */
+  border-radius: 999px;
+  padding: 6px;                              /* 6px between the track edge and the tabs */
+  gap: 6px;                                  /* 6px between tabs */
+  display: inline-flex;
+  box-shadow: 0 2px 10px rgba(43, 38, 32, 0.05);
+}
+.nav-pills .nav-link { min-height: 44px; }   /* finger size */
+@media (max-width: 640px) {                  /* phones: the four tabs sit in a 2 by 2 grid */
+  .nav-pills { display: grid; grid-template-columns: 1fr 1fr; border-radius: 20px; width: 100%; }
+  .nav-pills .nav-link { border-radius: 14px; }
+}
+
+
+/* --------------------------------------------------------------------------
+   10. Pop up window (Bootstrap .modal): the Brain Data Policy on the home page
+   -------------------------------------------------------------------------- */
+.modal {
+  --bs-modal-width: 760px;                   /* widest the window gets */
+  --bs-modal-border-radius: 22px;            /* rounded corners */
+  --bs-modal-border-width: 0;                /* no outline */
+  --bs-modal-padding: 44px 48px 40px;        /* text inset: 44px top, 48px sides, 40px bottom */
+  --bs-modal-box-shadow: 0 24px 60px rgba(43, 38, 32, 0.28);   /* shadow: 24px down, 60px blur, ink at 28% */
+}
+.modal-backdrop { --bs-backdrop-bg: #2B2620; --bs-backdrop-opacity: 0.55; }   /* page behind dims to ink at 55% */
+@media (max-width: 640px) { .modal { --bs-modal-padding: 40px 22px 28px; } }  /* phones: narrower side insets */
+
+
+/* --------------------------------------------------------------------------
+   11. Museum exhibits: the exhibit bar under the logo
+   Links to the museum and the four exhibits, the Kid mode switch, the Pause
+   motion button, and the signup button. It stays at the top of the window
+   while you scroll (Bootstrap sticky-top) on screens wider than 640px.
+   The Kid mode and Pause motion buttons keep their own look in each
+   exhibit's .css file.
+   -------------------------------------------------------------------------- */
+.museum-nav {
+  background: rgba(245, 237, 225, 0.94);    /* tan at 94%, so text scrolling under it stays faint */
+  box-shadow: 0 2px 14px rgba(43, 38, 32, 0.05);   /* soft shadow under the bar: 2px down, 14px blur, ink at 5% */
+}
+.museum-nav > .container {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 10px 18px;                            /* 10px between rows, 18px between items */
+  padding-top: 11px; padding-bottom: 11px;   /* bar height: 11px above and below the buttons */
+}
+.museum-nav .nav { gap: 4px 20px; flex-wrap: nowrap; margin-right: auto; }   /* exhibit links, 20px apart, pushing the buttons right */
+.museum-nav .nav-link {
+  padding: 6px 0;                            /* 6px above and below each link, none at the sides */
+  color: #5A5348;                            /* ink soft */
+  font-size: 13px;                           /* link text: 13px */
+  white-space: nowrap;                       /* a name never breaks across two lines */
+}
+.museum-nav .nav-link:hover,
+.museum-nav .nav-link[aria-current="page"] { color: #B8452A; }   /* hover and current exhibit: coral punch text */
+.museum-nav .nav-link[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }   /* current exhibit underlined, 4px below the letters */
+.museum-nav .btn {
+  --bs-btn-padding-x: 16px;                  /* signup button in the bar: 16px at the sides */
+  --bs-btn-padding-y: 7px;                   /* 7px above and below */
+  --bs-btn-font-size: 13px;                  /* 13px label */
+  min-height: 36px;                          /* 36px tall, like the Kid mode and Pause motion buttons */
+  box-shadow: 0 5px 14px rgba(224, 96, 63, 0.25);   /* soft glow: 5px down, 14px blur, coral punch at 25% */
+  white-space: nowrap;
+}
+@media (max-width: 1060px) {                 /* narrower than 1060px: the exhibit links get their own row */
+  .museum-nav .nav { order: 3; width: 100%; flex-wrap: wrap; gap: 4px 16px; }
+  .museum-nav .nav-link { font-size: 14px; }   /* 14px links on the second row */
+}
+@media (max-width: 640px) {                  /* phones: the bar scrolls with the page instead of covering it */
+  .museum-nav.sticky-top { position: static; }
+  .museum-nav > .container { padding-top: 10px; padding-bottom: 10px; }
+}
+.museum-header { padding-bottom: 16px; }     /* exhibit pages: 16px between the logo and the exhibit bar */
+.modal .btn-close {
+  position: absolute; top: 16px; right: 16px;   /* close button in the top right corner, 16px from each edge */
+  width: 44px; height: 44px;                    /* 44px square: finger size */
+  border-radius: 50%;                           /* a circle */
+  border: 1.5px solid #E6D9C6;                  /* light tan ring */
+  background-size: 14px;                        /* the X inside: 14px */
+  opacity: 1;                                   /* fully visible (Bootstrap fades it by default) */
+}
+.modal .btn-close:hover, .modal .btn-close:focus-visible { border-color: #B8452A; }   /* ring turns coral punch text */

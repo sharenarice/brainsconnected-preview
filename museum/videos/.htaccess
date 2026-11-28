@@ -1,0 +1,6 @@
+# Museum videos play only inside our own pages (watch and share, never download).
+# A video file opened directly, or embedded by another site, gets "Forbidden".
+# Needs Apache mod_rewrite, which cPanel hosting has on by default.
+RewriteEngine On
+RewriteCond %{HTTP_REFERER} !^https?://(www\.)?brainsconnected\.com/ [NC]
+RewriteRule \.mp4$ - [F,NC,L]

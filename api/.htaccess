@@ -1,0 +1,4 @@
+# Only collect.php and report.php are meant to be opened from a browser.
+<Files "config.php">
+  Require all denied
+</Files>

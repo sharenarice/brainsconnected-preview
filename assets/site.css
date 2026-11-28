@@ -1,0 +1,2261 @@
+/* ==========================================================================
+   BrainsConnected site stylesheet (assets/site.css)
+   --------------------------------------------------------------------------
+   What it is for: the look of each page part on every page except the four
+   museum exhibits (each exhibit has its own museum/<page>.css): page heroes,
+   story and feature cards, quizzes, resource shelves, lesson plans, the
+   signup form, the Team page, and the Brain Data Policy text.
+
+   It builds on Bootstrap. Each page loads, in this order (later files win):
+     1. assets/bootstrap/bootstrap.min.css  Bootstrap 5.3: grid, navbar, buttons, cards, tabs, pop up window
+     2. assets/fonts.css                    the fonts
+     3. assets/bc-bootstrap.css             the brand theme: colors, fonts, header, footer, buttons, cards
+     4. assets/site.css                     this file
+   Layout (columns, rows, spacing between cards) comes from Bootstrap classes in the HTML, such as
+   "row row-cols-md-2 g-4" (a row of 2 columns on tablets and wider, 24px gaps). This file only styles
+   what is inside them.
+
+   How to read it: every number and color has a comment saying what it is (a color's name, what a size
+   measures). Colors use the palette names in assets/bc-bootstrap.css, section 1; for example
+   var(--coral-text) is the coral used for words. px = screen pixels; rem = multiples of 16px.
+   Rules are read top to bottom and later rules win, so to change a look, search for the class name from
+   the bottom of the file up and edit the last rule that sets it.
+
+   Contents (in order):
+     1. Core page parts: section headings, page hero, dots and status tags, callouts, resource list,
+        checklist, quiz, true or false quiz, lesson plans, gasp facts, responsive tweaks
+     2. Section headers, article cards, start here cards, wave dividers, founder card, newsletter band, team cards
+     3. Accessibility and sizing layer: readable link underlines, small labels, tablet and phone widths
+     4. Home page: hero, latest stories, six ways to take part, welcome letter
+     5. Connect page: signup form, social links, sponsor list, event cards, topics toggle
+     6. Inner pages in the home page look: heroes, section titles, link colors, cards, Teach, Museum, Team,
+        Connect, Quizzes, reduced motion
+     7. Home page additions: newsletter button in Latest stories, the policy card, the Brain Data Policy text
+     8. Team page: the founders' story and the founder's letter
+     9. Bootstrap grid rows and buttons inside cards
+   ========================================================================== */
+/* ---------- Section furniture ---------- */
+.section-heading h2,
+.section-heading h3 {
+  margin: 0;   /* space outside the edge: 0 on every side */
+}
+/* ---------- Sub-page hero ---------- */
+.page-hero {
+  position: relative;
+}
+.page-hero-inner {
+  position: relative;
+  z-index: 1;   /* stacking order 1 (higher numbers sit on top) */
+}
+.crumb {
+  margin-bottom: 14px;   /* space outside, bottom: 14px */
+}
+.crumb a {
+  font-weight: 600;   /* semibold weight */
+}
+.crumb a:hover {
+  color: var(--coral);   /* text color: coral */
+}
+/* ---------- Generic cards ---------- */
+.dot {
+  width: 8px;   /* width: 8px */
+  height: 8px;   /* height: 8px */
+  border-radius: 50%;   /* corner rounding: a circle */
+  flex-shrink: 0;   /* flex shrink: 0 */
+  display: inline-block;
+}
+.dot.coral {
+  background: var(--coral-text);   /* background: coral text */
+}
+.dot.gold {
+  background: var(--gold);   /* background: gold */
+}
+.dot.silver {
+  background: var(--silver);   /* background: silver */
+}
+.status {
+  font-size: 0.72rem;   /* text size: 11.52px */
+  font-weight: 700;   /* bold weight */
+  letter-spacing: 0.06em;   /* space between letters: 0.06em (em: a share of the text size) */
+  text-transform: uppercase;
+  padding: 5px 12px;   /* space inside the edge: 5px top and bottom, 12px left and right */
+  border-radius: 999px;   /* corner rounding: fully round ends */
+  white-space: nowrap;
+}
+.status.live {
+  background: var(--gold-soft);   /* background: gold soft */
+  color: #5a4710;   /* text color: #5A4710, close to gold text */
+}
+.status.soon {
+  background: var(--tan);   /* background: tan */
+  color: var(--ink-soft);   /* text color: ink soft */
+}
+/* ---------- Callouts ---------- */
+.callout {
+  background: var(--white);   /* background: white */
+  border-radius: 14px;   /* corner rounding: 14px */
+  margin: 26px 0;   /* space outside the edge: 26px top and bottom, 0 left and right */
+  box-shadow: 0 2px 10px rgba(43, 38, 32, 0.05);   /* shadow 0 across, 2px down, 10px blur, ink at 5% opacity */
+}
+.callout p {
+  margin: 0;   /* space outside the edge: 0 on every side */
+  color: var(--ink-soft);   /* text color: ink soft */
+  font-size: 0.96rem;   /* text size: 15.36px */
+}
+.callout p + p {
+  margin-top: 10px;   /* space outside, top: 10px */
+}
+.callout strong {
+  color: var(--ink);   /* text color: ink */
+}
+.callout h4 {
+  font-size: 1.05rem;   /* text size: 16.8px */
+  margin: 0 0 8px;   /* space outside the edge: 0 top, 0 left and right, 8px bottom */
+}
+/* ---------- Resource list ---------- */
+.res-group {
+  margin-bottom: 46px;   /* space outside, bottom: 46px */
+}
+.res-group > p.intro {
+  color: var(--ink-soft);   /* text color: ink soft */
+  max-width: 700px;   /* widest it gets: 700px */
+  margin: 0 0 22px;   /* space outside the edge: 0 top, 0 left and right, 22px bottom */
+}
+.res-item {
+  background: var(--white);   /* background: white */
+  border-radius: 16px;   /* corner rounding: 16px */
+  margin-bottom: 14px;   /* space outside, bottom: 14px */
+  box-shadow: 0 2px 8px rgba(43, 38, 32, 0.05);   /* shadow 0 across, 2px down, 8px blur, ink at 5% opacity */
+  transition: transform 0.16s, box-shadow 0.16s;   /* motion timing: 0.16s, 0.16s (s = seconds, ms = thousandths of a second) */
+}
+.res-item:hover {
+  transform: translateY(-2px);   /* moves 2px up */
+  box-shadow: 0 10px 20px rgba(43, 38, 32, 0.09);   /* shadow 0 across, 10px down, 20px blur, ink at 9% opacity */
+}
+.res-item h4 {
+  font-size: 1.08rem;   /* text size: 17.28px */
+  margin: 0 0 6px;   /* space outside the edge: 0 top, 0 left and right, 6px bottom */
+  display: flex;
+  align-items: baseline;
+  gap: 10px;   /* space between items: 10px */
+  flex-wrap: wrap;
+}
+.res-item p {
+  margin: 0;   /* space outside the edge: 0 on every side */
+  color: var(--ink-soft);   /* text color: ink soft */
+  font-size: 0.94rem;   /* text size: 15.04px */
+}
+.res-item .tag {
+  font-family: "Atkinson Hyperlegible Next", Verdana, sans-serif;
+  font-size: 0.68rem;   /* text size: 10.88px */
+  font-weight: 700;   /* bold weight */
+  letter-spacing: 0.07em;   /* space between letters: 0.07em (em: a share of the text size) */
+  text-transform: uppercase;
+  color: var(--ink-soft);   /* text color: ink soft */
+  background: var(--tan-deep);   /* background: tan deep */
+  padding: 3px 10px;   /* space inside the edge: 3px top and bottom, 10px left and right */
+  border-radius: 999px;   /* corner rounding: fully round ends */
+}
+.res-item .links {
+  margin-top: 10px;   /* space outside, top: 10px */
+  display: flex;
+  gap: 18px;   /* space between items: 18px */
+  flex-wrap: wrap;
+}
+.res-item .links a {
+  font-size: 0.88rem;   /* text size: 14.08px */
+  font-weight: 600;   /* semibold weight */
+}
+/* ---------- Checklist ---------- */
+.checklist {
+  list-style: none;
+  margin: 0;   /* space outside the edge: 0 on every side */
+  padding: 0;   /* space inside the edge: 0 on every side */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;   /* space between items: 12px */
+}
+.checklist li {
+  display: flex;
+  gap: 13px;   /* space between items: 13px */
+  align-items: flex-start;
+  font-size: 0.96rem;   /* text size: 15.36px */
+  color: var(--ink-soft);   /* text color: ink soft */
+}
+.checklist li strong {
+  color: var(--ink);   /* text color: ink */
+}
+.checklist li::before {
+  content: "";
+  width: 20px;   /* width: 20px */
+  height: 20px;   /* height: 20px */
+  flex-shrink: 0;   /* flex shrink: 0 */
+  margin-top: 3px;   /* space outside, top: 3px */
+  border-radius: 6px;   /* corner rounding: 6px */
+  border: 2px solid var(--gold);   /* line around the edge: 2px solid gold */
+  background: var(--white);   /* background: white */
+}
+/* ---------- Quiz ---------- */
+.quiz-shell {
+  background: var(--white);   /* background: white */
+  border-radius: var(--radius);   /* corner rounding: 22px (the shared --radius) */
+  padding: 36px 40px 40px;   /* space inside the edge: 36px top, 40px left and right, 40px bottom */
+  box-shadow: 0 4px 18px rgba(43, 38, 32, 0.07);   /* shadow 0 across, 4px down, 18px blur, ink at 7% opacity */
+}
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;   /* space between items: 16px */
+  margin-bottom: 26px;   /* space outside, bottom: 26px */
+}
+.progress-track {
+  flex: 1;   /* how it grows and shrinks in its row: 1 */
+  height: 8px;   /* height: 8px */
+  background: var(--tan-deep);   /* background: tan deep */
+  border-radius: 999px;   /* corner rounding: fully round ends */
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;   /* height: 100% of the box around it */
+  width: 0%;   /* width: 0% of the box around it */
+  border-radius: 999px;   /* corner rounding: fully round ends */
+  transition: width 0.35s ease;   /* motion timing: 0.35s (s = seconds, ms = thousandths of a second) */
+}
+.progress-label {
+  font-size: 0.82rem;   /* text size: 13.12px */
+  font-weight: 700;   /* bold weight */
+  color: var(--silver);   /* text color: silver */
+  letter-spacing: 0.05em;   /* space between letters: 0.05em (em: a share of the text size) */
+  white-space: nowrap;
+}
+.q-block[hidden] {
+  display: none;
+}
+.q-block h3 {
+  font-size: 1.45rem;   /* text size: 23.2px */
+  line-height: 1.3;   /* line spacing: 1.3 times the text size */
+  margin-bottom: 6px;   /* space outside, bottom: 6px */
+}
+.q-block .q-sub {
+  color: var(--silver);   /* text color: silver */
+  font-size: 0.9rem;   /* text size: 14.4px */
+  margin: 0 0 22px;   /* space outside the edge: 0 top, 0 left and right, 22px bottom */
+}
+.opts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;   /* space between items: 12px */
+}
+.opt {
+  text-align: left;
+  width: 100%;   /* width: 100% of the box around it */
+  font-family: "Atkinson Hyperlegible Next", Verdana, sans-serif;
+  font-size: 0.98rem;   /* text size: 15.68px */
+  font-weight: 600;   /* semibold weight */
+  color: var(--ink);   /* text color: ink */
+  background: var(--tan);   /* background: tan */
+  border: 2px solid transparent;   /* line around the edge: 2px solid */
+  border-radius: 14px;   /* corner rounding: 14px */
+  padding: 16px 20px;   /* space inside the edge: 16px top and bottom, 20px left and right */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 14px;   /* space between items: 14px */
+  transition: border-color 0.18s, background 0.18s, transform 0.12s;   /* motion timing: 0.18s, 0.18s, 0.12s (s = seconds, ms = thousandths of a second) */
+}
+.opt:hover {
+  border-color: var(--gold);   /* border color: gold */
+  transform: translateY(-1px);   /* moves 1px up */
+}
+.opt.picked {
+  border-color: var(--coral);   /* border color: coral */
+  background: #F9EFEA;   /* background: #F9EFEA, close to pale tan */
+}
+.opt .opt-key {
+  width: 26px;   /* width: 26px */
+  height: 26px;   /* height: 26px */
+  border-radius: 50%;   /* corner rounding: a circle */
+  background: var(--white);   /* background: white */
+  color: var(--silver);   /* text color: silver */
+  font-size: 0.8rem;   /* text size: 12.8px */
+  font-weight: 700;   /* bold weight */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;   /* flex shrink: 0 */
+}
+.opt.picked .opt-key {
+  background: var(--coral-text);   /* background: coral text */
+  color: var(--white);   /* text color: white */
+}
+.link-btn {
+  background: none;
+  border: none;
+  font-family: "Atkinson Hyperlegible Next", Verdana, sans-serif;
+  font-size: 0.9rem;   /* text size: 14.4px */
+  font-weight: 600;   /* semibold weight */
+  color: var(--ink-soft);   /* text color: ink soft */
+  cursor: pointer;
+  padding: 8px 4px;   /* space inside the edge: 8px top and bottom, 4px left and right */
+}
+.link-btn:hover {
+  color: var(--coral);   /* text color: coral */
+}
+.link-btn[disabled] {
+  opacity: 0.35;   /* 35% opaque */
+  cursor: default;
+}
+.link-btn[disabled]:hover {
+  color: var(--ink-soft);   /* text color: ink soft */
+}
+/* Quiz results */
+.result-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;   /* space between items: 18px */
+  flex-wrap: wrap;
+  margin-bottom: 8px;   /* space outside, bottom: 8px */
+}
+.result-badge {
+  width: 66px;   /* width: 66px */
+  height: 66px;   /* height: 66px */
+  border-radius: 50%;   /* corner rounding: a circle */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;   /* flex shrink: 0 */
+}
+.result-head h3 {
+  font-size: 1.75rem;   /* text size: 28px */
+  margin: 0;   /* space outside the edge: 0 on every side */
+}
+.result-tagline {
+  color: var(--gold);   /* text color: gold */
+  font-weight: 700;   /* bold weight */
+  font-size: 0.8rem;   /* text size: 12.8px */
+  letter-spacing: 0.08em;   /* space between letters: 0.08em (em: a share of the text size) */
+  text-transform: uppercase;
+  margin: 2px 0 0;   /* space outside the edge: 2px top, 0 left and right, 0 bottom */
+}
+.result-body p {
+  color: var(--ink-soft);   /* text color: ink soft */
+}
+.result-body h4 {
+  font-size: 1.06rem;   /* text size: 16.96px */
+  margin: 24px 0 8px;   /* space outside the edge: 24px top, 0 left and right, 8px bottom */
+}
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;   /* space between items: 12px */
+  margin-bottom: 9px;   /* space outside, bottom: 9px */
+  font-size: 0.88rem;   /* text size: 14.08px */
+}
+.bar-row .bar-label {
+  width: 148px;   /* width: 148px */
+  flex-shrink: 0;   /* flex shrink: 0 */
+  color: var(--ink-soft);   /* text color: ink soft */
+  font-weight: 600;   /* semibold weight */
+}
+.bar-track {
+  display: block;
+  flex: 1;   /* how it grows and shrinks in its row: 1 */
+  height: 10px;   /* height: 10px */
+  background: var(--tan-deep);   /* background: tan deep */
+  border-radius: 999px;   /* corner rounding: fully round ends */
+  overflow: hidden;
+}
+.bar-fill {
+  display: block;
+  height: 100%;   /* height: 100% of the box around it */
+  border-radius: 999px;   /* corner rounding: fully round ends */
+  transition: width 0.6s ease;   /* motion timing: 0.6s (s = seconds, ms = thousandths of a second) */
+}
+.bar-row .bar-pct {
+  width: 40px;   /* width: 40px */
+  text-align: right;
+  color: var(--silver);   /* text color: silver */
+  font-weight: 700;   /* bold weight */
+  font-size: 0.8rem;   /* text size: 12.8px */
+}
+.evidence {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;   /* space between items: 8px */
+  font-size: 0.78rem;   /* text size: 12.48px */
+  font-weight: 700;   /* bold weight */
+  letter-spacing: 0.05em;   /* space between letters: 0.05em (em: a share of the text size) */
+  text-transform: uppercase;
+  padding: 6px 14px;   /* space inside the edge: 6px top and bottom, 14px left and right */
+  border-radius: 999px;   /* corner rounding: fully round ends */
+  margin-bottom: 4px;   /* space outside, bottom: 4px */
+}
+.evidence.solid {
+  background: var(--gold-soft);   /* background: gold soft */
+  color: #5a4710;   /* text color: #5A4710, close to gold text */
+}
+.evidence.mixed {
+  background: var(--tan-deep);   /* background: tan deep */
+  color: var(--ink-soft);   /* text color: ink soft */
+}
+.evidence.early {
+  background: #F3DED6;   /* background: #F3DED6, close to pale coral */
+  color: #8d4128;   /* text color: #8D4128, close to dark coral */
+}
+/* ---------- True / false mini quiz ---------- */
+.tf-item {
+  background: var(--white);   /* background: white */
+  border-radius: 16px;   /* corner rounding: 16px */
+  padding: 22px 26px;   /* space inside the edge: 22px top and bottom, 26px left and right */
+  margin-bottom: 14px;   /* space outside, bottom: 14px */
+  box-shadow: 0 2px 8px rgba(43, 38, 32, 0.05);   /* shadow 0 across, 2px down, 8px blur, ink at 5% opacity */
+}
+.tf-item p.claim {
+  margin: 0 0 14px;   /* space outside the edge: 0 top, 0 left and right, 14px bottom */
+  font-weight: 600;   /* semibold weight */
+  font-size: 1.02rem;   /* text size: 16.32px */
+}
+.tf-btns {
+  display: flex;
+  gap: 10px;   /* space between items: 10px */
+}
+.tf-btn {
+  font-family: "Atkinson Hyperlegible Next", Verdana, sans-serif;
+  font-size: 0.9rem;   /* text size: 14.4px */
+  font-weight: 700;   /* bold weight */
+  padding: 9px 24px;   /* space inside the edge: 9px top and bottom, 24px left and right */
+  border-radius: 999px;   /* corner rounding: fully round ends */
+  border: 2px solid var(--silver-light);   /* line around the edge: 2px solid silver light */
+  background: var(--white);   /* background: white */
+  color: var(--ink-soft);   /* text color: ink soft */
+  cursor: pointer;
+  transition: all 0.16s;   /* motion timing: 0.16s (s = seconds, ms = thousandths of a second) */
+}
+.tf-btn:hover {
+  border-color: var(--gold);   /* border color: gold */
+  color: var(--coral);   /* text color: coral */
+}
+.tf-btn.right {
+  background: var(--gold-soft);   /* background: gold soft */
+  border-color: var(--gold);   /* border color: gold */
+  color: #5a4710;   /* text color: #5A4710, close to gold text */
+}
+.tf-btn.wrong {
+  background: #F3DED6;   /* background: #F3DED6, close to pale coral */
+  border-color: var(--coral-soft);   /* border color: coral soft */
+  color: #8d4128;   /* text color: #8D4128, close to dark coral */
+}
+.tf-answer {
+  margin: 14px 0 0;   /* space outside the edge: 14px top, 0 left and right, 0 bottom */
+  font-size: 0.93rem;   /* text size: 14.88px */
+  color: var(--ink-soft);   /* text color: ink soft */
+}
+.tf-answer[hidden] {
+  display: none;
+}
+.tf-answer strong {
+  color: var(--ink);   /* text color: ink */
+}
+/* ---------- Lesson plans ---------- */
+.lesson {
+  background: var(--white);   /* background: white */
+  border-radius: var(--radius);   /* corner rounding: 22px (the shared --radius) */
+  padding: 0;   /* space inside the edge: 0 on every side */
+  margin-bottom: 22px;   /* space outside, bottom: 22px */
+  box-shadow: 0 2px 10px rgba(43, 38, 32, 0.06);   /* shadow 0 across, 2px down, 10px blur, ink at 6% opacity */
+}
+.lesson > summary {
+  padding: 26px 30px;   /* space inside the edge: 26px top and bottom, 30px left and right */
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 18px;   /* space between items: 18px */
+  flex-wrap: wrap;
+}
+.lesson > summary::-webkit-details-marker {
+  display: none;
+}
+.lesson > summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 1.5rem;   /* text size: 24px */
+  color: var(--coral);   /* text color: coral */
+  font-weight: 400;   /* regular weight */
+  line-height: 1;   /* line spacing: 1 times the text size */
+  transition: transform 0.2s;   /* motion timing: 0.2s (s = seconds, ms = thousandths of a second) */
+}
+.lesson[open] > summary::after {
+  content: "−";
+}
+.lesson > summary:hover {
+  background: #FDFAF6;   /* background: #FDFAF6, close to pale tan */
+}
+.grade-chip {
+  font-size: 0.8rem;   /* text size: 12.8px */
+  font-weight: 700;   /* bold weight */
+  letter-spacing: 0.05em;   /* space between letters: 0.05em (em: a share of the text size) */
+  padding: 7px 16px;   /* space inside the edge: 7px top and bottom, 16px left and right */
+  border-radius: 999px;   /* corner rounding: fully round ends */
+  background: var(--tan-deep);   /* background: tan deep */
+  color: var(--ink-soft);   /* text color: ink soft */
+  white-space: nowrap;
+  flex-shrink: 0;   /* flex shrink: 0 */
+}
+.lesson summary h3 {
+  font-size: 1.22rem;   /* text size: 19.52px */
+  margin: 0;   /* space outside the edge: 0 on every side */
+  flex: 1;   /* how it grows and shrinks in its row: 1 */
+  min-width: 220px;   /* narrowest it gets: 220px */
+}
+.lesson-inner {
+  padding: 4px 30px 32px;   /* space inside the edge: 4px top, 30px left and right, 32px bottom */
+  border-top: 1px solid var(--tan-deep);   /* top edge line: 1px solid tan deep */
+}
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;   /* space between items: 26px */
+  padding: 20px 0 24px;   /* space inside the edge: 20px top, 0 left and right, 24px bottom */
+  margin-bottom: 4px;   /* space outside, bottom: 4px */
+}
+.meta-item {
+  font-size: 0.88rem;   /* text size: 14.08px */
+}
+.meta-item span {
+  display: block;
+  font-size: 0.7rem;   /* text size: 11.2px */
+  font-weight: 700;   /* bold weight */
+  letter-spacing: 0.08em;   /* space between letters: 0.08em (em: a share of the text size) */
+  text-transform: uppercase;
+  color: var(--silver);   /* text color: silver */
+  margin-bottom: 3px;   /* space outside, bottom: 3px */
+}
+.meta-item strong {
+  color: var(--ink);   /* text color: ink */
+  font-weight: 600;   /* semibold weight */
+}
+.lesson-inner h4 {
+  font-size: 1rem;   /* text size: 16px */
+  margin: 22px 0 8px;   /* space outside the edge: 22px top, 0 left and right, 8px bottom */
+  color: var(--ink);   /* text color: ink */
+}
+.lesson-inner h4:first-of-type {
+  margin-top: 6px;   /* space outside, top: 6px */
+}
+.lesson-inner p,
+.lesson-inner li {
+  color: var(--ink-soft);   /* text color: ink soft */
+  font-size: 0.95rem;   /* text size: 15.2px */
+}
+.lesson-inner ol,
+.lesson-inner ul {
+  padding-left: 22px;   /* space inside, left: 22px */
+  margin: 8px 0;   /* space outside the edge: 8px top and bottom, 0 left and right */
+}
+.lesson-inner li {
+  margin-bottom: 7px;   /* space outside, bottom: 7px */
+}
+.lesson-inner li strong {
+  color: var(--ink);   /* text color: ink */
+}
+.hook {
+  background: var(--tan);   /* background: tan */
+  border-radius: 14px;   /* corner rounding: 14px */
+  padding: 18px 22px;   /* space inside the edge: 18px top and bottom, 22px left and right */
+  margin: 6px 0 4px;   /* space outside the edge: 6px top, 0 left and right, 4px bottom */
+}
+.hook p {
+  margin: 0;   /* space outside the edge: 0 on every side */
+  font-size: 0.96rem;   /* text size: 15.36px */
+  color: var(--ink);   /* text color: ink */
+}
+.hook p strong {
+  color: var(--coral);   /* text color: coral */
+}
+/* ---------- Gasp facts ---------- */
+.gasp {
+  background: var(--white);   /* background: white */
+  border-radius: 16px;   /* corner rounding: 16px */
+  padding: 24px 24px 26px;   /* space inside the edge: 24px top, 24px left and right, 26px bottom */
+  box-shadow: 0 2px 8px rgba(43, 38, 32, 0.05);   /* shadow 0 across, 2px down, 8px blur, ink at 5% opacity */
+}
+.gasp .num {
+  font-family: "Literata", Georgia, serif;
+  font-size: 1.9rem;   /* text size: 30.4px */
+  line-height: 1;   /* line spacing: 1 times the text size */
+  display: block;
+  margin-bottom: 8px;   /* space outside, bottom: 8px */
+}
+.gasp p {
+  margin: 0;   /* space outside the edge: 0 on every side */
+  font-size: 0.94rem;   /* text size: 15.04px */
+  color: var(--ink-soft);   /* text color: ink soft */
+}
+.gasp p strong {
+  color: var(--ink);   /* text color: ink */
+}
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {   /* applies to windows 860px wide and narrower */
+  .quiz-shell {
+    padding: 28px 24px 32px;   /* space inside the edge: 28px top, 24px left and right, 32px bottom */
+  }
+  .lesson > summary {
+    padding: 22px 22px;   /* space inside the edge: 22px top and bottom, 22px left and right */
+  }
+  .lesson-inner {
+    padding: 4px 22px 28px;   /* space inside the edge: 4px top, 22px left and right, 28px bottom */
+  }
+  .bar-row .bar-label {
+    width: 110px;   /* width: 110px */
+    font-size: 0.82rem;   /* text size: 13.12px */
+  }
+}
+@media print {   /* applies to printing */
+  .join-band {
+    display: none;
+  }
+  .lesson-inner {
+    display: block !important;
+  }
+  .lesson {
+    box-shadow: none;
+    border: 1px solid #ccc;   /* line around the edge: 1px solid #CCC, close to silver light */
+    page-break-inside: avoid;
+  }
+}
+/* ---------- Section headers ---------- */
+.section-heading {
+  display: flex;
+  gap: 14px;   /* space between items: 14px */
+}
+.section-heading h3 {
+  font-size: 1.55rem;   /* text size: 24.8px */
+  margin: 0;   /* space outside the edge: 0 on every side */
+}
+.section-heading .rule {
+  flex: 1;   /* how it grows and shrinks in its row: 1 */
+}
+.kicker {
+  display: inline-block;
+  font-weight: 700;   /* bold weight */
+  text-transform: uppercase;
+  margin-bottom: 10px;   /* space outside, bottom: 10px */
+}
+/* ---------- Article cards ---------- */
+.card {
+  background: var(--white);   /* background: white */
+  border-radius: var(--radius);   /* corner rounding: 22px (the shared --radius) */
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(43, 38, 32, 0.06);   /* shadow 0 across, 2px down, 10px blur, ink at 6% opacity */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;   /* motion timing: 0.2s, 0.2s (s = seconds, ms = thousandths of a second) */
+  display: flex;
+  flex-direction: column;
+}
+.card:hover {
+  transform: translateY(-3px);   /* moves 3px up */
+  box-shadow: 0 12px 24px rgba(43, 38, 32, 0.10);   /* shadow 0 across, 12px down, 24px blur, ink at 10% opacity */
+}
+.card-body {
+  padding: 22px 22px 24px;   /* space inside the edge: 22px top, 22px left and right, 24px bottom */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;   /* space between items: 10px */
+  flex: 1;   /* how it grows and shrinks in its row: 1 */
+}
+.card-body h4 {
+  font-size: 1.06rem;   /* text size: 16.96px */
+  line-height: 1.35;   /* line spacing: 1.35 times the text size */
+}
+.card-body p {
+  color: var(--ink-soft);   /* text color: ink soft */
+  font-size: 0.93rem;   /* text size: 14.88px */
+  margin: 0;   /* space outside the edge: 0 on every side */
+  flex: 1;   /* how it grows and shrinks in its row: 1 */
+}
+.card-link {
+  font-weight: 600;   /* semibold weight */
+  font-size: 0.88rem;   /* text size: 14.08px */
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;   /* space between items: 6px */
+  margin-top: 4px;   /* space outside, top: 4px */
+}
+.card-link::after {
+  content: "→";
+  transition: transform 0.15s;   /* motion timing: 0.15s (s = seconds, ms = thousandths of a second) */
+}
+.card-link:hover::after {
+  transform: translateX(3px);   /* moves 3px right */
+}
+/* ---------- Start here cards ---------- */
+.start-card {
+  background: var(--white);   /* background: white */
+  border-radius: var(--radius);   /* corner rounding: 22px (the shared --radius) */
+  padding: 28px 26px 26px;   /* space inside the edge: 28px top, 26px left and right, 26px bottom */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;   /* space between items: 10px */
+  color: var(--ink);   /* text color: ink */
+  border-top: 4px solid var(--gold);   /* top edge line: 4px solid gold */
+  box-shadow: 0 2px 10px rgba(43, 38, 32, 0.06);   /* shadow 0 across, 2px down, 10px blur, ink at 6% opacity */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;   /* motion timing: 0.2s, 0.2s (s = seconds, ms = thousandths of a second) */
+}
+.start-card:hover {
+  color: var(--ink);   /* text color: ink */
+  transform: translateY(-3px);   /* moves 3px up */
+  box-shadow: 0 12px 24px rgba(43, 38, 32, 0.10);   /* shadow 0 across, 12px down, 24px blur, ink at 10% opacity */
+}
+.start-card h4 {
+  font-size: 1.12rem;   /* text size: 17.92px */
+  margin: 0;   /* space outside the edge: 0 on every side */
+  line-height: 1.35;   /* line spacing: 1.35 times the text size */
+}
+.start-card p {
+  color: var(--ink-soft);   /* text color: ink soft */
+  font-size: 0.93rem;   /* text size: 14.88px */
+  margin: 0;   /* space outside the edge: 0 on every side */
+  flex: 1;   /* how it grows and shrinks in its row: 1 */
+}
+/* ---------- Wave dividers ---------- */
+.wave {
+  display: block;
+  width: 100%;   /* width: 100% of the box around it */
+  height: 52px;   /* height: 52px */
+}
+/* ---------- Founder section ---------- */
+.founder {
+  background: var(--tan-deep);   /* background: tan deep */
+  padding: 24px 0 72px;   /* space inside the edge: 24px top, 0 left and right, 72px bottom */
+}
+.founder-card {
+  background: var(--white);   /* background: white */
+  border-radius: var(--radius);   /* corner rounding: 22px (the shared --radius) */
+  padding: 44px 48px;   /* space inside the edge: 44px top and bottom, 48px left and right */
+  max-width: 820px;   /* widest it gets: 820px */
+  box-shadow: 0 2px 10px rgba(43, 38, 32, 0.05);   /* shadow 0 across, 2px down, 10px blur, ink at 5% opacity */
+}
+.founder-card h3 {
+  font-size: 1.7rem;   /* text size: 27.2px */
+}
+.founder-card p {
+  color: var(--ink-soft);   /* text color: ink soft */
+}
+.founder-card .sig {
+  margin-top: 18px;   /* space outside, top: 18px */
+  font-family: "Literata", Georgia, serif;
+  font-size: 1.05rem;   /* text size: 16.8px */
+  color: var(--ink);   /* text color: ink */
+}
+.founder-card .sig span {
+  display: block;
+  font-family: "Atkinson Hyperlegible Next", Verdana, sans-serif;
+  font-size: 0.85rem;   /* text size: 13.6px */
+  color: var(--silver-text);   /* text color: silver text */
+}
+/* ---------- Newsletter band ---------- */
+.join-band {
+  padding: 72px 0;   /* space inside the edge: 72px top and bottom, 0 left and right */
+  text-align: center;
+}
+.join-band h3 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);   /* text size: clamp(1.6rem, 3vw, 2.1rem) */
+  max-width: 640px;   /* widest it gets: 640px */
+  margin: 0 auto 14px;   /* space outside the edge: 0 top, auto left and right, 14px bottom */
+}
+.join-band p {
+  color: var(--ink-soft);   /* text color: ink soft */
+  max-width: 520px;   /* widest it gets: 520px */
+  margin: 0 auto 26px;   /* space outside the edge: 0 top, auto left and right, 26px bottom */
+}
+/* ---------- Founder card on narrow screens ---------- */
+@media (max-width: 860px) {   /* applies to windows 860px wide and narrower */
+  .founder-card {
+    padding: 34px 28px;   /* space inside the edge: 34px top and bottom, 28px left and right */
+  }
+}
+/* ---- museum + team ---- */
+.person {
+  background: var(--white);   /* background: white */
+  border-radius: var(--radius);   /* corner rounding: 22px (the shared --radius) */
+  box-shadow: 0 2px 10px rgba(43,38,32,.06);   /* shadow 0 across, 2px down, 10px blur, ink at 6% opacity */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;   /* space between items: 8px */
+}
+.person img {
+  width: 132px;   /* width: 132px */
+  height: 132px;   /* height: 132px */
+  border-radius: 50%;   /* corner rounding: a circle */
+  object-fit: cover;
+  margin-bottom: 10px;   /* space outside, bottom: 10px */
+}
+.person h3 {
+  font-size: 1.35rem;   /* text size: 21.6px */
+  margin: 0;   /* space outside the edge: 0 on every side */
+}
+.person .role {
+  font-size: 0.8rem;   /* text size: 12.8px */
+  font-weight: 700;   /* bold weight */
+  letter-spacing: 0.07em;   /* space between letters: 0.07em (em: a share of the text size) */
+  text-transform: uppercase;
+  line-height: 1.5;   /* line spacing: 1.5 times the text size */
+}
+.person p {
+  color: var(--ink-soft);   /* text color: ink soft */
+  font-size: 0.97rem;   /* text size: 15.52px */
+  margin: 6px 0 0;   /* space outside the edge: 6px top, 0 left and right, 0 bottom */
+}
+/* ==========================================================================
+   Accessibility and sizing layer (WCAG 2.1 AA). Loaded last on every page.
+   ========================================================================== */
+/* links: accessible coral, and underlined when they sit inside running text */
+main p a:not([class]),
+main li a:not([class]),
+.callout a,
+.museum-license a,
+.res-item p a {
+  text-decoration: underline;
+  text-underline-offset: 2px;   /* gap between the line and the element: 2px */
+}
+:focus-visible {
+  outline: 3px solid var(--coral-text);   /* outline: 3px solid coral text */
+  outline-offset: 3px;   /* gap between the line and the element: 3px */
+  border-radius: 6px;   /* corner rounding: 6px */
+}
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--coral-text);   /* outline: 3px solid coral text */
+  outline-offset: 3px;   /* gap between the line and the element: 3px */
+}
+main:focus {
+  outline: none;
+}
+/* skip link */
+/* one header for every page */
+/* one type scale for every page */
+.page-hero h1 {
+  margin: 0 0 0.45em;   /* space outside the edge: 0 top, 0 left and right, 0.45em bottom */
+  max-width: 780px;   /* widest it gets: 780px */
+}
+/* small text colors that need AA contrast on tan and white */
+.kicker,
+.result-tagline,
+.person .role {
+  color: var(--gold-text);   /* text color: gold text */
+}
+.meta-item span,
+.crumb,
+.progress-label,
+.q-block .q-sub,
+.bar-row .bar-pct,
+.meta-item,
+.tf-answer {
+  color: var(--silver-text);   /* text color: silver text */
+}
+.crumb a {
+  color: var(--ink-soft);   /* text color: ink soft */
+}
+.tag,
+.res-item .tag {
+  color: var(--ink);   /* text color: ink */
+}
+.hook p strong,
+.gasp .num,
+.lesson .num {
+  color: var(--coral-text);   /* text color: coral text */
+}
+.opt.picked {
+  color: var(--coral-text);   /* text color: coral text */
+}
+.card-link {
+  color: var(--coral-text);   /* text color: coral text */
+}
+/* museum cards */
+a.exhibit-card {
+  color: var(--ink);   /* text color: ink */
+}
+a.exhibit-card:hover {
+  color: var(--ink);   /* text color: ink */
+}
+.card-body .h4 {
+  font-family: "Literata", Georgia, serif;
+  font-weight: 500;   /* medium weight */
+  font-size: 1.2rem;   /* text size: 19.2px */
+  line-height: 1.3;   /* line spacing: 1.3 times the text size */
+  margin: 0 0 0.5em;   /* space outside the edge: 0 top, 0 left and right, 0.5em bottom */
+  color: var(--ink);   /* text color: ink */
+}
+.exhibit-credit {
+  font-weight: 600;   /* semibold weight */
+}
+.museum-license {
+  margin: 0;   /* space outside the edge: 0 on every side */
+}
+/* ---------- phone ---------- */
+@media (max-width: 640px) {   /* applies to windows 640px wide and narrower */
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+/* touch targets */
+@media (pointer: coarse) {   /* applies to touch screens */
+  .crumb a {
+    display: inline-block;
+    padding: 8px 2px;   /* space inside the edge: 8px top and bottom, 2px left and right */
+  }
+}
+/* friendly icon tile at the top of a card */
+.card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;   /* width: 56px */
+  height: 56px;   /* height: 56px */
+  flex: none;
+  margin-bottom: 12px;   /* space outside, bottom: 12px */
+}
+.card-icon svg {
+  width: 40px;   /* width: 40px */
+  height: 40px;   /* height: 40px */
+}
+.exhibit-card .card-icon {
+  width: 72px;   /* width: 72px */
+  height: 72px;   /* height: 72px */
+  border-radius: 16px;   /* corner rounding: 16px */
+}
+.exhibit-card .card-icon svg {
+  width: 58px;   /* width: 58px */
+  height: 58px;   /* height: 58px */
+}
+.res-item .card-icon {
+  width: 48px;   /* width: 48px */
+  height: 48px;   /* height: 48px */
+  border-radius: 12px;   /* corner rounding: 12px */
+  margin-bottom: 10px;   /* space outside, bottom: 10px */
+}
+.res-item .card-icon svg {
+  width: 34px;   /* width: 34px */
+  height: 34px;   /* height: 34px */
+}
+.gasp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;   /* space between items: 12px */
+  margin-bottom: 8px;   /* space outside, bottom: 8px */
+}
+.gasp-head .card-icon {
+  margin-bottom: 0;   /* space outside, bottom: 0 */
+}
+.signup-box {
+  background: var(--white);   /* background: white */
+  border-radius: 16px;   /* corner rounding: 16px */
+  padding: 28px;   /* space inside the edge: 28px on every side */
+}
+.signup-box h3 {
+  margin: 0 0 10px;   /* space outside the edge: 0 top, 0 left and right, 10px bottom */
+  font-family: "Literata", Georgia, serif;
+  font-size: 1.5rem;   /* text size: 24px */
+}
+/* Readability: small labels at 13px or more */
+.kicker,
+.status,
+.tag,
+.grade-chip,
+.role,
+.lesson-meta span,
+.opt-key {
+  font-size: 13px !important;   /* text size: 13px */
+  letter-spacing: .05em !important;   /* space between letters: .05em (em: a share of the text size) */
+}
+/* Logo in the footer */
+/* Quiz chooser and quiz headings */
+.quiz-pick h3 {
+  font-size: 1.2rem;   /* text size: 19.2px */
+  margin: 2px 0 0;   /* space outside the edge: 2px top, 0 left and right, 0 bottom */
+}
+.quiz-pick-kicker {
+  font-size: 13px;   /* text size: 13px */
+  font-weight: 700;   /* bold weight */
+  letter-spacing: .06em;   /* space between letters: .06em (em: a share of the text size) */
+  text-transform: uppercase;
+  color: var(--gold-text);   /* text color: gold text */
+}
+.quiz-head {
+  align-items: center;
+}
+.quiz-head .card-icon {
+  margin: 0 4px 0 0;   /* space outside the edge: 0 top, 4px right, 0 bottom, 0 left */
+}
+.quiz-head h2 {
+  font-family: "Literata", Georgia, serif;
+  font-size: 1.6rem;   /* text size: 25.6px */
+  margin: 0;   /* space outside the edge: 0 on every side */
+  white-space: normal;
+}
+.quiz-intro {
+  color: var(--ink-soft);   /* text color: ink soft */
+  max-width: 660px;   /* widest it gets: 660px */
+  margin: 0 0 22px;   /* space outside the edge: 0 top, 0 left and right, 22px bottom */
+}
+.quiz-block {
+  scroll-margin-top: 90px;   /* room left above it when the page scrolls to it: 90px */
+}
+.teach-museum .intro {
+  max-width: 720px;   /* widest it gets: 720px */
+}
+.teach-museum-sub {
+  font-family: "Literata", Georgia, serif;
+  font-size: 1.25rem;   /* text size: 20px */
+  margin: 30px 0 14px;   /* space outside the edge: 30px top, 0 left and right, 14px bottom */
+}
+.teach-museum-all {
+  margin: 20px 0 10px;   /* space outside the edge: 20px top, 0 left and right, 10px bottom */
+}
+/* ==========================================================================
+   Home page (index.html), organized like Jim's version: hero, latest stories,
+   six ways to take part. Punch colors live here; they are brighter versions of
+   the brand hues, used for fills and large type, with text colors checked for contrast.
+   ========================================================================== */
+/* Data (numbers with units, dates and times) set in Plex Mono, small and warm */
+.data {
+  font-family: var(--font-mono);   /* font mono */
+  font-size: 0.86em;   /* text size: 0.86em (relative to the parent text) */
+  color: var(--ink-soft);   /* text color: ink soft */
+  white-space: nowrap;
+}
+/* Screen reader only text, so every "Read more" says where it goes */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;   /* width: 1px */
+  height: 1px;   /* height: 1px */
+  margin: -1px;   /* space outside the edge: -1px on every side */
+  padding: 0;   /* space inside the edge: 0 on every side */
+  overflow: hidden;
+  clip: rect(0 0 0 0);   /* clip: rect(0 0 0 0) */
+  white-space: nowrap;
+  border: 0;   /* line around the edge: solid */
+}
+/* Section titles on the home page */
+.home-h2 {
+  font-size: clamp(1.6rem, 3.2vw, 2.15rem);   /* text size: clamp(1.6rem, 3.2vw, 2.15rem) */
+  line-height: 1.2;   /* line spacing: 1.2 times the text size */
+  max-width: 720px;   /* widest it gets: 720px */
+  margin: 0 0 30px;   /* space outside the edge: 0 top, 0 left and right, 30px bottom */
+}
+/* ---------- Hero: copy on the left, drawing on the right; stacks on phones ---------- */
+.home-hero {
+  padding: 54px 0 64px;   /* space inside the edge: 54px top, 0 left and right, 64px bottom */
+}
+.home-hero h1 {
+  font-size: clamp(2.1rem, 4.6vw, 3.3rem);   /* text size: clamp(2.1rem, 4.6vw, 3.3rem) */
+  line-height: 1.15;   /* line spacing: 1.15 times the text size */
+  font-weight: 600;   /* semibold weight */
+  margin-bottom: 0.45em;   /* space outside, bottom: 0.45em */
+}
+.home-hero h1 .accent {
+  color: #D2542F;   /* text color: coral punch, headline accent */
+}
+/* large text only: 3.6:1 on tan */
+.home-hero .lede {
+  color: var(--ink-soft);   /* text color: ink soft */
+  font-size: 1.1rem;   /* text size: 17.6px */
+  line-height: 1.7;   /* line spacing: 1.7 times the text size */
+  max-width: 600px;   /* widest it gets: 600px */
+  margin: 0 0 30px;   /* space outside the edge: 0 top, 0 left and right, 30px bottom */
+}
+.home-hero-art {
+  width: 100%;   /* width: 100% of the box around it */
+  height: auto;
+  max-width: 520px;   /* widest it gets: 520px */
+  justify-self: end;
+  overflow: visible;
+}
+/* The newsletter button, in the brighter coral */
+/* Hero drawing: waves draw in once, then each node lifts a little when hovered */
+.hero-waves path {
+  stroke-dasharray: 1;   /* stroke dasharray: 1 */
+  stroke-dashoffset: 1;   /* stroke dashoffset: 1 */
+  animation: hero-draw 1.1s ease-out forwards;   /* motion timing: 1.1s (s = seconds, ms = thousandths of a second) */
+}
+.hero-waves path:nth-child(2) {
+  animation-delay: 0.15s;   /* motion timing: 0.15s (s = seconds, ms = thousandths of a second) */
+}
+.hero-waves path:nth-child(3) {
+  animation-delay: 0.3s;   /* motion timing: 0.3s (s = seconds, ms = thousandths of a second) */
+}
+.hero-waves path:nth-child(4) {
+  animation-delay: 0.45s;   /* motion timing: 0.45s (s = seconds, ms = thousandths of a second) */
+}
+@keyframes hero-draw { to { stroke-dashoffset: 0; } }
+.hero-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.25s ease;   /* motion timing: 0.25s (s = seconds, ms = thousandths of a second) */
+}
+.hero-node:hover {
+  transform: scale(1.06);   /* scales to 106% */
+}
+.hero-node-next > circle:first-child {
+  animation: next-turn 18s linear infinite;   /* motion timing: 18s (s = seconds, ms = thousandths of a second) */
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes next-turn { to { transform: rotate(360deg); } }
+/* ---------- Latest stories ---------- */
+.home-stories {
+  padding: 8px 0 72px;   /* space inside the edge: 8px top, 0 left and right, 72px bottom */
+}
+/* Each kind of story has one color, used in its top edge, its dot, and its label */
+.story {
+  --kind: var(--coral-punch);   /* setting kind: coral punch */
+  --kind-text: var(--coral-punch-text);   /* setting kind text: coral punch text */
+}
+.story--voices {
+  --kind: var(--slate-punch);   /* setting kind: slate punch */
+  --kind-text: var(--slate-text);   /* setting kind text: slate text */
+}
+.story--ours {
+  --kind: var(--gold-punch);   /* setting kind: gold punch */
+  --kind-text: var(--gold-text);   /* setting kind text: gold text */
+}
+.story {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);   /* background: white */
+  border-radius: var(--radius);   /* corner rounding: 22px (the shared --radius) */
+  overflow: hidden;
+  border-top: 6px solid var(--kind);   /* top edge line: 6px solid kind */
+  box-shadow: 0 2px 10px rgba(43, 38, 32, 0.06);   /* shadow 0 across, 2px down, 10px blur, ink at 6% opacity */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;   /* motion timing: 0.2s, 0.2s (s = seconds, ms = thousandths of a second) */
+}
+.story:hover,
+.story:focus-within {
+  transform: translateY(-4px);   /* moves 4px up */
+  box-shadow: 0 14px 28px rgba(43, 38, 32, 0.12);   /* shadow 0 across, 14px down, 28px blur, ink at 12% opacity */
+}
+.story img {
+  width: 100%;   /* width: 100% of the box around it */
+  aspect-ratio: 16 / 9;   /* shape: 16 / 9 (width to height) */
+  height: auto;   /* height follows the 16 to 9 shape, not the photo's own height */
+  object-fit: cover;
+  background: var(--tan);   /* background: tan */
+  transition: transform 0.35s ease;   /* motion timing: 0.35s (s = seconds, ms = thousandths of a second) */
+}
+.story:hover img {
+  transform: scale(1.03);   /* scales to 103% */
+}
+.story-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;   /* space between items: 10px */
+  padding: 20px 22px 24px;   /* space inside the edge: 20px top, 22px left and right, 24px bottom */
+  flex: 1;   /* how it grows and shrinks in its row: 1 */
+}
+.story-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;   /* space between items: 8px */
+  font-size: 13px;   /* text size: 13px */
+  font-weight: 700;   /* bold weight */
+  letter-spacing: 0.05em;   /* space between letters: 0.05em (em: a share of the text size) */
+  text-transform: uppercase;
+  color: var(--kind-text);   /* text color: kind text */
+}
+.story-kind::before {
+  content: "";
+  width: 10px;   /* width: 10px */
+  height: 10px;   /* height: 10px */
+  border-radius: 50%;   /* corner rounding: a circle */
+  background: var(--kind);   /* background: kind */
+  flex: none;
+}
+.story h3 {
+  font-size: 1.08rem;   /* text size: 17.28px */
+  line-height: 1.35;   /* line spacing: 1.35 times the text size */
+  margin: 0;   /* space outside the edge: 0 on every side */
+}
+.story p {
+  color: var(--ink-soft);   /* text color: ink soft */
+  font-size: 0.95rem;   /* text size: 15.2px */
+  margin: 0;   /* space outside the edge: 0 on every side */
+  flex: 1;   /* how it grows and shrinks in its row: 1 */
+}
+/* The whole card is clickable through its link, and the link keeps a visible focus ring */
+.story-link {
+  font-weight: 700;   /* bold weight */
+  font-size: 0.92rem;   /* text size: 14.72px */
+  color: var(--coral-punch-text);   /* text color: coral punch text */
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;   /* space between items: 6px */
+}
+.story-link::after {
+  content: "→";
+  transition: transform 0.15s;   /* motion timing: 0.15s (s = seconds, ms = thousandths of a second) */
+}
+.story-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;   /* position: 0 from the edges */
+  border-radius: var(--radius);   /* corner rounding: 22px (the shared --radius) */
+}
+.story:hover .story-link::after {
+  transform: translateX(4px);   /* moves 4px right */
+}
+.story:hover h3 {
+  color: var(--coral-punch-text);   /* text color: coral punch text */
+}
+/* ---------- Six ways to take part ---------- */
+.home-features {
+  background: var(--tan-deep);   /* background: tan deep */
+  padding: 26px 0 64px;   /* space inside the edge: 26px top, 0 left and right, 64px bottom */
+}
+/* Each stage has one color: Discover coral, Connect gold, Build slate */
+.feature {
+  --stage: var(--coral-punch);   /* setting stage: coral punch */
+  --stage-text: var(--coral-punch-text);   /* setting stage text: coral punch text */
+}
+.feature--connect {
+  --stage: var(--gold-punch);   /* setting stage: gold punch */
+  --stage-text: var(--gold-text);   /* setting stage text: gold text */
+}
+.feature--build {
+  --stage: var(--slate-punch);   /* setting stage: slate punch */
+  --stage-text: var(--slate-text);   /* setting stage text: slate text */
+}
+.feature {
+  background: var(--white);   /* background: white */
+  border-radius: var(--radius);   /* corner rounding: 22px (the shared --radius) */
+  padding: 28px 26px 26px;   /* space inside the edge: 28px top, 26px left and right, 26px bottom */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;   /* space between items: 10px */
+  border: 2px solid transparent;   /* line around the edge: 2px solid */
+  box-shadow: 0 2px 10px rgba(43, 38, 32, 0.06);   /* shadow 0 across, 2px down, 10px blur, ink at 6% opacity */
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;   /* motion timing: 0.2s, 0.2s, 0.2s (s = seconds, ms = thousandths of a second) */
+}
+.feature:hover {
+  transform: translateY(-4px);   /* moves 4px up */
+  border-color: var(--stage);   /* border color: stage */
+  box-shadow: 0 14px 28px rgba(43, 38, 32, 0.12);   /* shadow 0 across, 14px down, 28px blur, ink at 12% opacity */
+}
+.feature-tile {
+  width: 58px;   /* width: 58px */
+  height: 58px;   /* height: 58px */
+  border-radius: 16px;   /* corner rounding: 16px */
+  background: var(--stage);   /* background: stage */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;   /* space outside, bottom: 6px */
+  transition: transform 0.25s ease;   /* motion timing: 0.25s (s = seconds, ms = thousandths of a second) */
+}
+.feature:hover .feature-tile {
+  transform: rotate(-6deg) scale(1.06);   /* turns -6deg, scales to 106% */
+}
+.feature-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;   /* space between items: 10px */
+  flex-wrap: wrap;
+}
+.feature-stage {
+  font-size: 13px;   /* text size: 13px */
+  font-weight: 700;   /* bold weight */
+  letter-spacing: 0.05em;   /* space between letters: 0.05em (em: a share of the text size) */
+  text-transform: uppercase;
+  color: var(--stage-text);   /* text color: stage text */
+}
+.feature h3 {
+  font-size: 1.22rem;   /* text size: 19.52px */
+  line-height: 1.3;   /* line spacing: 1.3 times the text size */
+  margin: 0;   /* space outside the edge: 0 on every side */
+}
+.feature p {
+  color: var(--ink-soft);   /* text color: ink soft */
+  font-size: 0.95rem;   /* text size: 15.2px */
+  margin: 0;   /* space outside the edge: 0 on every side */
+}
+.feature-next {
+  margin-top: 6px !important;   /* space outside, top: 6px */
+  padding: 12px 14px;   /* space inside the edge: 12px top and bottom, 14px left and right */
+  background: var(--tan);   /* background: tan */
+  border-radius: 12px;   /* corner rounding: 12px */
+  color: var(--ink) !important;   /* text color: ink */
+}
+.feature-next-label {
+  display: block;
+  font-size: 13px;   /* text size: 13px */
+  font-weight: 700;   /* bold weight */
+  letter-spacing: 0.05em;   /* space between letters: 0.05em (em: a share of the text size) */
+  text-transform: uppercase;
+  color: var(--gold-text);   /* text color: gold text */
+  margin-bottom: 2px;   /* space outside, bottom: 2px */
+}
+.feature-next .data {
+  display: block;
+  margin-top: 4px;   /* space outside, top: 4px */
+}
+/* The flipped wave closes the tan deep band */
+.wave--flip {
+  transform: scaleY(-1);   /* scales height to -100% */
+  background: var(--tan);   /* background: tan */
+}
+/* ---------- Home page at tablet and phone widths ---------- */
+@media (max-width: 820px) {   /* applies to windows 820px wide and narrower */
+  .home-hero-art {
+    justify-self: center;
+    max-width: 440px;   /* widest it gets: 440px */
+  }
+}
+@media (max-width: 640px) {   /* applies to windows 640px wide and narrower */
+  .home-hero {
+    padding: 34px 0 44px;   /* space inside the edge: 34px top, 0 left and right, 44px bottom */
+  }
+}
+@media (prefers-reduced-motion: reduce) {   /* applies to visitors who asked their device for less motion */
+  .hero-waves path {
+    animation: none;
+    stroke-dashoffset: 0;   /* stroke dashoffset: 0 */
+  }
+  .hero-node-next > circle:first-child {
+    animation: none;
+  }
+  .story:hover,
+  .feature:hover,
+  .story:hover img,
+  .feature:hover .feature-tile,
+  .hero-node:hover {
+    transform: none;
+  }
+}
+/* ---------- Welcome letter page (welcome.html) ---------- */
+.welcome-page {
+  padding: 48px 0 80px;   /* space inside the edge: 48px top, 0 left and right, 80px bottom */
+}
+.welcome-page .founder-card {
+  margin: 0 auto;   /* space outside the edge: 0 top and bottom, auto left and right */
+}
+.welcome-page h1 {
+  font-size: clamp(1.8rem, 3.6vw, 2.4rem);   /* text size: clamp(1.8rem, 3.6vw, 2.4rem) */
+  line-height: 1.2;   /* line spacing: 1.2 times the text size */
+}
+/* ---------- Footer address and social links (every page, from Jim's version) ---------- */
+.foot-address {
+  color: var(--ink-soft);   /* text color: ink soft */
+  font-size: 0.9rem;   /* text size: 14.4px */
+  margin: 6px 0;   /* space outside the edge: 6px top and bottom, 0 left and right */
+}
+/* =====================================================================
+   Connect page (connect.html): sign up, follow, sponsors, events.
+   Feeds: markup in connect.html; events and social links are filled in
+   by assets/connect.js.
+   ===================================================================== */
+.connect-block {
+  background: var(--white);   /* background: white */
+  border-radius: 22px;   /* corner rounding: 22px */
+  padding: 30px;   /* space inside the edge: 30px on every side */
+  box-shadow: 0 6px 24px rgba(43,38,32,.06);   /* shadow 0 across, 6px down, 24px blur, ink at 6% opacity */
+  max-width: 760px;   /* widest it gets: 760px */
+}
+.connect-block h2 {
+  font-family: "Literata", Georgia, serif;
+  font-size: clamp(1.5rem, 3vw, 1.9rem);   /* text size: clamp(1.5rem, 3vw, 1.9rem) */
+  margin: 10px 0 10px;   /* space outside the edge: 10px top, 0 left and right, 10px bottom */
+  line-height: 1.2;   /* line spacing: 1.2 times the text size */
+}
+.connect-block > p {
+  color: var(--ink-soft);   /* text color: ink soft */
+  max-width: 62ch;   /* widest it gets: 62ch */
+}
+.connect-icon {
+  display: inline-flex;
+  width: 56px;   /* width: 56px */
+  height: 56px;   /* height: 56px */
+  border-radius: 16px;   /* corner rounding: 16px */
+  align-items: center;
+  justify-content: center;
+}
+.signup-box {
+  margin-top: 0;   /* space outside, top: 0 */
+  max-width: 760px;   /* widest it gets: 760px */
+}
+/* ----- Signup form ----- */
+.signup-form {
+  display: grid;
+  gap: 16px;   /* space between items: 16px */
+  margin-top: 18px;   /* space outside, top: 18px */
+}
+.signup-form .field {
+  display: grid;
+  gap: 6px;   /* space between items: 6px */
+  border: 0;   /* line around the edge: solid */
+  padding: 0;   /* space inside the edge: 0 on every side */
+  margin: 0;   /* space outside the edge: 0 on every side */
+}
+.signup-form label,
+.signup-form legend {
+  font-weight: 600;   /* semibold weight */
+  color: var(--ink);   /* text color: ink */
+  font-size: 1rem;   /* text size: 16px */
+}
+.signup-form .optional {
+  font-weight: 400;   /* regular weight */
+  color: var(--ink-soft);   /* text color: ink soft */
+}
+.signup-form input[type=email],
+.signup-form input[type=text] {
+  font: inherit;
+  font-size: 1.05rem;   /* text size: 16.8px */
+  padding: 12px 14px;   /* space inside the edge: 12px top and bottom, 14px left and right */
+  min-height: 48px;   /* shortest it gets: 48px */
+  border-radius: 12px;   /* corner rounding: 12px */
+  border: 1.5px solid #B9AE9E;   /* line around the edge: 1.5px solid #B9AE9E, close to tan border */
+  background: var(--white);   /* background: white */
+  color: var(--ink);   /* text color: ink */
+  max-width: 460px;   /* widest it gets: 460px */
+  width: 100%;   /* width: 100% of the box around it */
+  box-sizing: border-box;
+}
+.signup-form input:focus-visible {
+  outline: 3px solid var(--gold-text, #776124);   /* outline: 3px solid gold text */
+  outline-offset: 2px;   /* gap between the line and the element: 2px */
+}
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));   /* columns: repeat(auto-fill, minmax(190px, 1fr)) (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
+  gap: 4px 16px;   /* space between items: 4px between rows, 16px between columns */
+  margin-top: 6px;   /* space outside, top: 6px */
+}
+.check-grid label {
+  font-weight: 400;   /* regular weight */
+  display: flex;
+  align-items: center;
+  gap: 10px;   /* space between items: 10px */
+  min-height: 44px;   /* shortest it gets: 44px */
+  cursor: pointer;
+}
+.check-grid input {
+  width: 22px;   /* width: 22px */
+  height: 22px;   /* height: 22px */
+  accent-color: var(--coral-text);   /* accent color: coral text */
+}
+.signup-msg {
+  min-height: 1.5em;   /* shortest it gets: 1.5em */
+  margin: 0;   /* space outside the edge: 0 on every side */
+  color: var(--ink);   /* text color: ink */
+  font-weight: 600;   /* semibold weight */
+}
+.fine-print {
+  margin: 0;   /* space outside the edge: 0 on every side */
+  font-size: 0.94rem;   /* text size: 15.04px */
+  color: var(--ink-soft);   /* text color: ink soft */
+}
+/* ----- Social links ----- */
+.social-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));   /* columns: repeat(auto-fill, minmax(220px, 1fr)) (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
+  gap: 12px;   /* space between items: 12px */
+  margin-top: 16px;   /* space outside, top: 16px */
+}
+.social-link {
+  display: grid;
+  grid-template-columns: 14px 1fr;   /* columns: 14px 1fr (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
+  column-gap: 12px;   /* space between items: 12px */
+  align-items: center;
+  padding: 14px 16px;   /* space inside the edge: 14px top and bottom, 16px left and right */
+  min-height: 44px;   /* shortest it gets: 44px */
+  border-radius: 16px;   /* corner rounding: 16px */
+  background: var(--tan);   /* background: tan */
+  color: var(--ink);   /* text color: ink */
+  text-decoration: none;
+  transition: background .15s, color .15s;   /* motion timing: .15s, .15s (s = seconds, ms = thousandths of a second) */
+}
+.social-link__dot {
+  width: 12px;   /* width: 12px */
+  height: 12px;   /* height: 12px */
+  border-radius: 50%;   /* corner rounding: a circle */
+  grid-row: span 2;   /* grid row: span 2 */
+}
+.social-link__name {
+  font-weight: 700;   /* bold weight */
+}
+.social-link__handle {
+  color: var(--ink-soft);   /* text color: ink soft */
+  font-size: 0.94rem;   /* text size: 15.04px */
+  grid-column: 2;   /* grid column: 2 */
+}
+.social-link:hover,
+.social-link:focus-visible {
+  color: var(--white);   /* text color: white */
+}
+.social-link:hover .social-link__handle,
+.social-link:focus-visible .social-link__handle {
+  color: var(--white);   /* text color: white */
+}
+.social-link:hover .social-link__dot {
+  background: var(--gold-soft);   /* background: gold soft */
+}
+/* ----- Sponsor list ----- */
+.sponsor-list {
+  list-style: none;
+  padding: 0;   /* space inside the edge: 0 on every side */
+  margin: 14px 0;   /* space outside the edge: 14px top and bottom, 0 left and right */
+  display: grid;
+  gap: 10px;   /* space between items: 10px */
+}
+.sponsor-list li {
+  display: flex;
+  gap: 12px;   /* space between items: 12px */
+  align-items: baseline;
+}
+/* ----- Event cards (connect.html and the home page teaser) ----- */
+.event-list {
+  display: grid;
+  gap: 16px;   /* space between items: 16px */
+  margin-top: 14px;   /* space outside, top: 14px */
+}
+.event-card {
+  display: grid;
+  grid-template-columns: 76px 1fr;   /* columns: 76px 1fr (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
+  gap: 18px;   /* space between items: 18px */
+  align-items: start;
+  background: var(--tan);   /* background: tan */
+  border-radius: 18px;   /* corner rounding: 18px */
+  padding: 20px;   /* space inside the edge: 20px on every side */
+}
+.event-card__date {
+  display: grid;
+  justify-items: center;
+  background: var(--white);   /* background: white */
+  border-radius: 14px;   /* corner rounding: 14px */
+  padding: 10px 6px;   /* space inside the edge: 10px top and bottom, 6px left and right */
+  border: 1.5px solid var(--coral-soft);   /* line around the edge: 1.5px solid coral soft */
+}
+.event-card__month {
+  font-weight: 700;   /* bold weight */
+  font-size: 0.94rem;   /* text size: 15.04px */
+  letter-spacing: .06em;   /* space between letters: .06em (em: a share of the text size) */
+}
+.event-card__day {
+  margin-top: 4px;   /* space outside, top: 4px */
+  font-family: "Literata", Georgia, serif;
+  font-weight: 600;   /* semibold weight */
+  font-size: 1.9rem;   /* text size: 30.4px */
+  line-height: 1.1;   /* line spacing: 1.1 times the text size */
+  color: var(--ink);   /* text color: ink */
+}
+.event-card__title {
+  font-family: "Literata", Georgia, serif;
+  font-size: 1.35rem;   /* text size: 21.6px */
+  margin: 0 0 6px;   /* space outside the edge: 0 top, 0 left and right, 6px bottom */
+}
+.event-card__when {
+  font-weight: 700;   /* bold weight */
+  margin: 0;   /* space outside the edge: 0 on every side */
+}
+.event-card__place,
+.event-card__blurb {
+  margin: 2px 0 0;   /* space outside the edge: 2px top, 0 left and right, 0 bottom */
+  color: var(--ink-soft);   /* text color: ink soft */
+}
+.event-card__cta {
+  margin-top: 14px;   /* space outside, top: 14px */
+  display: inline-block;
+}
+@media (max-width: 480px) {   /* applies to windows 480px wide and narrower */
+  .event-card {
+    grid-template-columns: 1fr;   /* columns: 1fr (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
+  }
+  .event-card__date {
+    justify-self: start;
+    padding: 8px 16px;   /* space inside the edge: 8px top and bottom, 16px left and right */
+  }
+  .connect-block {
+    padding: 22px;   /* space inside the edge: 22px on every side */
+  }
+}
+/* =====================================================================
+   Signup form (index.html #join and connect.html #signup)
+   The form itself is drawn by assets/connect.js (section 5). It opens with
+   the question as answer choices, then email and first name, then topics
+   behind a toggle, so the form stays short until someone wants more.
+   ===================================================================== */
+.signup-question {
+  border: 0;   /* line around the edge: solid */
+  padding: 0;   /* space inside the edge: 0 on every side */
+  margin: 0;   /* space outside the edge: 0 on every side */
+}
+.signup-question__legend {
+  font-family: "Literata", Georgia, serif;
+  font-size: 1.25rem;   /* text size: 20px */
+  font-weight: 600;   /* semibold weight */
+  color: var(--ink);   /* text color: ink */
+  margin-bottom: 14px;   /* space outside, bottom: 14px */
+  padding: 0;   /* space inside the edge: 0 on every side */
+}
+/* Answer choices: each is a full-width option that shows when it is chosen. */
+.choice-list {
+  display: grid;
+  gap: 10px;   /* space between items: 10px */
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;   /* space between items: 12px */
+  min-height: 48px;   /* shortest it gets: 48px */
+  padding: 12px 16px;   /* space inside the edge: 12px top and bottom, 16px left and right */
+  background: var(--tan);   /* background: tan */
+  border: 2px solid transparent;   /* line around the edge: 2px solid */
+  border-radius: 14px;   /* corner rounding: 14px */
+  font-weight: 600;   /* semibold weight */
+  color: var(--ink);   /* text color: ink */
+  cursor: pointer;
+  transition: border-color .18s, background .18s;   /* motion timing: .18s, .18s (s = seconds, ms = thousandths of a second) */
+}
+.choice:hover {
+  border-color: var(--gold);   /* border color: gold */
+}
+.choice input {
+  width: 18px;   /* width: 18px */
+  height: 18px;   /* height: 18px */
+  accent-color: var(--coral-text, #9A4D36);   /* accent color: coral text */
+  flex: none;
+}
+.choice:has(input:checked) {
+  background: #F9EFEA;   /* background: #F9EFEA, close to pale tan */
+}
+.choice:has(input:focus-visible) {
+  outline: 3px solid var(--gold-text, #776124);   /* outline: 3px solid gold text */
+  outline-offset: 2px;   /* gap between the line and the element: 2px */
+}
+.signup-reaction {
+  margin: 12px 0 0;   /* space outside the edge: 12px top, 0 left and right, 0 bottom */
+  color: var(--ink-soft);   /* text color: ink soft */
+}
+.signup-reaction:empty,
+.signup-form .signup-msg:empty {
+  display: none;
+}
+/* no blank gap until there is something to say */
+/* Topics: tucked behind a toggle so the form reads short. */
+.signup-topics summary {
+  cursor: pointer;
+  font-weight: 600;   /* semibold weight */
+  color: var(--coral-text, #9A4D36);   /* text color: coral text */
+  min-height: 44px;   /* shortest it gets: 44px */
+  display: flex;
+  align-items: center;
+  gap: 8px;   /* space between items: 8px */
+  list-style: none;
+}
+.signup-topics summary::-webkit-details-marker {
+  display: none;
+}
+.signup-topics summary::before {
+  content: "";
+  width: 8px;   /* width: 8px */
+  height: 8px;   /* height: 8px */
+  border-right: 2.5px solid currentColor;   /* right edge line: 2.5px solid */
+  border-bottom: 2.5px solid currentColor;   /* bottom edge line: 2.5px solid */
+  transform: rotate(-45deg);   /* turns -45deg */
+  transition: transform .18s;   /* motion timing: .18s (s = seconds, ms = thousandths of a second) */
+}
+/* arrow: points right when closed */
+.signup-topics[open] summary::before {
+  transform: rotate(45deg);   /* turns 45deg */
+}
+/* and down when open */
+.signup-topics summary:focus-visible {
+  outline: 3px solid var(--gold-text, #776124);   /* outline: 3px solid gold text */
+  outline-offset: 2px;   /* gap between the line and the element: 2px */
+}
+.signup-topics .check-grid {
+  margin-top: 8px;   /* space outside, top: 8px */
+}
+/* Thank-you: replaces the form after a signup, with two easy next steps. */
+.signup-thanks {
+  display: grid;
+  gap: 14px;   /* space between items: 14px */
+  outline: none;
+}
+.signup-thanks__msg {
+  margin: 0;   /* space outside the edge: 0 on every side */
+  font-weight: 700;   /* bold weight */
+  color: var(--ink);   /* text color: ink */
+  font-size: 1.1rem;   /* text size: 17.6px */
+}
+.signup-thanks__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;   /* space between items: 10px */
+}
+.signup-thanks__actions button,
+.join-band button {
+  font: inherit;
+  font-weight: 700;   /* bold weight */
+  cursor: pointer;
+  min-height: 44px;   /* shortest it gets: 44px */
+}
+.signup-thanks__note {
+  margin: 0;   /* space outside the edge: 0 on every side */
+  font-weight: 600;   /* semibold weight */
+  color: var(--coral-text, #9A4D36);   /* text color: coral text */
+}
+/* ==========================================================================
+   Inner pages in the home page look (November 27, 2026)
+   What it does: carries the home page's type scale, punch colors, card edges,
+   icon tiles, and hover motion onto Museum, Team, Join, Quizzes, Resources,
+   Teach, and the welcome letter. It sits last, so it wins over older rules above.
+   Feeds: every page except the four exhibits (they keep their own stylesheet
+   and borrow the same values in their "Home page look" block).
+   Color meanings on these pages, always named in words beside the color:
+     Museum: coral = electrical signals, gold = chemical signals, slate = maps of space.
+     Join: coral = Discover, gold = Connect, slate = Build (the same stages as the home page).
+     Teach: one color per grade band, named on its chip.
+   ========================================================================== */
+/* ----- Page heroes: the home hero's scale and accent, on every inner page ----- */
+.page-hero {
+  padding: 54px 0 50px;   /* space inside the edge: 54px top, 0 left and right, 50px bottom */
+  overflow: visible;
+}
+.page-hero-inner {
+  max-width: 780px;   /* widest it gets: 780px */
+}
+.page-hero h1 {
+  font-size: clamp(2rem, 4.4vw, 3.05rem);   /* text size: clamp(2rem, 4.4vw, 3.05rem) */
+  line-height: 1.15;   /* line spacing: 1.15 times the text size */
+  font-weight: 600;   /* semibold weight */
+  margin-bottom: 0.45em;   /* space outside, bottom: 0.45em */
+}
+.page-hero h1 .accent {
+  color: #D2542F;   /* text color: coral punch, headline accent */
+}
+/* large text only: 3.6:1 on tan */
+.page-hero p.lede {
+  font-size: 1.1rem;   /* text size: 17.6px */
+  line-height: 1.7;   /* line spacing: 1.7 times the text size */
+  max-width: 640px;   /* widest it gets: 640px */
+  color: var(--ink-soft);   /* text color: ink soft */
+}
+.crumb {
+  font-size: 0.9rem;   /* text size: 14.4px */
+  color: var(--ink-soft);   /* text color: ink soft */
+}
+.crumb a {
+  color: var(--coral-punch-text);   /* text color: coral punch text */
+}
+.kicker {
+  font-size: 13px;   /* text size: 13px */
+  letter-spacing: 0.06em;   /* space between letters: 0.06em (em: a share of the text size) */
+  color: var(--gold-text);   /* text color: gold text */
+}
+/* Hero with a drawing on the right (Museum, Join); stacks on phones */
+/* ----- Section titles: the home page's h2 in place of the small ruled heading ----- */
+.section-heading {
+  align-items: center;
+  margin: 0 0 22px;   /* space outside the edge: 0 top, 0 left and right, 22px bottom */
+}
+.section-heading h2,
+.section-heading h3 {
+  font-size: clamp(1.4rem, 2.6vw, 1.85rem);   /* text size: clamp(1.4rem, 2.6vw, 1.85rem) */
+  line-height: 1.25;   /* line spacing: 1.25 times the text size */
+  font-weight: 600;   /* semibold weight */
+}
+.section-heading .rule {
+  height: 3px;   /* height: 3px */
+  border-radius: 3px;   /* corner rounding: 3px */
+  background: linear-gradient(to right, var(--gold-punch), rgba(242, 179, 61, 0));   /* background: gold punch, close to gold punch at 0% opacity */
+}
+/* ----- Buttons: the home page's brighter coral ----- */
+.card-link,
+.res-item .links a,
+.lesson-inner a {
+  color: var(--coral-punch-text);   /* text color: coral punch text */
+  font-weight: 700;   /* bold weight */
+}
+/* ----- Cards: white, rounded, a soft shadow, and the home page's lift on hover ----- */
+.card,
+.res-item,
+.person,
+.gasp,
+.lesson,
+.start-card,
+.callout,
+.founder-card,
+.quiz-shell,
+.connect-block {
+  border-radius: var(--radius);   /* corner rounding: 22px (the shared --radius) */
+  box-shadow: 0 2px 10px rgba(43, 38, 32, 0.06);   /* shadow 0 across, 2px down, 10px blur, ink at 6% opacity */
+}
+.res-item,
+.person,
+.gasp,
+.start-card {
+  border: 2px solid transparent;   /* line around the edge: 2px solid */
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;   /* motion timing: 0.2s, 0.2s, 0.2s (s = seconds, ms = thousandths of a second) */
+}
+.res-item:hover,
+.person:hover,
+.gasp:hover,
+.start-card:hover,
+.start-card:focus-visible {
+  transform: translateY(-4px);   /* moves 4px up */
+  box-shadow: 0 14px 28px rgba(43, 38, 32, 0.12);   /* shadow 0 across, 14px down, 28px blur, ink at 12% opacity */
+  border-color: var(--coral-soft);   /* border color: coral soft */
+}
+.res-item {
+  padding: 24px 24px 22px;   /* space inside the edge: 24px top, 24px left and right, 22px bottom */
+}
+/* Icon tiles: a warm tile that tips a little on hover, like the home page's feature tiles */
+.card-icon {
+  background: #FBF1E4;   /* background: #FBF1E4, close to pale tan */
+  border-radius: 16px;   /* corner rounding: 16px */
+  transition: transform 0.25s ease;   /* motion timing: 0.25s (s = seconds, ms = thousandths of a second) */
+}
+.res-item:hover .card-icon,
+.gasp:hover .card-icon,
+.start-card:hover .card-icon,
+.connect-block:hover .connect-icon {
+  transform: rotate(-6deg) scale(1.06);   /* turns -6deg, scales to 106% */
+}
+/* Tags and chips: rounded, uppercase, one size, as on the home page */
+.res-item .tag,
+.tag {
+  border-radius: 999px;   /* corner rounding: fully round ends */
+  padding: 4px 11px;   /* space inside the edge: 4px top and bottom, 11px left and right */
+  font-weight: 700;   /* bold weight */
+  text-transform: uppercase;
+}
+.res-item .tag.free {
+  background: #FDEBC4;   /* background: #FDEBC4, close to pale gold */
+  color: #5A4710;   /* text color: #5A4710, close to gold text */
+}
+.res-item .tag.paid {
+  background: #FBDCD2;   /* background: pale coral */
+  color: #8D3A22;   /* text color: dark coral */
+}
+/* Callouts: a punch colored edge */
+.callout {
+  border-left: 6px solid var(--gold-punch);   /* left edge line: 6px solid gold punch */
+  padding: 22px 26px;   /* space inside the edge: 22px top and bottom, 26px left and right */
+}
+.callout.coral {
+  border-left-color: var(--coral-punch);   /* border left color: coral punch */
+}
+/* Checklist ticks in the punch coral */
+.checklist li::before {
+  border-color: var(--coral-punch);   /* border color: coral punch */
+}
+/* Pill tabs (Resources): the chosen shelf fills with the brighter coral */
+/* ----- Teach: one color per grade band, named on its chip; the lesson card's top edge matches ----- */
+.lesson {
+  --band: var(--coral-punch);   /* setting band: coral punch */
+  border-top: 6px solid var(--band);   /* top edge line: 6px solid band */
+  overflow: hidden;
+}
+.lesson:has(.g35) {
+  --band: var(--gold-punch);   /* setting band: gold punch */
+}
+.lesson:has(.g68) {
+  --band: var(--slate-punch);   /* setting band: slate punch */
+}
+.lesson:has(.g912) {
+  --band: #5F646C;   /* setting band: silver text */
+}
+.grade-chip.k2 {
+  background: #FBDCD2;   /* background: pale coral */
+  color: #8D3A22;   /* text color: dark coral */
+}
+.grade-chip.g35 {
+  background: #FDEBC4;   /* background: #FDEBC4, close to pale gold */
+  color: #5A4710;   /* text color: #5A4710, close to gold text */
+}
+.grade-chip.g68 {
+  background: #DCE6F6;   /* background: #DCE6F6, close to pale blue */
+  color: #2F4F86;   /* text color: #2F4F86, close to slate text */
+}
+.grade-chip.g912 {
+  background: #E4E6E9;   /* background: #E4E6E9, close to pale blue */
+  color: #43474D;   /* text color: #43474D, close to charcoal highlight */
+}
+/* Warm-up facts: big numbers in the large text coral, a gold punch top edge */
+.gasp {
+  border-top: 6px solid var(--gold-punch);   /* top edge line: 6px solid gold punch */
+}
+.gasp .num {
+  color: #D2542F;   /* text color: coral punch, headline accent */
+  font-weight: 600;   /* semibold weight */
+}
+/* ----- Museum: exhibit cards in the story card style, art on top, kind by color and by word ----- */
+.exhibit-card {
+  --kind: var(--coral-punch);   /* setting kind: coral punch */
+  --kind-text: var(--coral-punch-text);   /* setting kind text: coral punch text */
+}
+.exhibit-card--chemical {
+  --kind: var(--gold-punch);   /* setting kind: gold punch */
+  --kind-text: var(--gold-text);   /* setting kind text: gold text */
+}
+.exhibit-card--space {
+  --kind: var(--slate-punch);   /* setting kind: slate punch */
+  --kind-text: var(--slate-text);   /* setting kind text: slate text */
+}
+a.exhibit-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-top: 6px solid var(--kind);   /* top edge line: 6px solid kind */
+  border-radius: var(--radius);   /* corner rounding: 22px (the shared --radius) */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;   /* motion timing: 0.2s, 0.2s (s = seconds, ms = thousandths of a second) */
+}
+a.exhibit-card:hover,
+a.exhibit-card:focus-visible {
+  transform: translateY(-4px);   /* moves 4px up */
+  box-shadow: 0 14px 28px rgba(43, 38, 32, 0.12);   /* shadow 0 across, 14px down, 28px blur, ink at 12% opacity */
+}
+.exhibit-art {
+  display: block;
+  width: 100%;   /* width: 100% of the box around it */
+  height: auto;
+  aspect-ratio: 16 / 9;   /* shape: 16 / 9 (width to height) */
+  background: #FBF1E4;   /* background: #FBF1E4, close to pale tan */
+  transition: transform 0.35s ease;   /* motion timing: 0.35s (s = seconds, ms = thousandths of a second) */
+}
+a.exhibit-card:hover .exhibit-art {
+  transform: scale(1.03);   /* scales to 103% */
+}
+.exhibit-card .card-body {
+  padding: 22px 24px 24px;   /* space inside the edge: 22px top, 24px left and right, 24px bottom */
+  gap: 10px;   /* space between items: 10px */
+}
+.exhibit-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;   /* space between items: 8px */
+  font-size: 13px;   /* text size: 13px */
+  font-weight: 700;   /* bold weight */
+  letter-spacing: 0.05em;   /* space between letters: 0.05em (em: a share of the text size) */
+  text-transform: uppercase;
+  color: var(--kind-text);   /* text color: kind text */
+}
+.exhibit-kind::before {
+  content: "";
+  width: 10px;   /* width: 10px */
+  height: 10px;   /* height: 10px */
+  border-radius: 50%;   /* corner rounding: a circle */
+  background: var(--kind);   /* background: kind */
+  flex: none;
+}
+.exhibit-card .card-body .h4 {
+  font-size: 1.35rem;   /* text size: 21.6px */
+  font-weight: 600;   /* semibold weight */
+  margin: 0;   /* space outside the edge: 0 on every side */
+}
+a.exhibit-card:hover .h4 {
+  color: var(--coral-punch-text);   /* text color: coral punch text */
+}
+.exhibit-credit {
+  white-space: normal;
+  font-size: 0.88rem;   /* text size: 14.08px */
+  color: var(--ink-soft);   /* text color: ink soft */
+  margin-top: 4px;   /* space outside, top: 4px */
+}
+.museum-license {
+  color: var(--ink-soft);   /* text color: ink soft */
+  font-size: 0.95rem;   /* text size: 15.2px */
+  max-width: 720px;   /* widest it gets: 720px */
+  padding-bottom: 64px;   /* space inside, bottom: 64px */
+}
+/* ----- Team: portraits ringed in white, no decorative dots ----- */
+.person {
+  padding: 30px 28px;   /* space inside the edge: 30px top and bottom, 28px left and right */
+}
+.person img {
+  border: 5px solid var(--white);   /* line around the edge: 5px solid white */
+  box-shadow: 0 0 0 2px var(--tan-deep), 0 8px 18px rgba(43, 38, 32, 0.12);   /* shadow 0 across, 0 down, 0 blur, 2px spread, tan deep; shadow 0 across, 8px down, 18px blur, ink at 12% opacity */
+}
+.person h3 {
+  font-weight: 600;   /* semibold weight */
+}
+.person .role {
+  color: var(--coral-punch-text);   /* text color: coral punch text */
+}
+/* ----- Join: perks beside the form, then three ways to stay close ----- */
+.join-perks {
+  display: grid;
+  gap: 16px;   /* space between items: 16px */
+}
+.perk {
+  --stage: var(--coral-punch);   /* setting stage: coral punch */
+  --stage-text: var(--coral-punch-text);   /* setting stage text: coral punch text */
+  display: grid;
+  grid-template-columns: 52px 1fr;   /* columns: 52px 1fr (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
+  gap: 4px 16px;   /* space between items: 4px between rows, 16px between columns */
+  align-items: start;
+  background: var(--white);   /* background: white */
+  border-radius: var(--radius);   /* corner rounding: 22px (the shared --radius) */
+  padding: 20px 22px;   /* space inside the edge: 20px top and bottom, 22px left and right */
+  border: 2px solid transparent;   /* line around the edge: 2px solid */
+  box-shadow: 0 2px 10px rgba(43, 38, 32, 0.06);   /* shadow 0 across, 2px down, 10px blur, ink at 6% opacity */
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;   /* motion timing: 0.2s, 0.2s, 0.2s (s = seconds, ms = thousandths of a second) */
+}
+.perk--connect {
+  --stage: var(--gold-punch);   /* setting stage: gold punch */
+  --stage-text: var(--gold-text);   /* setting stage text: gold text */
+}
+.perk--build {
+  --stage: var(--slate-punch);   /* setting stage: slate punch */
+  --stage-text: var(--slate-text);   /* setting stage text: slate text */
+}
+.perk:hover {
+  transform: translateY(-3px);   /* moves 3px up */
+  border-color: var(--stage);   /* border color: stage */
+  box-shadow: 0 12px 24px rgba(43, 38, 32, 0.1);   /* shadow 0 across, 12px down, 24px blur, ink at 10% opacity */
+}
+.perk .feature-tile {
+  width: 52px;   /* width: 52px */
+  height: 52px;   /* height: 52px */
+  border-radius: 14px;   /* corner rounding: 14px */
+  margin: 0;   /* space outside the edge: 0 on every side */
+  grid-row: span 3;   /* grid row: span 3 */
+  background: var(--stage);   /* background: stage */
+}
+.perk:hover .feature-tile {
+  transform: rotate(-6deg) scale(1.06);   /* turns -6deg, scales to 106% */
+}
+.perk .feature-stage {
+  color: var(--stage-text);   /* text color: stage text */
+}
+.perk h3 {
+  font-size: 1.1rem;   /* text size: 17.6px */
+  line-height: 1.3;   /* line spacing: 1.3 times the text size */
+  margin: 0;   /* space outside the edge: 0 on every side */
+}
+.perk p {
+  margin: 0;   /* space outside the edge: 0 on every side */
+  color: var(--ink-soft);   /* text color: ink soft */
+  font-size: 0.95rem;   /* text size: 15.2px */
+}
+.join-band-row {
+  background: var(--tan-deep);   /* background: tan deep */
+  padding: 26px 0 64px;   /* space inside the edge: 26px top, 0 left and right, 64px bottom */
+}
+.connect-icon {
+  background: #FBF1E4;   /* background: #FBF1E4, close to pale tan */
+  transition: transform 0.25s ease;   /* motion timing: 0.25s (s = seconds, ms = thousandths of a second) */
+}
+.connect-block h2 {
+  font-weight: 600;   /* semibold weight */
+}
+.signup-box {
+  border: 2px solid var(--gold-punch);   /* line around the edge: 2px solid gold punch */
+}
+.choice:has(input:checked) {
+  border-color: var(--coral-punch);   /* border color: coral punch */
+  color: var(--coral-punch-text);   /* text color: coral punch text */
+}
+.event-card__month {
+  color: var(--coral-punch-text);   /* text color: coral punch text */
+}
+.event-card__date {
+  border-color: var(--coral-punch);   /* border color: coral punch */
+}
+.social-link__dot {
+  background: var(--coral-punch);   /* background: coral punch */
+}
+.social-link:hover,
+.social-link:focus-visible {
+  background: var(--coral-punch-text);   /* background: coral punch text */
+}
+/* ----- Quizzes ----- */
+.quiz-pick {
+  border-top: 6px solid var(--coral-punch);   /* top edge line: 6px solid coral punch */
+}
+.progress-fill {
+  background: var(--coral-punch);   /* background: coral punch */
+}
+/* ----- Respect reduced motion everywhere on inner pages ----- */
+@media (prefers-reduced-motion: reduce) {   /* applies to visitors who asked their device for less motion */
+  .res-item:hover,
+  .person:hover,
+  .gasp:hover,
+  .start-card:hover,
+  a.exhibit-card:hover,
+  .perk:hover,
+  .res-item:hover .card-icon,
+  .gasp:hover .card-icon,
+  .start-card:hover .card-icon,
+  a.exhibit-card:hover .exhibit-art,
+  .perk:hover .feature-tile {
+    transform: none;
+  }
+}
+.gasp:hover {
+  border-color: transparent;
+  border-top-color: var(--gold-punch);   /* border top color: gold punch */
+}
+/* Footer phone link: underlined so it reads as a link inside the address line (link in text block, WCAG 1.4.1) */
+.foot-address a {
+  text-decoration: underline;
+  text-underline-offset: 2px;   /* gap between the line and the element: 2px */
+}
+/* Inner page heroes sit a little tighter on phones */
+@media (max-width: 640px) {   /* applies to windows 640px wide and narrower */
+  .page-hero {
+    padding: 30px 0 30px;   /* space inside the edge: 30px top, 0 left and right, 30px bottom */
+  }
+}
+/* Signup spam trap: a box people never see; robots fill it in and are quietly ignored by api/collect.php */
+.signup-form .hp {
+  position: absolute;
+  left: -10000px;   /* position: -10000px from the left */
+  width: 1px;   /* width: 1px */
+  height: 1px;   /* height: 1px */
+  overflow: hidden;
+}
+/* ==========================================================================
+   Home page additions (November 27, 2026, evening)
+   1. Newsletter button inside Latest stories
+   2. "Read our Brain Data Policy" card: the whole card opens the policy
+   3. Brain Data Policy lightbox (a native <dialog>; behavior in assets/site.js, section 2)
+   ========================================================================== */
+.stories-cta {
+  margin: -6px 0 28px;   /* space outside the edge: -6px top, 0 left and right, 28px bottom */
+}
+.feature--opens {
+  position: relative;
+  cursor: pointer;
+}
+.feature-open {
+  all: unset;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;   /* underline thickness: 2px */
+  text-underline-offset: 4px;   /* gap between the line and the element: 4px */
+  text-decoration-color: var(--coral-punch, #E0603F);   /* text decoration color: coral punch */
+}
+.feature-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;   /* position: 0 from the edges */
+  border-radius: inherit;
+}
+/* stretches the button over the card */
+.feature--opens:hover .feature-open {
+  color: var(--coral-punch-text, #B8452A);   /* text color: coral punch text */
+}
+.feature-open:focus-visible {
+  outline: none;
+}
+.feature--opens:focus-within {
+  outline: 3px solid #776124;   /* outline: 3px solid gold text */
+  outline-offset: 4px;   /* gap between the line and the element: 4px */
+}
+.policy-inner {
+  position: relative;
+  padding: 44px 48px 40px;   /* space inside the edge: 44px top, 48px left and right, 40px bottom */
+}
+.policy-inner h2 {
+  font-family: "Literata", Georgia, serif;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);   /* text size: clamp(1.6rem, 3vw, 2.1rem) */
+  line-height: 1.2;   /* line spacing: 1.2 times the text size */
+  margin: 6px 0 4px;   /* space outside the edge: 6px top, 0 left and right, 4px bottom */
+}
+.policy-inner h3 {
+  font-family: "Literata", Georgia, serif;
+  font-size: 1.2rem;   /* text size: 19.2px */
+  margin: 26px 0 8px;   /* space outside the edge: 26px top, 0 left and right, 8px bottom */
+}
+.policy-inner p,
+.policy-inner li {
+  color: var(--ink-soft, #5A5348);   /* text color: ink soft */
+  line-height: 1.65;   /* line spacing: 1.65 times the text size */
+}
+.policy-inner ul {
+  padding-left: 1.2em;   /* space inside, left: 1.2em */
+  margin: 0;   /* space outside the edge: 0 on every side */
+  display: grid;
+  gap: 6px;   /* space between items: 6px */
+}
+.policy-inner a {
+  color: var(--coral-text, #9A4D36);   /* text color: coral text */
+}
+.policy-date {
+  font-size: .9rem;   /* text size: 14.4px */
+  margin: 0 0 16px;   /* space outside the edge: 0 top, 0 left and right, 16px bottom */
+}
+@media (max-width: 640px) {   /* applies to windows 640px wide and narrower */
+  .policy-inner {
+    padding: 40px 22px 28px;   /* space inside the edge: 40px top, 22px left and right, 28px bottom */
+  }
+}
+/* ==========================================================================
+   Team page: founders story and the founder's letter (November 27, 2026, evening)
+   ========================================================================== */
+.team-story .page-hero-inner p {
+  max-width: 68ch;   /* widest it gets: 68ch */
+}
+.team-story .page-hero-inner p + p {
+  margin-top: 14px;   /* space outside, top: 14px */
+  color: var(--ink-soft, #5A5348);   /* text color: ink soft */
+}
+.team-letter {
+  padding: 56px 0 80px;   /* space inside the edge: 56px top, 0 left and right, 80px bottom */
+}
+.letter-card {
+  max-width: 820px;   /* widest it gets: 820px */
+  margin: 0 auto;   /* space outside the edge: 0 top and bottom, auto left and right */
+}
+.letter-card h2,
+.welcome-page .letter-card h1 {
+  font-size: clamp(1.8rem, 3.6vw, 2.4rem);   /* text size: clamp(1.8rem, 3.6vw, 2.4rem) */
+  line-height: 1.2;   /* line spacing: 1.2 times the text size */
+  margin: 6px 0 18px;   /* space outside the edge: 6px top, 0 left and right, 18px bottom */
+}
+.letter-card h2 + p,
+.letter-card h1 + p {
+  font-size: 1.12rem;   /* text size: 17.92px */
+  color: var(--ink, #2B2620);   /* text color: ink */
+}
+.letter-card h3 {
+  font-size: 1.3rem;   /* text size: 20.8px */
+  margin: 28px 0 10px;   /* space outside the edge: 28px top, 0 left and right, 10px bottom */
+}
+.letter-card p + p {
+  margin-top: 14px;   /* space outside, top: 14px */
+}
+.letter-card .sig {
+  margin-top: 28px;   /* space outside, top: 28px */
+}
+
+/* ==========================================================================
+   Bootstrap grid rows: spacing that used to sit on the old grid boxes
+   Each grid is now a Bootstrap .row; the classes below are hooks added beside the row classes.
+   Rows keep Bootstrap's own top margin (it balances the gutter), so extra room goes in padding.
+   ========================================================================== */
+.exhibit-grid-row { padding-bottom: 70px; }   /* Museum: 70px between the exhibit cards and the license note */
+.team-grid-row { padding-bottom: 72px; }      /* Team: 72px between the founder cards and the letter */
+.quiz-picks-row { padding-top: 26px; }        /* Quizzes: 26px above the two quiz choices */
+.join-layout-row { padding-bottom: 64px; }    /* Connect page: 64px under the signup form and perks */
+
+/* ==========================================================================
+   Buttons inside cards and forms (Bootstrap .btn)
+   Bootstrap cards stack their contents in a column and stretch them to full width;
+   buttons keep their natural width and sit at the left instead.
+   ========================================================================== */
+.card > .btn,
+.card .links .btn,
+.signup-form .btn,
+.event-card__cta { align-self: flex-start; justify-self: start; }   /* button only as wide as its label, at the left */
+.event-card__cta { margin-top: 14px; }   /* 14px above the RSVP button */
+.join-layout-row .connect-block,
+.join-more-row .connect-block { max-width: none; }   /* Connect page: blocks fill their grid column (no 760px cap) */
+.feature-next-link { color: var(--coral-punch-text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }   /* launch event link: coral punch text, bold, underlined 3px below the letters */
+.feature-next-link:hover { color: var(--coral-punch-deep); }   /* hover: coral punch deep */

@@ -1,0 +1,1580 @@
+/* The Chemistry of the Brain: every style on this exhibit page.
+   Gathered on November 27, 2026 from the page's former <style> blocks, in their original order, with rules
+   for parts that no longer exist removed. Later layers override earlier ones (same as before), so to change
+   a look, find the last rule that sets it (search for the class name from the bottom up) and edit that one.
+   It loads after Bootstrap (../assets/bootstrap/bootstrap.min.css) and the brand theme (../assets/bc-bootstrap.css),
+   which supply the header, the exhibit bar, the footer, and the buttons; this file styles the exhibit itself.
+   Every number and color has a comment saying what it is: px = screen pixels, rem = multiples of 16px,
+   em = a share of the text size; colors are named from the palette in bc-bootstrap.css, section 1.
+   Kid mode: body.kid shows .t-k text and hides .t-a text. Colors follow the BrainsConnected palette; every
+   text color passes WCAG AA contrast on its ground.
+
+   Contents:
+     Layer 1: PAGE / SECTION SHELL
+     Layer 2: Chemistry-specific overrides
+     Layer 3: Accessibility and sizing layer for exhibits (WCAG 2.1 AA)
+     Layer 4: Home page look (November 27, 2026)
+     Layer 5: Drawings sized so the drawing and its buttons fit on one screen together (November 27, 202
+*/
+/* ==================== Layer 1 of 5: PAGE / SECTION SHELL ==================== */
+:root {
+  --white: #FFFFFF;   /* setting white: white */
+  --dark-blue: #5A5348;   /* setting dark blue: ink soft (secondary text) */
+  --purple: #C1694F;   /* setting purple: coral */
+  --black: #000;   /* setting black: black */
+  --muted: #5A5348;   /* setting muted: ink soft (secondary text) */
+  --rule: #E6D9C6;   /* setting rule: light tan line */
+  --faint: #F7F1E8;   /* setting faint: pale tan */
+  --teal: #8B9199;   /* setting teal: silver */
+}
+* {
+  box-sizing: border-box;
+  margin: 0;   /* space outside the edge: 0 on every side */
+  padding: 0;   /* space inside the edge: 0 on every side */
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+h1,
+h2,
+h3,
+h4 {
+  color: var(--charcoal);   /* text color: charcoal */
+  line-height: 1.1;   /* line spacing: 1.1 times the text size */
+  font-weight: 600;   /* semibold weight */
+}
+:focus-visible {
+  outline: 2px solid var(--purple);   /* outline: 2px solid purple */
+  outline-offset: 2px;   /* gap between the line and the element: 2px */
+}
+/* PAGE / SECTION SHELL */
+.page {
+  max-width: 1180px;   /* widest it gets: 1180px */
+  margin: 0 auto;   /* space outside the edge: 0 top and bottom, auto left and right */
+  padding: 72px 56px;   /* space inside the edge: 72px top and bottom, 56px left and right */
+  scroll-margin-top: 70px;   /* room left above it when the page scrolls to it: 70px */
+}
+.page h2.title {
+  font-size: 40px;   /* text size: 40px */
+  font-weight: 600;   /* semibold weight */
+  margin-bottom: 8px;   /* space outside, bottom: 8px */
+  max-width: 26ch;   /* widest it gets: 26ch */
+}
+.kicker {
+  font-size: 11px;   /* text size: 11px */
+  text-transform: uppercase;
+  margin-bottom: 14px;   /* space outside, bottom: 14px */
+}
+/* NAV */
+/* HERO */
+.hero h1 {
+  letter-spacing: .3px;   /* space between letters: .3px */
+  margin-bottom: 20px;   /* space outside, bottom: 20px */
+  max-width: 20ch;   /* widest it gets: 20ch */
+}
+.hero .sub {
+  margin-bottom: 14px;   /* space outside, bottom: 14px */
+  max-width: 58ch;   /* widest it gets: 58ch */
+}
+.hero .byline {
+  font-size: 13px;   /* text size: 13px */
+}
+/* GRID / CARDS */
+.card {
+  padding: 24px 22px;   /* space inside the edge: 24px top and bottom, 22px left and right */
+  transition: border-color .15s,box-shadow .15s;   /* motion timing: .15s, .15s (s = seconds, ms = thousandths of a second) */
+}
+.card:hover {
+  border-color: #E6D9C6;   /* border color: light tan line */
+}
+.card h3 {
+  font-size: 21px;   /* text size: 21px */
+  font-weight: 600;   /* semibold weight */
+  margin-bottom: 9px;   /* space outside, bottom: 9px */
+  color: var(--charcoal);   /* text color: charcoal */
+}
+.card h4 {
+  font-size: 18.5px;   /* text size: 18.5px */
+  font-weight: 600;   /* semibold weight */
+  margin-bottom: 8px;   /* space outside, bottom: 8px */
+  color: var(--charcoal);   /* text color: charcoal */
+}
+.card p {
+  font-size: 14.5px;   /* text size: 14.5px */
+  color: var(--muted);   /* text color: muted */
+  margin-bottom: 12px;   /* space outside, bottom: 12px */
+  line-height: 1.6;   /* line spacing: 1.6 times the text size */
+}
+.card p:last-child {
+  margin-bottom: 0;   /* space outside, bottom: 0 */
+}
+.callout {
+  margin-top: 32px;   /* space outside, top: 32px */
+  box-shadow: inset 0 0 0 1px #E6D9C6;   /* inner shadow 0 across, 0 down, 0 blur, 1px spread, light tan line */
+  line-height: 1.65;   /* line spacing: 1.65 times the text size */
+}
+.callout strong {
+  color: #776124;   /* text color: gold text */
+  font-weight: 600;   /* semibold weight */
+}
+.callout a {
+  color: #776124;   /* text color: gold text */
+  text-decoration: underline;
+}
+/* KID MODE */
+.t-k {
+  display: none;
+}
+body.kid .t-k {
+  display: inline;
+}
+body.kid .t-a {
+  display: none;
+}
+.kswitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;   /* space between items: 9px */
+  border: 1.5px solid var(--charcoal);   /* line around the edge: 1.5px solid charcoal */
+  padding: 7px 14px;   /* space inside the edge: 7px top and bottom, 14px left and right */
+  background: var(--white);   /* background: white */
+  cursor: pointer;
+  font-size: 11px;   /* text size: 11px */
+  letter-spacing: 2px;   /* space between letters: 2px */
+  transition: background .15s;   /* motion timing: .15s (s = seconds, ms = thousandths of a second) */
+  flex-shrink: 0;   /* flex shrink: 0 */
+}
+.kswitch:hover {
+  background: var(--faint);   /* background: faint */
+}
+.kd {
+  width: 32px;   /* width: 32px */
+  height: 17px;   /* height: 17px */
+  border-radius: 12px;   /* corner rounding: 12px */
+  background: var(--faint);   /* background: faint */
+  border: 1px solid var(--rule);   /* line around the edge: 1px solid rule */
+  position: relative;
+  transition: background .15s,border-color .15s;   /* motion timing: .15s, .15s (s = seconds, ms = thousandths of a second) */
+  flex: none;
+}
+.kd::after {
+  content: "";
+  position: absolute;
+  top: 1.5px;   /* position: 1.5px from the top */
+  left: 2px;   /* position: 2px from the left */
+  width: 12px;   /* width: 12px */
+  height: 12px;   /* height: 12px */
+  border-radius: 50%;   /* corner rounding: a circle */
+  background: #FFFFFF;   /* background: white */
+  box-shadow: inset 0 0 0 1px #E6D9C6;   /* inner shadow 0 across, 0 down, 0 blur, 1px spread, light tan line */
+  transition: transform .18s,background .18s;   /* motion timing: .18s, .18s (s = seconds, ms = thousandths of a second) */
+}
+.kswitch[aria-checked="true"] .kd::after {
+  transform: translateX(14px);   /* moves 14px right */
+}
+.kswitch-hero {
+  padding: 11px 18px;   /* space inside the edge: 11px top and bottom, 18px left and right */
+  font-size: 12px;   /* text size: 12px */
+}
+/* INTERACTIVE STAGE */
+/* PULL QUOTE */
+.pull-quote {
+  border-left: 3px solid var(--gold);   /* left edge line: 3px solid gold */
+}
+/* STEPS LIST */
+.steps {
+  list-style: none;
+  margin-top: 14px;   /* space outside, top: 14px */
+}
+.steps li {
+  display: flex;
+  gap: 14px;   /* space between items: 14px */
+  padding: 14px 0;   /* space inside the edge: 14px top and bottom, 0 left and right */
+  border-bottom: 1px solid var(--rule);   /* bottom edge line: 1px solid rule */
+  font-size: 15px;   /* text size: 15px */
+  color: var(--ink);   /* text color: ink */
+  line-height: 1.55;   /* line spacing: 1.55 times the text size */
+}
+.steps li:last-child {
+  border-bottom: none;
+}
+/* CHIPS AND STATUS */
+/* FOOTER */
+.license {
+  max-width: 1180px;   /* widest it gets: 1180px */
+  margin: 36px auto 0;   /* space outside the edge: 36px top, auto left and right, 0 bottom */
+  padding-top: 22px;   /* space inside, top: 22px */
+  border-top: 1px solid #E6D9C6;   /* top edge line: 1px solid light tan line */
+  font-size: 12.5px;   /* text size: 12.5px */
+  color: #5A5348;   /* text color: ink soft (secondary text) */
+  line-height: 1.7;   /* line spacing: 1.7 times the text size */
+}
+/* REVEAL */
+.reveal {
+  opacity: 0;   /* 0% opaque */
+  transform: translateY(24px);   /* moves 24px down */
+  transition: opacity .6s ease,transform .6s ease;   /* motion timing: .6s, .6s (s = seconds, ms = thousandths of a second) */
+}
+.reveal.in {
+  opacity: 1;   /* 100% opaque */
+  transform: none;
+}
+@media (prefers-reduced-motion:reduce) {   /* applies to visitors who asked their device for less motion */
+  .reveal {
+    opacity: 1;   /* 100% opaque */
+    transform: none;
+    transition: none;
+  }
+}
+/* TWO COL */
+.two-col {
+  margin-top: 26px;   /* space outside, top: 26px */
+  align-items: start;
+}
+@media (max-width:900px) {   /* applies to windows 900px wide and narrower */
+  .page {
+    padding: 48px 24px;   /* space inside the edge: 48px top and bottom, 24px left and right */
+  }
+  .page h2.title {
+    font-size: 32px;   /* text size: 32px */
+  }
+}
+/* recovered diagram styles */
+/* ===== clarity layer: calm type, generous space, fewer micro labels ===== */
+body {
+  font-size: 17px;   /* text size: 17px */
+  line-height: 1.7;   /* line spacing: 1.7 times the text size */
+}
+p {
+  max-width: 68ch;   /* widest it gets: 68ch */
+}
+.hero .byline {
+  margin-bottom: 26px;   /* space outside, bottom: 26px */
+}
+/* ===== Art labels and keys: labels live inside the SVG; under 640px wide they would fall
+   below 14px on screen, so they hide and the color coded key below each figure takes over ===== */
+.art-title {
+  font: 600 17px/1.4 "Atkinson Hyperlegible Next",sans-serif;   /* font: 600 17px/1.4 "Atkinson Hyperlegible Next",sans-serif */
+  color: #2B2620;   /* text color: ink (main text) */
+  margin: 0 0 8px;   /* space outside the edge: 0 top, 0 left and right, 8px bottom */
+}
+.art-key {
+  display: none;
+  list-style: none;
+  margin: 14px 0 0;   /* space outside the edge: 14px top, 0 left and right, 0 bottom */
+  padding: 0;   /* space inside the edge: 0 on every side */
+  gap: 8px;   /* space between items: 8px */
+  font: 400 15px/1.45 "Atkinson Hyperlegible Next",sans-serif;   /* font: 400 15px/1.45 "Atkinson Hyperlegible Next",sans-serif */
+  color: #2B2620;   /* text color: ink (main text) */
+}
+.art-key li {
+  display: flex;
+  gap: 10px;   /* space between items: 10px */
+  align-items: flex-start;
+}
+.key-dot {
+  flex: 0 0 auto;   /* how it grows and shrinks in its row: 0 0 auto */
+  width: 12px;   /* width: 12px */
+  height: 12px;   /* height: 12px */
+  margin-top: .3em;   /* space outside, top: .3em */
+  border-radius: 50%;   /* corner rounding: a circle */
+  box-shadow: 0 0 0 1.5px #5A5348;   /* shadow 0 across, 0 down, 0 blur, 1.5px spread, ink soft (secondary text) */
+}
+@media (max-width:640px) {   /* applies to windows 640px wide and narrower */
+  .art-labels {
+    display: none;
+  }
+  .art-key {
+    display: grid;
+  }
+}
+/* ===== BrainsConnected brand layer ===== */
+:root {
+  --tan: #F5EDE1;   /* setting tan: tan (page background) */
+  --tan-deep: #EDE1D0;   /* setting tan deep: tan deep (alternate bands) */
+  --coral: #C1694F;   /* setting coral: coral */
+  --coral-soft: #DDA391;   /* setting coral soft: coral soft */
+  --silver: #8B9199;   /* setting silver: silver */
+  --silver-light: #C7CBCF;   /* setting silver light: silver light */
+  --gold: #C9A84C;   /* setting gold: gold */
+  --gold-soft: #E3CD8E;   /* setting gold soft: gold soft */
+  --ink: #2B2620;   /* setting ink: ink (main text) */
+  --ink-soft: #5A5348;   /* setting ink soft: ink soft (secondary text) */
+  --charcoal: #2E2E2E;   /* setting charcoal: charcoal */
+  --charcoal-hi: #3D3D3D;   /* setting charcoal hi: charcoal highlight */
+  --radius: 22px;   /* setting radius: 22px */
+  --shadow: 0 6px 24px rgba(43,38,32,.08);   /* setting shadow: 0 6px 24px rgba(43,38,32,.08) */
+}
+body {
+  background: var(--tan);   /* background: tan */
+  color: var(--ink);   /* text color: ink */
+}
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -.01em;   /* space between letters: -.01em (em: a share of the text size) */
+}
+h1 {
+  font-weight: 600;   /* semibold weight */
+}
+.hero h1 {
+  font-size: clamp(40px,6vw,60px);   /* text size: clamp(40px,6vw,60px) */
+  color: var(--ink);   /* text color: ink */
+}
+.page h2.title {
+  color: var(--ink);   /* text color: ink */
+}
+.hero .sub {
+  font-family: "Literata",Georgia,serif;
+  font-style: italic;
+  font-weight: 400;   /* regular weight */
+  font-size: 21px;   /* text size: 21px */
+  color: var(--ink-soft);   /* text color: ink soft */
+}
+.kicker {
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+  font-weight: 700;   /* bold weight */
+  color: #776124;   /* text color: gold text */
+  letter-spacing: .16em;   /* space between letters: .16em (em: a share of the text size) */
+}
+:root {
+  --coral-text: #9A4D36;   /* setting coral text: coral text */
+  --gold-text: #776124;   /* setting gold text: gold text */
+  --silver-text: #5F646C;   /* setting silver text: silver text */
+  /* Slate (Nov 15, 2026): the cool second side of any contrast. Fills/nodes, words, tiles, on charcoal and pupils. */
+  --slate: #4F6FA0;   /* setting slate: slate */
+  --slate-soft: #A9BAD6;   /* setting slate soft: slate soft */
+  --slate-light: #9DB2D4;   /* setting slate light: slate light */
+}
+.hero .byline {
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+  font-weight: 600;   /* semibold weight */
+  color: var(--ink-soft);   /* text color: ink soft */
+}
+a {
+  color: var(--coral);   /* text color: coral */
+}
+.page {
+  border-bottom: none;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20 Q150 2 300 20 T600 20 T900 20 T1200 20' fill='none' stroke='%23C7CBCF' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");   /* background */
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: min(1068px,92%) 26px;   /* background size: min(1068px,92%) 26px */
+}
+.hero {
+  border-bottom: none;
+}
+.card {
+  border: none;
+  background: #fff;   /* background: white */
+}
+.kswitch {
+  border-color: var(--coral-soft);   /* border color: coral soft */
+  color: var(--ink);   /* text color: ink */
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+  font-weight: 700;   /* bold weight */
+  border-radius: 999px;   /* corner rounding: fully round ends */
+}
+.kswitch[aria-checked="true"] .kd {
+  background: var(--coral);   /* background: coral */
+  border-color: var(--coral);   /* border color: coral */
+}
+::selection {
+  background: var(--gold-soft);   /* background: gold soft */
+  color: var(--ink);   /* text color: ink */
+}
+:focus-visible {
+  outline-color: var(--coral);   /* outline color: coral */
+}
+.license a {
+  color: var(--gold-soft);   /* text color: gold soft */
+}
+.bc-share {
+  max-width: 1180px;   /* widest it gets: 1180px */
+  margin: 0 auto;   /* space outside the edge: 0 top and bottom, auto left and right */
+}
+.bc-share h2 {
+  margin-bottom: 8px;   /* space outside, bottom: 8px */
+}
+.bc-share p {
+  color: var(--ink-soft);   /* text color: ink soft */
+  margin: 0 auto 22px;   /* space outside the edge: 0 top, auto left and right, 22px bottom */
+  max-width: 60ch;   /* widest it gets: 60ch */
+}
+.bc-share > img {
+  width: min(540px,100%);   /* width: min(540px,100%) */
+  border-radius: var(--radius);   /* corner rounding: 22px (the shared --radius) */
+  box-shadow: var(--shadow);   /* shadow , shadow */
+  display: block;
+  margin: 0 auto 18px;   /* space outside the edge: 0 top, auto left and right, 18px bottom */
+}
+@media (max-width:760px) {   /* applies to windows 760px wide and narrower */
+  .page,
+  .bc-share {
+    padding-left: 16px;   /* space inside, left: 16px */
+    padding-right: 16px;   /* space inside, right: 16px */
+  }
+}
+/* Share it: compact grid with watch and share for every item */
+.bc-share {
+  padding: 72px 24px 80px;   /* space inside the edge: 72px top, 24px left and right, 80px bottom */
+  background: #F5EDE1;   /* background: tan (page background) */
+  text-align: left;
+}
+.bc-share-in {
+  max-width: 1100px;   /* widest it gets: 1100px */
+  margin: 0 auto;   /* space outside the edge: 0 top and bottom, auto left and right */
+}
+.bc-share h2 {
+  font-family: "Literata",Georgia,serif;
+  font-size: clamp(28px,4vw,40px);   /* text size: clamp(28px,4vw,40px) */
+  line-height: 1.15;   /* line spacing: 1.15 times the text size */
+  color: #2B2620;   /* text color: ink (main text) */
+  margin: 6px 0 10px;   /* space outside the edge: 6px top, 0 left and right, 10px bottom */
+}
+.bc-share .share-lede {
+  font-size: 17px;   /* text size: 17px */
+  line-height: 1.6;   /* line spacing: 1.6 times the text size */
+  color: #5A5348;   /* text color: ink soft (secondary text) */
+  max-width: 640px;   /* widest it gets: 640px */
+  margin: 0 0 28px;   /* space outside the edge: 0 top, 0 left and right, 28px bottom */
+}
+.share-grid {
+  list-style: none;
+  margin: 0;   /* space outside the edge: 0 on every side */
+  padding: 0;   /* space inside the edge: 0 on every side */
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(200px,1fr));   /* columns: repeat(auto-fill,minmax(200px,1fr)) (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
+  gap: 18px;   /* space between items: 18px */
+}
+.share-item {
+  background: #FFFFFF;   /* background: white */
+  border-radius: 18px;   /* corner rounding: 18px */
+  box-shadow: 0 6px 24px rgba(43,38,32,.08);   /* shadow 0 across, 6px down, 24px blur, ink at 8% opacity */
+  padding: 12px 12px 14px;   /* space inside the edge: 12px top, 12px left and right, 14px bottom */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;   /* space between items: 10px */
+}
+.share-item img {
+  width: 100%;   /* width: 100% of the box around it */
+  aspect-ratio: 16/10;   /* shape: 16/10 (width to height) */
+  object-fit: cover;
+  object-position: top;
+  border-radius: 12px;   /* corner rounding: 12px */
+  background: #F5EDE1;   /* background: tan (page background) */
+  display: block;
+}
+.share-item img.thumb-art {
+  object-position: 50% 68%;   /* object position: 50% 68% */
+}
+.share-item img.thumb-card {
+  object-position: 50% 0;   /* object position: 50% 0 */
+}
+.share-item h3 {
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+  font-size: 16px;   /* text size: 16px */
+  font-weight: 700;   /* bold weight */
+  line-height: 1.35;   /* line spacing: 1.35 times the text size */
+  color: #2B2620;   /* text color: ink (main text) */
+  margin: 0;   /* space outside the edge: 0 on every side */
+  flex: 1;   /* how it grows and shrinks in its row: 1 */
+}
+.share-item .share-kind {
+  font-size: 13px;   /* text size: 13px */
+  font-weight: 700;   /* bold weight */
+  letter-spacing: .05em;   /* space between letters: .05em (em: a share of the text size) */
+  text-transform: uppercase;
+  color: #776124;   /* text color: gold text */
+}
+.share-actions {
+  display: flex;
+  gap: 8px;   /* space between items: 8px */
+  flex-wrap: wrap;
+}
+.share-actions .share-btn {
+  flex: 1 1 auto;   /* how it grows and shrinks in its row: 1 1 auto */
+}
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;   /* space between items: 6px */
+  min-height: 44px;   /* shortest it gets: 44px */
+  padding: 0 14px;   /* space inside the edge: 0 top and bottom, 14px left and right */
+  border-radius: 999px;   /* corner rounding: fully round ends */
+  font: 600 15px "Atkinson Hyperlegible Next",sans-serif;   /* font: 600 15px "Atkinson Hyperlegible Next",sans-serif */
+  cursor: pointer;
+  text-decoration: none;
+  border: 2px solid #9A4D36;   /* line around the edge: 2px solid coral text */
+}
+.share-btn.ghost {
+  background: #FFFFFF;   /* background: white */
+}
+.share-btn:hover {
+  filter: brightness(.95);   /* filter: brightness(.95) */
+}
+.share-btn:focus-visible,
+.share-dialog a:focus-visible,
+.share-dialog button:focus-visible {
+  outline: 3px solid #2B2620;   /* outline: 3px solid ink (main text) */
+  outline-offset: 3px;   /* gap between the line and the element: 3px */
+}
+.share-dialog {
+  border: 0;   /* line around the edge: solid */
+  border-radius: 20px;   /* corner rounding: 20px */
+  padding: 26px 26px 22px;   /* space inside the edge: 26px top, 26px left and right, 22px bottom */
+  max-width: 440px;   /* widest it gets: 440px */
+  width: calc(100% - 32px);   /* width: calc(100% - 32px) */
+  background: #FFFFFF;   /* background: white */
+  color: #2B2620;   /* text color: ink (main text) */
+  box-shadow: 0 20px 60px rgba(43,38,32,.25);   /* shadow 0 across, 20px down, 60px blur, ink at 25% opacity */
+}
+.share-dialog::backdrop {
+  background: rgba(43,38,32,.45);   /* background: ink at 45% opacity */
+}
+.share-dialog h2 {
+  font-family: "Literata",Georgia,serif;
+  font-size: 24px;   /* text size: 24px */
+  line-height: 1.2;   /* line spacing: 1.2 times the text size */
+  margin: 0 40px 6px 0;   /* space outside the edge: 0 top, 40px right, 6px bottom, 0 left */
+}
+.share-dialog p {
+  font-size: 15px;   /* text size: 15px */
+  line-height: 1.55;   /* line spacing: 1.55 times the text size */
+  color: #5A5348;   /* text color: ink soft (secondary text) */
+  margin: 0 0 16px;   /* space outside the edge: 0 top, 0 left and right, 16px bottom */
+}
+.share-dialog ul {
+  list-style: none;
+  margin: 0 0 14px;   /* space outside the edge: 0 top, 0 left and right, 14px bottom */
+  padding: 0;   /* space inside the edge: 0 on every side */
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* columns: 1fr 1fr (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
+  gap: 10px;   /* space between items: 10px */
+}
+.share-dialog li a,
+.share-dialog li button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;   /* shortest it gets: 48px */
+  border-radius: 14px;   /* corner rounding: 14px */
+  border: 2px solid #E6D9C6;   /* line around the edge: 2px solid light tan line */
+  background: #F5EDE1;   /* background: tan (page background) */
+  color: #2B2620;   /* text color: ink (main text) */
+  font: 600 16px "Atkinson Hyperlegible Next",sans-serif;   /* font: 600 16px "Atkinson Hyperlegible Next",sans-serif */
+  text-decoration: none;
+  cursor: pointer;
+  width: 100%;   /* width: 100% of the box around it */
+}
+.share-dialog li a:hover,
+.share-dialog li button:hover {
+  border-color: #9A4D36;   /* border color: coral text */
+}
+.share-dialog li.wide {
+  grid-column: 1/-1;   /* grid column: 1/-1 */
+}
+.share-dialog .share-close {
+  position: absolute;
+  top: 14px;   /* position: 14px from the top */
+  right: 14px;   /* position: 14px from the right */
+  width: 44px;   /* width: 44px */
+  height: 44px;   /* height: 44px */
+  border-radius: 50%;   /* corner rounding: a circle */
+  border: 0;   /* line around the edge: solid */
+  background: #F5EDE1;   /* background: tan (page background) */
+  color: #2B2620;   /* text color: ink (main text) */
+  font-size: 24px;   /* text size: 24px */
+  line-height: 1;   /* line spacing: 1 times the text size */
+  cursor: pointer;
+}
+.share-dialog .share-status {
+  min-height: 22px;   /* shortest it gets: 22px */
+  font-weight: 600;   /* semibold weight */
+  color: #2B2620;   /* text color: ink (main text) */
+  margin: 0;   /* space outside the edge: 0 on every side */
+}
+.share-dialog .share-tip {
+  font-size: 14px;   /* text size: 14px */
+  margin: 8px 0 0;   /* space outside the edge: 8px top, 0 left and right, 0 bottom */
+}
+@media (max-width:420px) {   /* applies to windows 420px wide and narrower */
+  .share-dialog ul {
+    grid-template-columns: 1fr;   /* columns: 1fr (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
+  }
+}
+.share-watch {
+  position: relative;
+  display: block;
+  width: 100%;   /* width: 100% of the box around it */
+  padding: 0;   /* space inside the edge: 0 on every side */
+  border: 0;   /* line around the edge: solid */
+  background: none;
+  cursor: pointer;
+  border-radius: 12px;   /* corner rounding: 12px */
+}
+.share-watch:focus-visible {
+  outline: 3px solid #2B2620;   /* outline: 3px solid ink (main text) */
+  outline-offset: 3px;   /* gap between the line and the element: 3px */
+}
+.play-badge {
+  position: absolute;
+  left: 50%;   /* position: 50% from the left */
+  top: 50%;   /* position: 50% from the top */
+  transform: translate(-50%,-50%);   /* translate(-50%,-50%) */
+  width: 52px;   /* width: 52px */
+  height: 52px;   /* height: 52px */
+  border-radius: 50%;   /* corner rounding: a circle */
+  color: #FFFFFF;   /* text color: white */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;   /* text size: 20px */
+  padding-left: 3px;   /* space inside, left: 3px */
+  box-shadow: 0 4px 14px rgba(43,38,32,.25);   /* shadow 0 across, 4px down, 14px blur, ink at 25% opacity */
+}
+.share-watch:hover .play-badge {
+  background: #9A4D36;   /* background: coral text */
+  transform: translate(-50%,-50%) scale(1.06);   /* translate(-50%,-50%), scales to 106% */
+}
+.share-actions .share-btn {
+  padding: 0 10px;   /* space inside the edge: 0 top and bottom, 10px left and right */
+  font-size: 14.5px;   /* text size: 14.5px */
+}
+.media-dialog {
+  border: 0;   /* line around the edge: solid */
+  border-radius: 20px;   /* corner rounding: 20px */
+  padding: 22px 22px 18px;   /* space inside the edge: 22px top, 22px left and right, 18px bottom */
+  width: min(520px,calc(100% - 24px));   /* width: min(520px,calc(100% - 24px)) */
+  max-height: calc(100vh - 24px);   /* tallest it gets: calc(100vh - 24px) of the window */
+  overflow: auto;
+  background: #FFFFFF;   /* background: white */
+  color: #2B2620;   /* text color: ink (main text) */
+  box-shadow: 0 20px 60px rgba(43,38,32,.3);   /* shadow 0 across, 20px down, 60px blur, ink at 30% opacity */
+}
+.media-dialog::backdrop {
+  background: rgba(43,38,32,.6);   /* background: ink at 60% opacity */
+}
+.media-dialog h2 {
+  font-family: "Literata",Georgia,serif;
+  font-size: 22px;   /* text size: 22px */
+  line-height: 1.25;   /* line spacing: 1.25 times the text size */
+  margin: 0 52px 12px 0;   /* space outside the edge: 0 top, 52px right, 12px bottom, 0 left */
+}
+.media-frame video,
+.media-frame img {
+  display: block;
+  width: 100%;   /* width: 100% of the box around it */
+  max-height: calc(100vh - 170px);   /* tallest it gets: calc(100vh - 170px) of the window */
+  object-fit: contain;
+  border-radius: 12px;   /* corner rounding: 12px */
+  background: #F5EDE1;   /* background: tan (page background) */
+}
+.media-note {
+  font-size: 14px;   /* text size: 14px */
+  color: #5A5348;   /* text color: ink soft (secondary text) */
+  margin: 10px 0 0;   /* space outside the edge: 10px top, 0 left and right, 0 bottom */
+}
+.media-dialog .share-close {
+  position: absolute;
+  top: 12px;   /* position: 12px from the top */
+  right: 12px;   /* position: 12px from the right */
+  width: 44px;   /* width: 44px */
+  height: 44px;   /* height: 44px */
+  border-radius: 50%;   /* corner rounding: a circle */
+  border: 0;   /* line around the edge: solid */
+  background: #F5EDE1;   /* background: tan (page background) */
+  color: #2B2620;   /* text color: ink (main text) */
+  font-size: 24px;   /* text size: 24px */
+  cursor: pointer;
+}
+body.kid .t-a-block {
+  display: none !important;
+}
+/* ===== Narrow screens: diagrams keep readable labels (November 26, 2026) =====
+   Below these widths the labels in these three diagrams would shrink under 14 px, so each drawing keeps a
+   minimum width and scrolls sideways inside its card, with a one line hint. */
+.chart-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.chart-scroll > svg {
+  display: block;
+  width: 100%;   /* width: 100% of the box around it */
+}
+#ap-svg,
+#vote-svg {
+  min-width: 780px;   /* narrowest it gets: 780px */
+}
+#synapse-svg {
+  min-width: 720px;   /* narrowest it gets: 720px */
+}
+.chart-hint {
+  display: none;
+  font-size: 14px;   /* text size: 14px */
+  color: var(--muted);   /* text color: muted */
+  margin: 6px 0 0;   /* space outside the edge: 6px top, 0 left and right, 0 bottom */
+}
+@media (max-width:860px) {   /* applies to windows 860px wide and narrower */
+  .chart-hint {
+    display: block;
+  }
+}
+/* ==================== Layer 2 of 5: Chemistry-specific overrides ==================== */
+/* Chemistry-specific overrides */
+.progress-bar {
+  position: fixed;
+  top: 0;   /* position: 0 from the top */
+  left: 0;   /* position: 0 from the left */
+  height: 3px;   /* height: 3px */
+  background: var(--gold);   /* background: gold */
+  width: 0%;   /* width: 0% of the box around it */
+  z-index: 60;   /* stacking order 60 (higher numbers sit on top) */
+  transition: width .1s ease;   /* motion timing: .1s (s = seconds, ms = thousandths of a second) */
+}
+/* Hero override for this file */
+section.hero {
+  min-height: 80vh;   /* shortest it gets: 80vh of the window */
+  background: #EDE1D0;   /* background: tan deep (alternate bands) */
+  color: #2B2620;   /* text color: ink (main text) */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 32px;   /* space inside the edge: 80px top and bottom, 32px left and right */
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  border-bottom: none;
+  max-width: none;
+  margin: 0;   /* space outside the edge: 0 on every side */
+}
+section.hero svg.hero-bg {
+  position: absolute;
+  inset: 0;   /* position: 0 from the edges */
+  z-index: 0;   /* stacking order 0 (higher numbers sit on top) */
+  opacity: .5;   /* 50% opaque */
+  width: 100%;   /* width: 100% of the box around it */
+  height: 100%;   /* height: 100% of the box around it */
+}
+section.hero .hero-overline {
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+  font-size: 11px;   /* text size: 11px */
+  letter-spacing: 3px;   /* space between letters: 3px */
+  text-transform: uppercase;
+  color: #776124;   /* text color: gold text */
+  font-weight: 500;   /* medium weight */
+  margin-bottom: 22px;   /* space outside, bottom: 22px */
+  z-index: 2;   /* stacking order 2 (higher numbers sit on top) */
+  position: relative;
+}
+section.hero h1 {
+  font-family: "Literata",serif;
+  font-size: clamp(48px,9vw,88px);   /* text size: clamp(48px,9vw,88px) */
+  font-weight: 600;   /* semibold weight */
+  line-height: .95;   /* line spacing: .95 times the text size */
+  text-align: center;
+  letter-spacing: -0.02em;   /* space between letters: -0.02em (em: a share of the text size) */
+  z-index: 2;   /* stacking order 2 (higher numbers sit on top) */
+  position: relative;
+  color: #2B2620;   /* text color: ink (main text) */
+  margin-bottom: 24px;   /* space outside, bottom: 24px */
+}
+section.hero h1 em {
+  color: #776124;   /* text color: gold text */
+  font-style: italic;
+  font-weight: 500;   /* medium weight */
+}
+section.hero .hero-sub {
+  margin-top: 0;   /* space outside, top: 0 */
+  font-family: "Literata",serif;
+  font-style: italic;
+  font-size: clamp(19px,2.4vw,24px);   /* text size: clamp(19px,2.4vw,24px) */
+  max-width: 600px;   /* widest it gets: 600px */
+  text-align: center;
+  color: #2B2620;   /* text color: ink (main text) */
+  z-index: 2;   /* stacking order 2 (higher numbers sit on top) */
+  line-height: 1.4;   /* line spacing: 1.4 times the text size */
+  position: relative;
+  margin-bottom: 32px;   /* space outside, bottom: 32px */
+}
+section.hero .hero-scroll {
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+  font-size: 11px;   /* text size: 11px */
+  letter-spacing: 3px;   /* space between letters: 3px */
+  text-transform: uppercase;
+  color: #776124;   /* text color: gold text */
+  z-index: 2;   /* stacking order 2 (higher numbers sit on top) */
+  position: relative;
+}
+section.hero .kswitch {
+  margin-top: 24px;   /* space outside, top: 24px */
+  z-index: 2;   /* stacking order 2 (higher numbers sit on top) */
+  position: relative;
+}
+/* Standard sections */
+section:not(.hero):not(.dark-section) {
+  max-width: 1180px;   /* widest it gets: 1180px */
+  margin: 0 auto;   /* space outside the edge: 0 top and bottom, auto left and right */
+  padding: 72px 56px;   /* space inside the edge: 72px top and bottom, 56px left and right */
+  border-bottom: 1px solid var(--rule);   /* bottom edge line: 1px solid rule */
+}
+section:not(.hero) h2 {
+  font-family: "Literata",serif;
+  font-size: clamp(32px,4.5vw,52px);   /* text size: clamp(32px,4.5vw,52px) */
+  font-weight: 600;   /* semibold weight */
+  color: var(--charcoal);   /* text color: charcoal */
+  margin-bottom: 20px;   /* space outside, bottom: 20px */
+  line-height: 1.05;   /* line spacing: 1.05 times the text size */
+  max-width: 22ch;   /* widest it gets: 22ch */
+  letter-spacing: -0.005em;   /* space between letters: -0.005em (em: a share of the text size) */
+}
+section:not(.hero) h2 em {
+  color: var(--purple);   /* text color: purple */
+  font-style: italic;
+  font-weight: 500;   /* medium weight */
+}
+section:not(.hero) h3 {
+  font-family: "Literata",serif;
+  font-size: 24px;   /* text size: 24px */
+  font-weight: 600;   /* semibold weight */
+  color: var(--charcoal);   /* text color: charcoal */
+  margin-bottom: 12px;   /* space outside, bottom: 12px */
+  font-style: italic;
+}
+section p {
+  margin-bottom: 16px;   /* space outside, bottom: 16px */
+  max-width: 66ch;   /* widest it gets: 66ch */
+  font-size: 16.5px;   /* text size: 16.5px */
+  color: var(--ink);   /* text color: ink */
+  line-height: 1.65;   /* line spacing: 1.65 times the text size */
+}
+section p.lead {
+  font-size: 19px;   /* text size: 19px */
+  line-height: 1.5;   /* line spacing: 1.5 times the text size */
+  color: var(--ink);   /* text color: ink */
+  max-width: 60ch;   /* widest it gets: 60ch */
+}
+section p.lead em {
+  font-style: italic;
+  font-family: "Literata",serif;
+  font-size: 1.1em;   /* text size: 1.1em (relative to the parent text) */
+  color: var(--purple);   /* text color: purple */
+}
+section strong {
+  font-weight: 600;   /* semibold weight */
+  color: var(--charcoal);   /* text color: charcoal */
+}
+section ul li {
+  margin-bottom: 6px;   /* space outside, bottom: 6px */
+  color: var(--ink);   /* text color: ink */
+}
+.section-tag {
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+  font-size: 11px;   /* text size: 11px */
+  letter-spacing: 3px;   /* space between letters: 3px */
+  text-transform: uppercase;
+  color: var(--purple);   /* text color: purple */
+  margin-bottom: 16px;   /* space outside, bottom: 16px */
+  font-weight: 500;   /* medium weight */
+}
+/* Callout & pull */
+.callout {
+  background: var(--tan-deep);   /* background: tan deep */
+  border-left: 4px solid var(--gold);   /* left edge line: 4px solid gold */
+  padding: 22px 26px;   /* space inside the edge: 22px top and bottom, 26px left and right */
+  margin: 28px 0;   /* space outside the edge: 28px top and bottom, 0 left and right */
+  font-size: 16px;   /* text size: 16px */
+  border-radius: 0 8px 8px 0;   /* corner rounding: 0 8px 8px 0 */
+  color: #4A443B;   /* text color: #4A443B, close to charcoal highlight */
+}
+.callout .label {
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+  font-size: 10px;   /* text size: 10px */
+  letter-spacing: 2.5px;   /* space between letters: 2.5px */
+  text-transform: uppercase;
+  color: var(--charcoal);   /* text color: charcoal */
+  font-weight: 500;   /* medium weight */
+  margin-bottom: 6px;   /* space outside, bottom: 6px */
+}
+/* Dark section */
+.dark-section {
+  background: #EDE1D0;   /* background: tan deep (alternate bands) */
+  color: #2B2620;   /* text color: ink (main text) */
+  margin: 0;   /* space outside the edge: 0 on every side */
+  max-width: 100%;   /* widest it gets: 100% of the box around it */
+  padding: 96px 32px;   /* space inside the edge: 96px top and bottom, 32px left and right */
+  border-bottom: none;
+}
+.dark-section .inner {
+  max-width: 1180px;   /* widest it gets: 1180px */
+  margin: 0 auto;   /* space outside the edge: 0 top and bottom, auto left and right */
+}
+.dark-section h2 {
+  color: #2B2620;   /* text color: ink (main text) */
+}
+.dark-section h2 em {
+  color: #776124;   /* text color: gold text */
+  font-style: italic;
+}
+.dark-section h3 {
+  color: #776124;   /* text color: gold text */
+  font-style: italic;
+}
+.dark-section strong {
+  color: #776124;   /* text color: gold text */
+}
+.dark-section p {
+  color: #2B2620;   /* text color: ink (main text) */
+}
+.dark-section .lead {
+  color: #2B2620;   /* text color: ink (main text) */
+}
+.dark-section .callout {
+  background: rgba(255,255,255,.05);   /* background: white at 5% opacity */
+  color: #2B2620;   /* text color: ink (main text) */
+  border-left-color: var(--gold);   /* border left color: gold */
+}
+.dark-section .callout .label {
+  color: #776124;   /* text color: gold text */
+}
+/* Stages */
+.stage {
+  width: 100%;   /* width: 100% of the box around it */
+  margin: 28px 0;   /* space outside the edge: 28px top and bottom, 0 left and right */
+  background: var(--faint);   /* background: faint */
+  border: 1px solid var(--rule);   /* line around the edge: 1px solid rule */
+  border-radius: 10px;   /* corner rounding: 10px */
+  padding: 28px;   /* space inside the edge: 28px on every side */
+  box-shadow: 0 1px 3px rgba(43,38,32,.04);   /* shadow 0 across, 1px down, 3px blur, ink at 4% opacity */
+}
+.dark-section .stage {
+  background: rgba(255,255,255,.04);   /* background: white at 4% opacity */
+  box-shadow: none;
+  border: 1px solid #E6D9C6;   /* line around the edge: 1px solid light tan line */
+}
+.stage svg {
+  width: 100%;   /* width: 100% of the box around it */
+  height: auto;
+  display: block;
+}
+.stage-caption {
+  font-family: "Literata",serif;
+  font-size: 17px;   /* text size: 17px */
+  color: var(--muted);   /* text color: muted */
+  margin-top: 16px;   /* space outside, top: 16px */
+  text-align: center;
+  font-style: italic;
+}
+.dark-section .stage-caption {
+  color: #5A5348;   /* text color: ink soft (secondary text) */
+}
+/* Controls */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;   /* space between items: 12px */
+  margin: 20px 0 8px;   /* space outside the edge: 20px top, 0 left and right, 8px bottom */
+  justify-content: center;
+}
+.btn.active {
+  background: var(--gold);   /* background: gold */
+  border-color: var(--gold);   /* border color: gold */
+  color: var(--charcoal);   /* text color: charcoal */
+}
+.dark-section .btn {
+  border-color: var(--gold);   /* border color: gold */
+  color: #776124;   /* text color: gold text */
+}
+.dark-section .btn:hover,
+.dark-section .btn.active {
+  background: var(--gold);   /* background: gold */
+  color: var(--charcoal);   /* text color: charcoal */
+}
+/* NT grid */
+.nt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(280px,1fr));   /* columns: repeat(auto-fill,minmax(280px,1fr)) (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
+  gap: 20px;   /* space between items: 20px */
+  margin: 32px 0;   /* space outside the edge: 32px top and bottom, 0 left and right */
+}
+.nt-card {
+  background: var(--white);   /* background: white */
+  border: 1px solid var(--rule);   /* line around the edge: 1px solid rule */
+  border-radius: 8px;   /* corner rounding: 8px */
+  padding: 24px;   /* space inside the edge: 24px on every side */
+  cursor: pointer;
+  transition: all .3s ease;   /* motion timing: .3s (s = seconds, ms = thousandths of a second) */
+  position: relative;
+  overflow: hidden;
+}
+.nt-card::before {
+  content: "";
+  position: absolute;
+  top: 0;   /* position: 0 from the top */
+  left: 0;   /* position: 0 from the left */
+  width: 100%;   /* width: 100% of the box around it */
+  height: 4px;   /* height: 4px */
+  background: var(--accent,var(--gold));   /* background: accent */
+}
+.nt-card:hover {
+  transform: translateY(-4px);   /* moves 4px up */
+  box-shadow: 0 12px 28px rgba(43,38,32,.08);   /* shadow 0 across, 12px down, 28px blur, ink at 8% opacity */
+  border-color: #E6D9C6;   /* border color: light tan line */
+}
+.nt-card .nt-name {
+  font-family: "Literata",serif;
+  font-size: 26px;   /* text size: 26px */
+  font-weight: 600;   /* semibold weight */
+  color: var(--charcoal);   /* text color: charcoal */
+  line-height: 1.1;   /* line spacing: 1.1 times the text size */
+  margin-bottom: 4px;   /* space outside, bottom: 4px */
+}
+.nt-card .nt-vibe {
+  font-style: italic;
+  color: var(--accent,var(--purple));   /* text color: var(--accent,var(--purple)) */
+  font-family: "Literata",serif;
+  font-size: 16px;   /* text size: 16px */
+  margin-bottom: 14px;   /* space outside, bottom: 14px */
+}
+.nt-card .nt-role {
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+  font-size: 10px;   /* text size: 10px */
+  letter-spacing: 2px;   /* space between letters: 2px */
+  text-transform: uppercase;
+  color: var(--muted);   /* text color: muted */
+  margin-bottom: 10px;   /* space outside, bottom: 10px */
+}
+.nt-card .nt-summary {
+  font-size: 14px;   /* text size: 14px */
+  color: var(--muted);   /* text color: muted */
+  line-height: 1.55;   /* line spacing: 1.55 times the text size */
+}
+.nt-card .nt-tap {
+  margin-top: 14px;   /* space outside, top: 14px */
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+  font-size: 10px;   /* text size: 10px */
+  letter-spacing: 1.5px;   /* space between letters: 1.5px */
+  text-transform: uppercase;
+}
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;   /* position: 0 from the edges */
+  background: rgba(43,38,32,.85);   /* background: ink at 85% opacity */
+  z-index: 100;   /* stacking order 100 (higher numbers sit on top) */
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;   /* space inside the edge: 32px on every side */
+  backdrop-filter: blur(8px);   /* backdrop filter: blur(8px) */
+}
+.modal.open {
+  display: flex;
+  animation: fadeIn .3s ease;   /* motion timing: .3s (s = seconds, ms = thousandths of a second) */
+}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.modal-card {
+  background: var(--white);   /* background: white */
+  border-radius: 12px;   /* corner rounding: 12px */
+  max-width: 720px;   /* widest it gets: 720px */
+  width: 100%;   /* width: 100% of the box around it */
+  max-height: 90vh;   /* tallest it gets: 90vh of the window */
+  overflow-y: auto;
+  padding: 44px;   /* space inside the edge: 44px on every side */
+  position: relative;
+  animation: modalIn .4s cubic-bezier(.34,1.56,.64,1);   /* motion timing: .4s (s = seconds, ms = thousandths of a second) */
+}
+@keyframes modalIn{from{transform:scale(.92);opacity:0;}to{transform:scale(1);opacity:1;}}
+.modal-close {
+  position: absolute;
+  top: 18px;   /* position: 18px from the top */
+  right: 18px;   /* position: 18px from the right */
+  background: #FFFFFF;   /* background: white */
+  box-shadow: inset 0 0 0 1px #E6D9C6;   /* inner shadow 0 across, 0 down, 0 blur, 1px spread, light tan line */
+  color: #2B2620;   /* text color: ink (main text) */
+  border: none;
+  width: 36px;   /* width: 36px */
+  height: 36px;   /* height: 36px */
+  border-radius: 50%;   /* corner rounding: a circle */
+  cursor: pointer;
+  font-size: 20px;   /* text size: 20px */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .2s;   /* motion timing: .2s (s = seconds, ms = thousandths of a second) */
+}
+.modal-close:hover {
+  transform: rotate(90deg);   /* turns 90deg */
+}
+.modal h3 {
+  font-size: 36px;   /* text size: 36px */
+  margin-bottom: 4px;   /* space outside, bottom: 4px */
+  color: var(--charcoal);   /* text color: charcoal */
+}
+.modal .nt-vibe {
+  font-style: italic;
+  color: var(--purple);   /* text color: purple */
+  font-family: "Literata",serif;
+  font-size: 19px;   /* text size: 19px */
+  margin-bottom: 22px;   /* space outside, bottom: 22px */
+}
+.modal .modal-section {
+  margin-bottom: 22px;   /* space outside, bottom: 22px */
+}
+.modal .modal-label {
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+  font-size: 10px;   /* text size: 10px */
+  letter-spacing: 2.5px;   /* space between letters: 2.5px */
+  text-transform: uppercase;
+  color: var(--muted);   /* text color: muted */
+  font-weight: 500;   /* medium weight */
+  margin-bottom: 8px;   /* space outside, bottom: 8px */
+}
+.modal ul {
+  padding-left: 22px;   /* space inside, left: 22px */
+}
+.modal li {
+  margin-bottom: 6px;   /* space outside, bottom: 6px */
+  color: var(--ink);   /* text color: ink */
+}
+.modal .fun-fact {
+  background: var(--tan-deep);   /* background: tan deep */
+  padding: 18px 22px;   /* space inside the edge: 18px top and bottom, 22px left and right */
+  border-radius: 8px;   /* corner rounding: 8px */
+  border-left: 4px solid var(--gold);   /* left edge line: 4px solid gold */
+  font-size: 15px;   /* text size: 15px */
+  line-height: 1.55;   /* line spacing: 1.55 times the text size */
+  margin-top: 22px;   /* space outside, top: 22px */
+  color: #4A443B;   /* text color: #4A443B, close to charcoal highlight */
+}
+.modal .fun-fact .modal-label {
+  margin-bottom: 6px;   /* space outside, bottom: 6px */
+  color: var(--charcoal);   /* text color: charcoal */
+}
+/* Divider */
+.divider {
+  text-align: center;
+  font-family: "Literata",serif;
+  color: var(--muted);   /* text color: muted */
+  font-size: 24px;   /* text size: 24px */
+  margin: 36px 0;   /* space outside the edge: 36px top and bottom, 0 left and right */
+  letter-spacing: 8px;   /* space between letters: 8px */
+}
+/* Two col */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* columns: 1fr 1fr (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
+  gap: 32px;   /* space between items: 32px */
+  margin: 28px 0;   /* space outside the edge: 28px top and bottom, 0 left and right */
+}
+@media (max-width:720px) {   /* applies to windows 720px wide and narrower */
+  .two-col {
+    grid-template-columns: 1fr;   /* columns: 1fr (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
+  }
+}
+/* Pull quote */
+.pull-quote {
+  font-family: "Literata",serif;
+  font-size: clamp(22px,3.2vw,32px);   /* text size: clamp(22px,3.2vw,32px) */
+  font-weight: 500;   /* medium weight */
+  line-height: 1.3;   /* line spacing: 1.3 times the text size */
+  text-align: center;
+  margin: 48px auto;   /* space outside the edge: 48px top and bottom, auto left and right */
+  max-width: 56ch;   /* widest it gets: 56ch */
+  padding: 24px 0;   /* space inside the edge: 24px top and bottom, 0 left and right */
+  border-top: 1px solid var(--rule);   /* top edge line: 1px solid rule */
+  border-bottom: 1px solid var(--rule);   /* bottom edge line: 1px solid rule */
+}
+.dark-section .pull-quote {
+  color: #776124;   /* text color: gold text */
+  border-color: #E6D9C6;   /* border color: light tan line */
+}
+/* Sideways legend */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;   /* space between items: 20px */
+  justify-content: center;
+  margin-top: 20px;   /* space outside, top: 20px */
+  color: var(--muted);   /* text color: muted */
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;   /* space between items: 8px */
+}
+.legend-dot {
+  width: 12px;   /* width: 12px */
+  height: 12px;   /* height: 12px */
+  border-radius: 50%;   /* corner rounding: a circle */
+  flex-shrink: 0;   /* flex shrink: 0 */
+}
+@media (max-width:720px) {   /* applies to windows 720px wide and narrower */
+  section:not(.hero):not(.dark-section) {
+    padding: 56px 24px;   /* space inside the edge: 56px top and bottom, 24px left and right */
+  }
+  .modal-card {
+    padding: 28px 20px;   /* space inside the edge: 28px top and bottom, 20px left and right */
+  }
+  .dark-section {
+    padding: 60px 24px;   /* space inside the edge: 60px top and bottom, 24px left and right */
+  }
+}
+/* animation classes */
+.vesicle {
+  transition: opacity .3s ease;   /* motion timing: .3s (s = seconds, ms = thousandths of a second) */
+}
+@keyframes pulse-glow{0%,100%{opacity:.4;}50%{opacity:1;}}
+@keyframes neuron-fire{0%{stroke:#2E2E2E;stroke-width:2;}20%{stroke:#9C7C26;stroke-width:3;filter:drop-shadow(0 0 6px #C9A84C);}100%{stroke:#2E2E2E;stroke-width:2;}}
+.firing {
+  animation: neuron-fire 1.2s ease-out;   /* motion timing: 1.2s (s = seconds, ms = thousandths of a second) */
+}
+/* ==================== Layer 3 of 5: Accessibility and sizing layer for exhibits (WCAG 2.1 AA) ==================== */
+/* Accessibility and sizing layer for exhibits (WCAG 2.1 AA) */
+html {
+  -webkit-text-size-adjust: 100%;   /* phones keep the set text size */
+  text-size-adjust: 100%;   /* phones keep the set text size */
+}
+body {
+  overflow-x: hidden;
+}
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #C9A84C;   /* outline: 3px solid gold */
+  outline-offset: 3px;   /* gap between the line and the element: 3px */
+}
+.license a {
+  text-decoration: underline;
+}
+img,
+video,
+svg {
+  max-width: 100%;   /* widest it gets: 100% of the box around it */
+}
+@media (prefers-reduced-motion: reduce) {   /* applies to visitors who asked their device for less motion */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;   /* motion timing: 0.01ms (s = seconds, ms = thousandths of a second) */
+    animation-iteration-count: 1 !important;   /* motion timing:  (s = seconds, ms = thousandths of a second) */
+    transition-duration: 0.01ms !important;   /* motion timing: 0.01ms (s = seconds, ms = thousandths of a second) */
+    scroll-behavior: auto !important;
+  }
+}
+/* AA contrast for small accent text on light grounds */
+.section-tag,
+.tab.active,
+.fun {
+  color: #9A4D36 !important;   /* text color: coral text */
+}
+.nt-vibe {
+  color: #5A5348 !important;   /* text color: ink soft (secondary text) */
+}
+input[type="range"]:focus-visible {
+  outline: 3px solid #C9A84C !important;   /* outline: 3px solid gold */
+  outline-offset: 4px;   /* gap between the line and the element: 4px */
+}
+/* motion control (WCAG 2.2.2) */
+.motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;   /* space between items: 8px */
+  min-height: 36px;   /* shortest it gets: 36px */
+  border: 1.5px solid currentColor;   /* line around the edge: 1.5px solid */
+  border-radius: 30px;   /* corner rounding: 30px */
+  padding: 7px 14px;   /* space inside the edge: 7px top and bottom, 14px left and right */
+  background: transparent;
+  cursor: pointer;
+  font: 600 12px "Atkinson Hyperlegible Next", sans-serif;   /* font: 600 12px "Atkinson Hyperlegible Next", sans-serif */
+  letter-spacing: 1.5px;   /* space between letters: 1.5px */
+  text-transform: uppercase;
+  color: inherit;
+}
+.motion-paused *,
+.motion-paused *::before,
+.motion-paused *::after {
+  animation-play-state: paused !important;
+}
+/* exhibit nav on tablets and phones: links stay reachable, nothing spills sideways */
+@media (max-width: 480px) {   /* applies to windows 480px wide and narrower */
+  .kswitch,
+  .motion-toggle {
+    padding: 6px 10px !important;   /* space inside the edge: 6px top and bottom, 10px left and right */
+    letter-spacing: 1px !important;   /* space between letters: 1px */
+  }
+}
+.dark-section .section-tag {
+  color: #776124 !important;   /* text color: gold text */
+}
+.card > p {
+  color: #5F646C;   /* text color: silver text */
+}
+.motion-toggle,
+.kswitch {
+  white-space: nowrap;
+}
+.sr-only {
+  position: absolute !important;
+  width: 1px;   /* width: 1px */
+  height: 1px;   /* height: 1px */
+  padding: 0;   /* space inside the edge: 0 on every side */
+  margin: -1px;   /* space outside the edge: -1px on every side */
+  overflow: hidden;
+  clip: rect(0 0 0 0);   /* clip: rect(0 0 0 0) */
+  white-space: nowrap;
+  border: 0;   /* line around the edge: solid */
+}
+.byline {
+  white-space: nowrap !important;
+  letter-spacing: 0 !important;   /* space between letters: 0 */
+  font-size: clamp(10px, 2.9vw, 14px) !important;   /* text size: clamp(10px, 2.9vw, 14px) */
+}
+/* Site footer on exhibit pages (matches the rest of BrainsConnected) */
+footer.bc-foot {
+  background: #EDE1D0;   /* background: tan deep (alternate bands) */
+  color: #2B2620;   /* text color: ink (main text) */
+  padding: 44px 24px 40px;   /* space inside the edge: 44px top, 24px left and right, 40px bottom */
+  border-top: 1px solid #E0D2BE;   /* top edge line: 1px solid #E0D2BE, close to tan line */
+  font-family: "Atkinson Hyperlegible Next",sans-serif;
+  text-align: center;
+}
+.bc-foot p {
+  margin: 0 0 10px;   /* space outside the edge: 0 top, 0 left and right, 10px bottom */
+  font-size: 16px;   /* text size: 16px */
+  line-height: 1.6;   /* line spacing: 1.6 times the text size */
+  color: #2B2620;   /* text color: ink (main text) */
+}
+.bc-foot a {
+  color: #9A4D36;   /* text color: coral text */
+}
+.bc-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 22px;   /* space between items: 6px between rows, 22px between columns */
+  margin: 0 0 20px;   /* space outside the edge: 0 top, 0 left and right, 20px bottom */
+}
+.bc-foot nav a {
+  color: #2B2620;   /* text color: ink (main text) */
+  font-weight: 600;   /* semibold weight */
+  font-size: 16px;   /* text size: 16px */
+  text-decoration: none;
+  padding: 6px 2px;   /* space inside the edge: 6px top and bottom, 2px left and right */
+}
+.bc-foot nav a:hover,
+.bc-foot nav a:focus-visible {
+  text-decoration: underline;
+}
+.bc-foot nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;   /* gap between the line and the element: 4px */
+  color: #9A4D36;   /* text color: coral text */
+}
+.bc-foot .bc-foot-nav {
+  margin: 22px 0 14px;   /* space outside the edge: 22px top, 0 left and right, 14px bottom */
+  padding-top: 20px;   /* space inside, top: 20px */
+  border-top: 1px solid #DCCDB8;   /* top edge line: 1px solid #DCCDB8, close to tan line */
+}
+.bc-foot p {
+  max-width: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
+}
+.card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;   /* width: 56px */
+  height: 56px;   /* height: 56px */
+  border-radius: 14px;   /* corner rounding: 14px */
+  background: #F5EDE1;   /* background: tan (page background) */
+  margin: 0 0 12px;   /* space outside the edge: 0 top, 0 left and right, 12px bottom */
+  flex: none;
+}
+.card-icon svg {
+  width: 40px;   /* width: 40px */
+  height: 40px;   /* height: 40px */
+}
+/* Readability: small labels at 13px or more with light letter spacing */
+.kicker,
+.hero-overline,
+.hero-scroll,
+.section-tag,
+.label,
+.nt-role,
+.nt-tap,
+.meta,
+dt,
+label,
+.motion-toggle,
+.kswitch span,
+.tag {
+  font-size: 13px !important;   /* text size: 13px */
+  letter-spacing: .05em !important;   /* space between letters: .05em (em: a share of the text size) */
+}
+.legend {
+  font-size: 13px !important;   /* text size: 13px */
+}
+span:has(> .swatch) {
+  font-size: 13px !important;   /* text size: 13px */
+  letter-spacing: .05em !important;   /* space between letters: .05em (em: a share of the text size) */
+}
+.bc-foot p a {
+  text-decoration: underline;
+  text-underline-offset: 2px;   /* gap between the line and the element: 2px */
+}
+.nt-card .nt-tap {
+  color: #9A4D36 !important;   /* text color: coral text */
+}
+/* Logo in the footer */
+/* BrainsConnected home page look: upright headings, no colored italic flourishes, gold-text kickers */
+h1 em,
+h2 em,
+h3 em,
+.lead em {
+  font-style: normal !important;
+  color: inherit !important;
+  font-weight: inherit !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+}
+.kicker,
+.section-tag,
+.hero-overline {
+  color: #776124 !important;   /* text color: gold text */
+}
+.hero .sub,
+.hero-sub,
+.hero p.sub {
+  font-style: normal !important;
+  font-family: "Atkinson Hyperlegible Next",sans-serif !important;
+}
+.pull-quote {
+  font-style: normal !important;
+  color: #2B2620 !important;   /* text color: ink (main text) */
+}
+/* ==================== Layer 4 of 5: Home page look (November 27, 2026) ==================== */
+/* ===== Home page look (November 27, 2026) =====
+   Last style block on the page, so it wins. Carries the home page's punch colors, rounded cards,
+   buttons, and footer onto the exhibit. Science colors inside figures are untouched. */
+:root {
+  --coral-punch: #E0603F;   /* setting coral punch: coral punch */
+  --coral-punch-text: #B8452A;   /* setting coral punch text: coral punch text */
+  --gold-punch: #F2B33D;   /* setting gold punch: gold punch */
+  --slate-punch: #3E6FC2;   /* setting slate punch: slate punch */
+  --slate-text: #44608C;   /* setting slate text: slate text */
+}
+body {
+  font-family: "Atkinson Hyperlegible Next", Verdana, sans-serif;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Literata", Georgia, serif;
+}
+/* Logo wordmark keeps its own typeface (the logotype) */
+.hero h1 {
+  font-weight: 600;   /* semibold weight */
+  line-height: 1.15;   /* line spacing: 1.15 times the text size */
+}
+/* Literata sits taller than Fraunces, so headings get at least 1.15 line height (words never touch) */
+h2,
+h3,
+h2.title {
+  line-height: 1.18 !important;   /* line spacing: 1.18 times the text size */
+}
+.hero .byline {
+  letter-spacing: .02em;   /* space between letters: .02em (em: a share of the text size) */
+}
+.byline-meta {
+  font-size: 14px;   /* text size: 14px */
+  color: #5A5348;   /* text color: ink soft (secondary text) */
+  margin: -18px 0 26px;   /* space outside the edge: -18px top, 0 left and right, 26px bottom */
+}
+/* Buttons in the brighter coral */
+/* Cards: rounder, with the home page's soft shadow */
+.card {
+  border-radius: 18px;   /* corner rounding: 18px */
+  box-shadow: 0 2px 10px rgba(43,38,32,.05);   /* shadow 0 across, 2px down, 10px blur, ink at 5% opacity */
+}
+.card:hover {
+  box-shadow: 0 12px 24px rgba(43,38,32,.10);   /* shadow 0 across, 12px down, 24px blur, ink at 10% opacity */
+}
+/* Footer: the home page footer, with the exhibit list above it */
+.bc-foot .foot-address {
+  color: #5A5348;   /* text color: ink soft (secondary text) */
+  font-size: 15px;   /* text size: 15px */
+  margin: 6px auto;   /* space outside the edge: 6px top and bottom, auto left and right */
+}
+.bc-foot .foot-address a {
+  color: #9A4D36;   /* text color: coral text */
+}
+/* Links inside the byline: coral text with an underline, so they read as links at small size */
+.hero .byline a {
+  color: #9A4D36 !important;   /* text color: coral text */
+  text-decoration: underline;
+  text-underline-offset: 2px;   /* gap between the line and the element: 2px */
+}
+.chart-scroll:focus-visible {
+  outline: 3px solid #776124;   /* outline: 3px solid gold text */
+  outline-offset: 3px;   /* gap between the line and the element: 3px */
+}
+/* Header between 901 and 1000 px: tighter side padding so the signup button never runs off the edge */
+/* Numbers with units (frequencies, timings, slider values) in IBM Plex Mono, small and warm */
+.channel output,
+output {
+  font-family: "IBM Plex Mono", Consolas, monospace !important;
+  font-style: normal !important;
+  letter-spacing: 0 !important;   /* space between letters: 0 */
+}
+/* Share cards: the brighter coral buttons and play badge */
+.share-btn {
+  border-color: var(--coral-punch-text) !important;   /* border color: coral punch text */
+}
+.share-btn.solid {
+  background: var(--coral-punch-text) !important;   /* background: coral punch text */
+  color: #fff !important;   /* text color: white */
+}
+.share-btn.ghost {
+  color: var(--coral-punch-text) !important;   /* text color: coral punch text */
+}
+.play-badge {
+  background: var(--coral-punch-text) !important;   /* background: coral punch text */
+}
+/* ==================== Layer 5 of 5: Drawings sized so the drawing and its buttons fit on one screen together (November 27, 202 ==================== */
+/* Drawings sized so the drawing and its buttons fit on one screen together (November 27, 2026). */
+#synapse-svg {
+  display: block;
+  width: 100%;   /* width: 100% of the box around it */
+  height: auto;
+  max-height: calc(100vh - 200px);   /* tallest it gets: calc(100vh - 200px) of the window */
+}
+#vote-svg {
+  display: block;
+  width: 100%;   /* width: 100% of the box around it */
+  height: auto;
+  max-height: calc(100vh - 230px);   /* tallest it gets: calc(100vh - 230px) of the window */
+}
+.syn-controls {
+  margin-top: 14px;   /* space outside, top: 14px */
+}
+/* ===== Logo row, matching the site header (November 27, 2026) =====
+   Same mark (52 px), wordmark, tagline, and position as index.html; it scrolls away and the exhibit bar below stays. */
+/* Exhibit bar with the longer signup button (November 27, 2026): links never break mid name; the bar
+   moves to two rows below 1060 px, and on phones it scrolls with the page instead of covering it. */

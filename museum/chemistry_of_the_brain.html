@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<!--
+  BrainsConnected: The Chemistry of the Brain (museum exhibit)
+  What it is: How neurons pass messages: the spike, the synapse, excitation and inhibition, and the chemicals that carry it all.
+
+  Layout (top to bottom):
+    1. Hero and reading progress bar
+    2. Neurons and the spike (interactive action potential)
+    3. The synapse (interactive: Send a signal, Add a blocker, Reset)
+    4. Excite or inhibit (interactive: tap inputs, watch them add up)
+    5. The cast of chemicals (cards open a detail window, #modal)
+    6. Receptors, clearing, regulation, everyday chemistry
+    7. #share: the chemistry videos, to watch and share
+
+  Files this page uses (edit the file, not the page, for anything below):
+    ../assets/bootstrap/           Bootstrap 5.3 (grid, buttons, sticky exhibit bar), loaded first
+    ../assets/bc-bootstrap.css     the brand theme: header, exhibit bar (section 11), footer, buttons
+    chemistry_of_the_brain.css     every style on this page, in cascade order (later layers override earlier ones)
+    ../assets/fonts.css            the site's fonts
+    ../assets/canvas-colors.js     light look for canvas drawings (runs first, in <head>)
+    ../assets/motion-pause.js      the Pause motion button (in <head>, so it can hold every animation loop)
+    ../assets/exhibit.js           kid mode switch and scroll reveals
+    ../assets/share.js             Take one idea with you: video player, share dialog, links that open a video
+    chemistry_of_the_brain.js      hero animation, progress bar, spike, synapse, excite and inhibit, chemical cards, showStage()
+  Kid mode: every explanation has an adult version (class t-a) and a kid version (class t-k); kid mode swaps them.
+  Header: the logo row (same as every page) scrolls away; the exhibit bar under it stays on screen on windows wider than 640px.
+  Videos: museum/videos/*.mp4 are rendered by the build kit (video/videos/<name>.js); do not edit the MP4s by hand.
+-->
+<script src="../assets/canvas-colors.js"></script>
+<meta name="license" content="CC BY-NC-ND 4.0, Sharena Rice">
+<meta name="author" content="BrainsConnected">
+<meta name="theme-color" content="#F5EDE1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Chemistry of the Brain &middot; A tour of the conversation between cells &middot; BrainsConnected</title>
+<meta name="description" content="How neurons talk to each other in molecules: dopamine, serotonin, glutamate, GABA, and the receptor twist. With a kid mode for explaining each idea to a curious child.">
+
+<link rel="canonical" href="https://brainsconnected.com/museum/chemistry_of_the_brain.html">
+<meta property="og:url" content="https://brainsconnected.com/museum/chemistry_of_the_brain.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BrainsConnected">
+<meta property="og:title" content="The Chemistry of the Brain">
+<meta property="og:description" content="Your thoughts, moods, memories, twitches and dreams are conversations between cells, written in molecules.">
+<meta property="og:image" content="https://brainsconnected.com/museum/bc-chemistry-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@brainsconnected">
+
+<link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/bc-bootstrap.css">
+<link rel="stylesheet" href="chemistry_of_the_brain.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script src="../assets/motion-pause.js"></script>
+</head>
+<body>
+<a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+
+<!-- ===== Site header (the same on every page; copy changes to all pages) =====
+     Logo on the left; the hamburger button in the upper right opens the whole menu as a dropdown on every
+     screen size. On laptops and wider the menu row also shows under the logo, with Museum and Teach grouped
+     under Discover. Bootstrap runs both dropdowns (data-bs-toggle="dropdown"); styles: assets/bc-bootstrap.css,
+     section 5. -->
+<header class="site-header museum-header">
+  <nav class="navbar navbar-expand-lg" aria-label="Main">
+    <div class="container">
+      <a class="navbar-brand brand" href="../index.html" aria-label="BrainsConnected, The Nexus for Consumer Neurotech Buyers: Home">
+        <svg class="brand-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M20.0 41.0 Q27.4 42.5 28.3 35.0 Q29.3 27.5 36.7 29.0 Q44.0 30.5 45.0 23.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><path d="M45.0 23.0 Q39.3 26.8 44.7 31.0 Q50.0 35.2 44.3 39.0 Q38.7 42.8 44.0 47.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><path d="M20.0 41.0 Q22.9 46.4 28.0 43.0 Q33.1 39.6 36.0 45.0 Q38.9 50.4 44.0 47.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><circle cx="19" cy="41" r="11" fill="#C1694F"/><circle cx="46" cy="22" r="8.5" fill="#C9A84C"/><circle cx="44" cy="48" r="6" fill="#8B9199"/></svg>
+        <span class="brand-text"><span class="h1"><span class="brand-brains">Brains</span><span class="brand-connected">Connected</span></span><span class="brand-tag">The Nexus for Consumer Neurotech Buyers</span></span>
+      </a>
+      <!-- Hamburger menu: always in the upper right -->
+      <div class="dropdown site-menu">
+        <button class="site-menu-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Site menu">
+          <span class="site-menu-icon" aria-hidden="true"><span></span></span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="../index.html">Home</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><span class="dropdown-header">Discover</span></li>
+          <li><a class="dropdown-item" href="../museum.html">Museum</a></li>
+          <li><a class="dropdown-item" href="../teach.html">Teach</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="../quiz.html">Quizzes</a></li>
+          <li><a class="dropdown-item" href="../resources.html">Resources</a></li>
+          <li><a class="dropdown-item" href="../join.html">Connect</a></li>
+          <li><a class="dropdown-item" href="../team.html">Team</a></li>
+          <li class="site-menu-signup"><a class="btn btn-primary w-100" href="../join.html">Sign up for our free newsletter</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+</header>
+
+<!-- ===== Exhibit bar: the museum and its four exhibits, Kid mode, Pause motion, and signup.
+     Stays at the top while scrolling (Bootstrap sticky-top) on screens wider than 640px.
+     Styles: assets/bc-bootstrap.css, section 11; the two switches are styled in this page's .css. ===== -->
+<nav class="museum-nav sticky-top" aria-label="Exhibits">
+  <div class="container">
+    <ul class="nav">
+        <li class="nav-item"><a class="nav-link" href="../museum.html">Museum</a></li>
+        <li class="nav-item"><a class="nav-link" href="A_Brief_History_of_Inner_Space.html">Inner Space</a></li>
+        <li class="nav-item"><a class="nav-link" href="reflex_arcs.html">Reflex Arcs</a></li>
+        <li class="nav-item"><a class="nav-link" href="waves_of_the_brain.html">Waves</a></li>
+        <li class="nav-item"><a class="nav-link" href="chemistry_of_the_brain.html" aria-current="page">Chemistry</a></li>
+    </ul>
+    <button class="kswitch" role="switch" aria-checked="false" aria-label="Kid mode"><span class="kd"></span><span>KID MODE</span></button>
+    <button class="motion-toggle" type="button">Pause motion</button>
+    <a class="btn btn-primary" href="../join.html">Sign up for our free newsletter</a>
+  </div>
+</nav>
+<main id="main">
+
+<div class="progress-bar" id="progress"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="hero-bg" aria-hidden="true" focusable="false" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="glowYellow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.6"/>
+        <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <g id="hero-net" stroke="#7C828A" stroke-width="0.5" fill="none" opacity="0.5">
+      <!-- Web of neuron-like lines, generated below -->
+    </g>
+    <g id="hero-dots"></g>
+  </svg>
+  <div class="hero-overline">An interactive field guide</div>
+  <h1>The Chemistry<br>of the <em>Brain</em></h1>
+  <p class="hero-sub">
+    <span class="t-a">Your thoughts, moods, memories, twitches and dreams are conversations between cells, written in molecules. Here is how the conversation works.</span>
+    <span class="t-k">Your feelings, memories, and dreams are your brain cells talking to each other with tiny chemicals. Here is how they chat.</span>
+  </p>
+  <div class="byline">Sharena Rice &middot; Created for BrainsConnected &middot; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">CC BY-NC-ND 4.0</a></div>
+    <div class="byline-meta">By Sharena Rice, PhD &middot; November 6, 2026 &middot; Updated November 27, 2026<br>Reviewed by Sharena Rice, PhD, Executive Editor, BrainsConnected</div>
+  <div class="hero-scroll">Begin ↓</div>
+  <button class="kswitch kswitch-hero" role="switch" aria-checked="false"><span class="kd"></span><span>KID MODE</span></button>
+</section>
+
+<!-- SECTION 1: WELCOME -->
+<section>
+  <div class="section-tag">Welcome to the conversation</div>
+  <h2><span class="t-a">Your Brain Is <em>Talking to Itself</em>, All Day, Every Day, in Chemicals.</span><span class="t-k">Your Brain Is <em>Talking to Itself</em> All Day Long, Using Tiny Chemicals.</span></h2>
+  <p class="lead">
+    <span class="t-a">Right now, inside your skull, roughly 86 billion specialized cells called <strong>neurons</strong> are passing messages to each other. They do it by throwing tiny molecules across gaps far narrower than a hair, and which molecule lands helps decide whether you feel calm or alert, sleepy or alarmed, hungry or full.</span>
+    <span class="t-k">Right now, in your head, about 86 billion tiny cells called <strong>neurons</strong> are passing notes to each other. The notes are made of tiny things called molecules. Different molecules make you feel different ways.</span>
+  </p>
+
+  <p><span class="t-a">This little experience is a tour of that chemical conversation. By the end, you will know:</span><span class="t-k">Come take a tour of how your brain cells chat. By the end, you will know:</span></p>
+  <ul style="margin-left: 1.5rem; margin-bottom: 2rem;">
+    <li><span class="t-a">How a neuron sends a signal, and how that signal becomes chemistry</span><span class="t-k">How a brain cell sends a message</span></li>
+    <li><span class="t-a">Why some chemicals speed your brain up and others slow it down</span><span class="t-k">Why some chemicals say go and others say stop</span></li>
+    <li><span class="t-a">What dopamine, serotonin, glutamate, GABA and a dozen others do</span><span class="t-k">What brain chemicals with funny names, like dopamine and GABA, do</span></li>
+    <li><span class="t-a">Why the same chemical can produce wildly different effects depending on where it lands</span><span class="t-k">Why one chemical can do different jobs in different places</span></li>
+  </ul>
+
+  <p><span class="t-a">We will build it from the cells up, so you need no science background to follow.</span><span class="t-k">You do not need to know any science yet. We will start from the beginning.</span></p>
+</section>
+
+<!-- SECTION 2: THE NEURON -->
+<section>
+  <div class="section-tag">Meet the neuron</div>
+  <h2>A Neuron Is a <em>Cell</em> Shaped to Pass Messages On.</h2>
+  <p>
+    <span class="t-a">A neuron is a cell with three jobs: receive a signal, decide whether the signal is strong enough to pass on, and pass it on. To do this, it grew an unusual shape: a bushy front end that listens, a long thin tail that carries the signal, and a tip that hands the message off to the next neuron.</span>
+    <span class="t-k">A neuron is a cell with three jobs: hear a message, decide if it is loud enough to pass along, and pass it along. It has a bushy end that listens, a long tail that carries the note, and a tip that hands the note to the next neuron.</span>
+  </p>
+
+  <div class="stage">
+    <p class="art-title">Pyramidal neuron: the main cell of the outer brain</p>
+    <svg viewBox="0 0 820 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="neuron-title neuron-desc">
+      <title id="neuron-title">A pyramidal neuron, the main cell of the outer brain</title>
+      <desc id="neuron-desc">Apex toward the brain surface. A long apical dendrite rises to a branching tuft, thinner basal dendrites spread from the base, and one thin axon leaves the base through a tapered hillock, wrapped in myelin with gaps, ending in terminals.</desc>
+      <!-- Traced to the proportions of a Golgi-stained cortical layer 5 pyramidal cell (generated by kit/neurons.py) -->
+      <!-- the fluid outside the cell (pale blue) behind the cell (cream inside): the same two colors on every cell -->
+      <rect x="20" y="16" width="430" height="650" rx="16" fill="#E2EBF5"/>
+      <g fill="none" stroke="#5A5348" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M226.0 80.0 L221.2 76.0 L216.4 72.3 L211.4 68.7 L206.3 65.3 L201.1 62.2 L195.8 59.2 L190.5 56.4 L185.0 53.9 L179.4 51.5 L173.7 49.3 L167.9 47.4 L162.0 45.6 L156.0 44.0 M221.2 76.0 l2.2 -2.7 M206.3 65.3 l-1.9 3.0 M190.5 56.4 l1.5 -3.1 M173.7 49.3 l-1.2 3.3 M226.0 80.0 L223.9 76.2 L221.7 72.5 L219.4 68.9 L217.0 65.3 L214.6 61.8 L212.1 58.3 L209.4 55.0 L206.7 51.6 L204.0 48.4 L201.1 45.2 L198.1 42.1 L195.1 39.0 L192.0 36.0 M223.9 76.2 l3.0 -1.7 M217.0 65.3 l-2.9 2.0 M209.4 55.0 l2.7 -2.2 M201.1 45.2 l-2.6 2.4 M226.0 80.0 L226.5 76.4 L227.0 72.9 L227.5 69.3 L228.1 65.8 L228.6 62.2 L229.2 58.7 L229.9 55.2 L230.5 51.6 L231.1 48.1 L231.8 44.6 L232.5 41.0 L233.3 37.5 L234.0 34.0 M226.5 76.4 l3.5 0.5 M228.1 65.8 l-3.5 -0.5 M229.9 55.2 l3.4 0.6 M231.8 44.6 l-3.4 -0.7 M226.0 80.0 L229.1 76.4 L232.2 72.9 L235.5 69.5 L238.8 66.1 L242.2 62.9 L245.6 59.7 L249.2 56.6 L252.8 53.6 L256.5 50.7 L260.2 47.9 L264.1 45.2 L268.0 42.6 L272.0 40.0 M229.1 76.4 l2.6 2.3 M238.8 66.1 l-2.5 -2.5 M249.2 56.6 l2.3 2.7 M260.2 47.9 l-2.1 -2.8 M226.0 80.0 L231.7 76.6 L237.5 73.5 L243.4 70.6 L249.3 67.9 L255.3 65.5 L261.4 63.2 L267.5 61.2 L273.8 59.5 L280.1 57.9 L286.4 56.6 L292.9 55.5 L299.4 54.6 L306.0 54.0 M231.7 76.6 l1.7 3.0 M249.3 67.9 l-1.4 -3.2 M267.5 61.2 l1.0 3.3 M286.4 56.6 l-0.6 -3.4 M222.3 172.0 L218.0 169.5 L213.8 167.1 L209.4 164.8 L205.1 162.5 L200.7 160.4 L196.3 158.3 L191.8 156.3 L187.3 154.4 L182.8 152.5 L178.2 150.8 L173.6 149.1 L169.0 147.5 L164.3 146.0 M218.0 169.5 l-1.7 3.0 M205.1 162.5 l1.6 -3.1 M191.8 156.3 l-1.4 3.2 M178.2 150.8 l1.2 -3.3 M223.5 142.0 L227.8 140.8 L232.1 139.5 L236.4 138.1 L240.7 136.6 L244.9 135.1 L249.1 133.5 L253.2 131.8 L257.3 130.0 L261.4 128.1 L265.5 126.2 L269.5 124.2 L273.5 122.2 L277.5 120.0 M227.8 140.8 l-1.0 -3.4 M240.7 136.6 l1.2 3.3 M253.2 131.8 l-1.4 -3.2 M265.5 126.2 l1.5 3.1 M225.1 102.0 L221.8 99.3 L218.5 96.7 L215.1 94.1 L211.7 91.6 L208.3 89.2 L204.8 86.8 L201.2 84.5 L197.7 82.2 L194.0 80.1 L190.4 77.9 L186.7 75.9 L182.9 73.9 L179.1 72.0 M221.8 99.3 l-2.2 2.7 M211.7 91.6 l2.0 -2.8 M201.2 84.5 l-1.9 2.9 M190.4 77.9 l1.7 -3.0 M225.7 87.0 L229.3 85.5 L232.9 84.0 L236.4 82.4 L239.9 80.7 L243.3 79.0 L246.7 77.2 L250.1 75.4 L253.5 73.5 L256.8 71.5 L260.1 69.5 L263.3 67.4 L266.5 65.2 L269.7 63.0 M229.3 85.5 l-1.4 -3.2 M239.9 80.7 l1.5 3.1 M250.1 75.4 l-1.7 -3.1 M260.1 69.5 l1.9 3.0 M190.0 282.0 L182.2 282.9 L174.4 284.1 L166.8 285.5 L159.2 287.1 L151.7 289.0 L144.2 291.1 L136.8 293.4 L129.5 295.9 L122.3 298.7 L115.1 301.7 L108.0 304.9 L101.0 308.3 L94.0 312.0 M182.2 282.9 l-0.5 -3.5 M159.2 287.1 l0.8 3.4 M136.8 293.4 l-1.1 -3.3 M115.1 301.7 l1.4 3.2 M136.8 293.4 L130.1 295.8 L123.5 298.5 L117.1 301.6 L111.0 305.0 L105.0 308.8 L99.2 312.9 L93.6 317.4 M194.0 282.0 L187.8 286.7 L181.7 291.6 L175.8 296.6 L170.0 301.8 L164.4 307.0 L158.8 312.4 L153.4 318.0 L148.2 323.7 L143.1 329.5 L138.1 335.4 L133.3 341.5 L128.6 347.7 L124.0 354.0 M187.8 286.7 l-2.2 -2.8 M170.0 301.8 l2.4 2.6 M153.4 318.0 l-2.5 -2.4 M138.1 335.4 l2.7 2.2 M153.4 318.0 L148.2 321.8 L143.1 326.0 L138.4 330.3 L133.9 335.0 L129.6 339.8 L125.7 345.0 L121.9 350.4 M206.0 282.0 L203.0 288.9 L200.2 295.8 L197.4 302.7 L194.8 309.7 L192.3 316.7 L189.9 323.7 L187.6 330.8 L185.4 337.9 L183.3 345.1 L181.3 352.2 L179.4 359.5 L177.7 366.7 L176.0 374.0 M203.0 288.9 l-3.2 -1.4 M194.8 309.7 l3.3 1.2 M187.6 330.8 l-3.3 -1.1 M181.3 352.2 l3.4 0.9 M187.6 330.8 L184.7 335.7 L182.2 340.6 L180.0 345.7 L178.1 350.9 L176.4 356.2 L175.1 361.7 L174.1 367.2 M248.0 282.0 L255.6 283.3 L263.0 284.8 L270.4 286.6 L277.8 288.5 L285.0 290.7 L292.2 293.1 L299.2 295.7 L306.2 298.6 L313.1 301.6 L320.0 304.9 L326.7 308.4 L333.4 312.1 L340.0 316.0 M255.6 283.3 l-0.6 3.4 M277.8 288.5 l1.0 -3.4 M299.2 295.7 l-1.3 3.3 M320.0 304.9 l1.6 -3.1 M299.2 295.7 L304.5 300.3 L310.0 304.5 L315.8 308.4 L321.7 311.9 L327.8 315.1 L334.1 318.0 L340.6 320.5 M244.0 282.0 L250.2 287.1 L256.4 292.2 L262.3 297.6 L268.1 303.0 L273.8 308.6 L279.3 314.3 L284.7 320.1 L290.0 326.1 L295.1 332.2 L300.0 338.5 L304.8 344.8 L309.5 351.4 L314.0 358.0 M250.2 287.1 l-2.2 2.7 M268.1 303.0 l2.4 -2.5 M284.7 320.1 l-2.6 2.3 M300.0 338.5 l2.8 -2.1 M284.7 320.1 L288.4 325.7 L292.4 330.9 L296.6 335.9 L301.1 340.7 L305.9 345.1 L310.9 349.4 L316.2 353.3 M232.0 282.0 L235.3 289.0 L238.5 296.0 L241.5 303.1 L244.5 310.2 L247.3 317.3 L250.0 324.5 L252.6 331.8 L255.1 339.0 L257.5 346.4 L259.8 353.7 L262.0 361.1 L264.1 368.5 L266.0 376.0 M235.3 289.0 l-3.2 1.5 M244.5 310.2 l3.2 -1.3 M252.6 331.8 l-3.3 1.2 M259.8 353.7 l3.4 -1.0 M252.6 331.8 L253.9 337.4 L255.5 342.9 L257.4 348.3 L259.6 353.5 L262.1 358.7 L264.9 363.7 L267.9 368.6 M220 308 L220 550 M220.0 324.0 L225.0 325.0 L229.9 326.1 L234.7 327.4 L239.5 328.8 L244.2 330.4 L248.9 332.1 L253.5 333.9 L258.1 335.9 L262.6 338.1 L267.0 340.3 L271.4 342.7 L275.7 345.3 L280.0 348.0 M220.0 550.0 L214.9 552.6 L209.9 555.3 L205.1 558.1 L200.3 561.1 L195.6 564.2 L191.0 567.4 L186.6 570.8 L182.2 574.3 L178.0 578.0 L173.8 581.8 L169.8 585.7 L165.8 589.8 L162.0 594.0 M220.0 550.0 L217.5 554.3 L215.1 558.7 L212.8 563.1 L210.7 567.5 L208.7 572.0 L206.9 576.6 L205.2 581.2 L203.6 585.9 L202.2 590.6 L200.9 595.4 L199.8 600.2 L198.8 605.1 L198.0 610.0 M220.0 550.0 L220.5 555.0 L221.2 560.0 L222.0 564.9 L222.9 569.8 L224.0 574.7 L225.2 579.5 L226.6 584.3 L228.1 589.0 L229.8 593.7 L231.6 598.3 L233.6 602.9 L235.7 607.5 L238.0 612.0 M220.0 550.0 L223.7 554.3 L227.4 558.5 L231.3 562.6 L235.3 566.5 L239.4 570.3 L243.6 574.0 L247.9 577.6 L252.3 581.0 L256.8 584.2 L261.4 587.4 L266.2 590.4 L271.0 593.3 L276.0 596.0" stroke-width="5"/><path d="M226.0 80.0 L221.2 76.0 L216.4 72.3 L211.4 68.7 L206.3 65.3 L201.1 62.2 L195.8 59.2 L190.5 56.4 L185.0 53.9 L179.4 51.5 L173.7 49.3 L167.9 47.4 L162.0 45.6 L156.0 44.0 M221.2 76.0 l2.2 -2.7 M206.3 65.3 l-1.9 3.0 M190.5 56.4 l1.5 -3.1 M173.7 49.3 l-1.2 3.3 M226.0 80.0 L223.9 76.2 L221.7 72.5 L219.4 68.9 L217.0 65.3 L214.6 61.8 L212.1 58.3 L209.4 55.0 L206.7 51.6 L204.0 48.4 L201.1 45.2 L198.1 42.1 L195.1 39.0 L192.0 36.0 M223.9 76.2 l3.0 -1.7 M217.0 65.3 l-2.9 2.0 M209.4 55.0 l2.7 -2.2 M201.1 45.2 l-2.6 2.4 M226.0 80.0 L226.5 76.4 L227.0 72.9 L227.5 69.3 L228.1 65.8 L228.6 62.2 L229.2 58.7 L229.9 55.2 L230.5 51.6 L231.1 48.1 L231.8 44.6 L232.5 41.0 L233.3 37.5 L234.0 34.0 M226.5 76.4 l3.5 0.5 M228.1 65.8 l-3.5 -0.5 M229.9 55.2 l3.4 0.6 M231.8 44.6 l-3.4 -0.7 M226.0 80.0 L229.1 76.4 L232.2 72.9 L235.5 69.5 L238.8 66.1 L242.2 62.9 L245.6 59.7 L249.2 56.6 L252.8 53.6 L256.5 50.7 L260.2 47.9 L264.1 45.2 L268.0 42.6 L272.0 40.0 M229.1 76.4 l2.6 2.3 M238.8 66.1 l-2.5 -2.5 M249.2 56.6 l2.3 2.7 M260.2 47.9 l-2.1 -2.8 M226.0 80.0 L231.7 76.6 L237.5 73.5 L243.4 70.6 L249.3 67.9 L255.3 65.5 L261.4 63.2 L267.5 61.2 L273.8 59.5 L280.1 57.9 L286.4 56.6 L292.9 55.5 L299.4 54.6 L306.0 54.0 M231.7 76.6 l1.7 3.0 M249.3 67.9 l-1.4 -3.2 M267.5 61.2 l1.0 3.3 M286.4 56.6 l-0.6 -3.4 M222.3 172.0 L218.0 169.5 L213.8 167.1 L209.4 164.8 L205.1 162.5 L200.7 160.4 L196.3 158.3 L191.8 156.3 L187.3 154.4 L182.8 152.5 L178.2 150.8 L173.6 149.1 L169.0 147.5 L164.3 146.0 M218.0 169.5 l-1.7 3.0 M205.1 162.5 l1.6 -3.1 M191.8 156.3 l-1.4 3.2 M178.2 150.8 l1.2 -3.3 M223.5 142.0 L227.8 140.8 L232.1 139.5 L236.4 138.1 L240.7 136.6 L244.9 135.1 L249.1 133.5 L253.2 131.8 L257.3 130.0 L261.4 128.1 L265.5 126.2 L269.5 124.2 L273.5 122.2 L277.5 120.0 M227.8 140.8 l-1.0 -3.4 M240.7 136.6 l1.2 3.3 M253.2 131.8 l-1.4 -3.2 M265.5 126.2 l1.5 3.1 M225.1 102.0 L221.8 99.3 L218.5 96.7 L215.1 94.1 L211.7 91.6 L208.3 89.2 L204.8 86.8 L201.2 84.5 L197.7 82.2 L194.0 80.1 L190.4 77.9 L186.7 75.9 L182.9 73.9 L179.1 72.0 M221.8 99.3 l-2.2 2.7 M211.7 91.6 l2.0 -2.8 M201.2 84.5 l-1.9 2.9 M190.4 77.9 l1.7 -3.0 M225.7 87.0 L229.3 85.5 L232.9 84.0 L236.4 82.4 L239.9 80.7 L243.3 79.0 L246.7 77.2 L250.1 75.4 L253.5 73.5 L256.8 71.5 L260.1 69.5 L263.3 67.4 L266.5 65.2 L269.7 63.0 M229.3 85.5 l-1.4 -3.2 M239.9 80.7 l1.5 3.1 M250.1 75.4 l-1.7 -3.1 M260.1 69.5 l1.9 3.0 M190.0 282.0 L182.2 282.9 L174.4 284.1 L166.8 285.5 L159.2 287.1 L151.7 289.0 L144.2 291.1 L136.8 293.4 L129.5 295.9 L122.3 298.7 L115.1 301.7 L108.0 304.9 L101.0 308.3 L94.0 312.0 M182.2 282.9 l-0.5 -3.5 M159.2 287.1 l0.8 3.4 M136.8 293.4 l-1.1 -3.3 M115.1 301.7 l1.4 3.2 M136.8 293.4 L130.1 295.8 L123.5 298.5 L117.1 301.6 L111.0 305.0 L105.0 308.8 L99.2 312.9 L93.6 317.4 M194.0 282.0 L187.8 286.7 L181.7 291.6 L175.8 296.6 L170.0 301.8 L164.4 307.0 L158.8 312.4 L153.4 318.0 L148.2 323.7 L143.1 329.5 L138.1 335.4 L133.3 341.5 L128.6 347.7 L124.0 354.0 M187.8 286.7 l-2.2 -2.8 M170.0 301.8 l2.4 2.6 M153.4 318.0 l-2.5 -2.4 M138.1 335.4 l2.7 2.2 M153.4 318.0 L148.2 321.8 L143.1 326.0 L138.4 330.3 L133.9 335.0 L129.6 339.8 L125.7 345.0 L121.9 350.4 M206.0 282.0 L203.0 288.9 L200.2 295.8 L197.4 302.7 L194.8 309.7 L192.3 316.7 L189.9 323.7 L187.6 330.8 L185.4 337.9 L183.3 345.1 L181.3 352.2 L179.4 359.5 L177.7 366.7 L176.0 374.0 M203.0 288.9 l-3.2 -1.4 M194.8 309.7 l3.3 1.2 M187.6 330.8 l-3.3 -1.1 M181.3 352.2 l3.4 0.9 M187.6 330.8 L184.7 335.7 L182.2 340.6 L180.0 345.7 L178.1 350.9 L176.4 356.2 L175.1 361.7 L174.1 367.2 M248.0 282.0 L255.6 283.3 L263.0 284.8 L270.4 286.6 L277.8 288.5 L285.0 290.7 L292.2 293.1 L299.2 295.7 L306.2 298.6 L313.1 301.6 L320.0 304.9 L326.7 308.4 L333.4 312.1 L340.0 316.0 M255.6 283.3 l-0.6 3.4 M277.8 288.5 l1.0 -3.4 M299.2 295.7 l-1.3 3.3 M320.0 304.9 l1.6 -3.1 M299.2 295.7 L304.5 300.3 L310.0 304.5 L315.8 308.4 L321.7 311.9 L327.8 315.1 L334.1 318.0 L340.6 320.5 M244.0 282.0 L250.2 287.1 L256.4 292.2 L262.3 297.6 L268.1 303.0 L273.8 308.6 L279.3 314.3 L284.7 320.1 L290.0 326.1 L295.1 332.2 L300.0 338.5 L304.8 344.8 L309.5 351.4 L314.0 358.0 M250.2 287.1 l-2.2 2.7 M268.1 303.0 l2.4 -2.5 M284.7 320.1 l-2.6 2.3 M300.0 338.5 l2.8 -2.1 M284.7 320.1 L288.4 325.7 L292.4 330.9 L296.6 335.9 L301.1 340.7 L305.9 345.1 L310.9 349.4 L316.2 353.3 M232.0 282.0 L235.3 289.0 L238.5 296.0 L241.5 303.1 L244.5 310.2 L247.3 317.3 L250.0 324.5 L252.6 331.8 L255.1 339.0 L257.5 346.4 L259.8 353.7 L262.0 361.1 L264.1 368.5 L266.0 376.0 M235.3 289.0 l-3.2 1.5 M244.5 310.2 l3.2 -1.3 M252.6 331.8 l-3.3 1.2 M259.8 353.7 l3.4 -1.0 M252.6 331.8 L253.9 337.4 L255.5 342.9 L257.4 348.3 L259.6 353.5 L262.1 358.7 L264.9 363.7 L267.9 368.6 M220 308 L220 550 M220.0 324.0 L225.0 325.0 L229.9 326.1 L234.7 327.4 L239.5 328.8 L244.2 330.4 L248.9 332.1 L253.5 333.9 L258.1 335.9 L262.6 338.1 L267.0 340.3 L271.4 342.7 L275.7 345.3 L280.0 348.0 M220.0 550.0 L214.9 552.6 L209.9 555.3 L205.1 558.1 L200.3 561.1 L195.6 564.2 L191.0 567.4 L186.6 570.8 L182.2 574.3 L178.0 578.0 L173.8 581.8 L169.8 585.7 L165.8 589.8 L162.0 594.0 M220.0 550.0 L217.5 554.3 L215.1 558.7 L212.8 563.1 L210.7 567.5 L208.7 572.0 L206.9 576.6 L205.2 581.2 L203.6 585.9 L202.2 590.6 L200.9 595.4 L199.8 600.2 L198.8 605.1 L198.0 610.0 M220.0 550.0 L220.5 555.0 L221.2 560.0 L222.0 564.9 L222.9 569.8 L224.0 574.7 L225.2 579.5 L226.6 584.3 L228.1 589.0 L229.8 593.7 L231.6 598.3 L233.6 602.9 L235.7 607.5 L238.0 612.0 M220.0 550.0 L223.7 554.3 L227.4 558.5 L231.3 562.6 L235.3 566.5 L239.4 570.3 L243.6 574.0 L247.9 577.6 L252.3 581.0 L256.8 584.2 L261.4 587.4 L266.2 590.4 L271.0 593.3 L276.0 596.0" stroke="#FBEFD2" stroke-width="2"/><path d="M224.5 228.3 L225.1 216.9 L225.7 205.5 L226.2 194.1 L226.7 182.7 L227.1 171.3 L227.4 159.9 L227.6 148.5 L227.7 137.1 L227.8 125.7 L227.9 114.2 L227.8 102.8 L227.7 91.4 L227.5 80.0 L224.5 80.0 L224.2 91.4 L223.9 102.8 L223.5 114.2 L223.0 125.5 L222.4 136.9 L221.8 148.3 L221.1 159.6 L220.4 171.0 L219.5 182.3 L218.6 193.7 L217.7 205.0 L216.6 216.3 L215.5 227.7 Z" fill="#FBEFD2"/><path d="M216 228 C206 248 190 270 186 282 C200 290 240 290 254 282 C250 270 234 248 224 228 Z" fill="#FBEFD2"/><circle cx="220" cy="268" r="7" fill="#FFFFFF"/><path d="M214.0 288.0 L214.8 292.0 L215.6 296.0 L216.4 300.0 L217.2 304.0 L218.0 308.0 L222.0 308.0 L222.8 304.0 L223.6 300.0 L224.4 296.0 L225.2 292.0 L226.0 288.0 Z" fill="#FBEFD2"/><rect x="214" y="330" width="12" height="40" rx="6" fill="#C7CBCF"/><rect x="214" y="376" width="12" height="40" rx="6" fill="#C7CBCF"/><rect x="214" y="422" width="12" height="40" rx="6" fill="#C7CBCF"/><circle cx="162.0" cy="598.0" r="5" fill="#FBEFD2"/><circle cx="198.0" cy="614.0" r="5" fill="#FBEFD2"/><circle cx="238.0" cy="616.0" r="5" fill="#FBEFD2"/><circle cx="276.0" cy="600.0" r="5" fill="#FBEFD2"/><circle cx="284.0" cy="352.0" r="5" fill="#FBEFD2"/></g>
+      <g class="art-labels" font-family="Atkinson Hyperlegible Next, sans-serif" font-size="18"><text x="470" y="60" fill="#2B2620" font-weight="600">Dendrites: branches that</text><text x="470" y="89.0" fill="#2B2620" font-weight="400">receive messages</text><path d="M228 80 L462 54" stroke="#5A5348" stroke-width="1.4" fill="none"/><circle cx="456" cy="230" r="6" fill="#FBEFD2" stroke="#5A5348" stroke-width="1.5"/><text x="470" y="236" fill="#9A4D36" font-weight="600">Cell body: adds up inputs</text><text x="470" y="265.0" fill="#9A4D36" font-weight="400">and decides to fire</text><path d="M238 278 L444 230" stroke="#5A5348" stroke-width="1.4" fill="none"/><circle cx="456" cy="404" r="6" fill="#C7CBCF" stroke="#5A5348" stroke-width="1.5"/><text x="470" y="410" fill="#5F646C" font-weight="600">Myelin: fatty wrapping; the spike</text><text x="470" y="439.0" fill="#5F646C" font-weight="400">jumps from gap to gap</text><path d="M222 396 L444 404" stroke="#5A5348" stroke-width="1.4" fill="none"/><text x="470" y="500" fill="#2B2620" font-weight="600">Axon: the cable that carries</text><text x="470" y="529.0" fill="#2B2620" font-weight="400">the spike away, one way</text><path d="M220 494 L462 494" stroke="#5A5348" stroke-width="1.4" fill="none"/><circle cx="456" cy="594" r="6" fill="#FBEFD2" stroke="#5A5348" stroke-width="1.5"/><text x="470" y="600" fill="#776124" font-weight="600">Terminals: release</text><text x="470" y="629.0" fill="#776124" font-weight="400">chemical messengers</text><path d="M276 600 L444 594" stroke="#5A5348" stroke-width="1.4" fill="none"/><text x="20" y="690" fill="#5A5348" font-style="italic" font-size="16">Simplified: a real cell has thousands of branches. Not to scale.</text><rect x="470" y="649" width="14" height="14" rx="3" fill="#FBEFD2" stroke="#5A5348" stroke-width="1.5"/><text x="492" y="661" fill="#776124" font-weight="600">Cream: inside the cell</text><rect x="470" y="678" width="14" height="14" rx="3" fill="#E2EBF5" stroke="#5A5348" stroke-width="1.5"/><text x="492" y="690" fill="#44608C" font-weight="600">Blue: fluid outside</text></g>
+    </svg>
+    <ul class="art-key" aria-hidden="true">
+      <li><span class="key-dot" style="background:#FFFFFF"></span>Branches: dendrites, which receive messages</li>
+      <li><span class="key-dot" style="background:#FBEFD2"></span>Cream: the inside of the cell; pale blue: the fluid outside it</li>
+      <li><span class="key-dot" style="background:#FBEFD2"></span>Triangle: the cell body, which adds up inputs and decides to fire</li>
+      <li><span class="key-dot" style="background:#FFFFFF"></span>Thin line down: the axon, which carries the spike away</li>
+      <li><span class="key-dot" style="background:#C7CBCF"></span>Gray segments: myelin, fatty wrapping the spike jumps along</li>
+      <li><span class="key-dot" style="background:#FBEFD2"></span>Round tips: terminals, which release chemical messengers</li>
+    </ul>
+    <div class="stage-caption"><span class="t-a">Signals travel one direction: in through the dendrites, down the axon, out the terminals. The tip of the triangle points toward the surface of the brain, which is why thousands of these cells, lined up side by side, add up to a signal a headband can hear.</span><span class="t-k">Messages travel one way: in through the branches, down the long tail, and out the end.</span></div>
+  </div>
+
+  <p><span class="t-a">The gray segments along the axon are <strong>myelin</strong>, a fatty insulation that lets the signal jump from gap to gap along the axon, so it travels much faster. When myelin breaks down, as in multiple sclerosis, signals slow or fail.</span><span class="t-k">The gray pieces along the long tail are called <strong>myelin</strong>. Myelin wraps the tail like the plastic coating on a wire. It lets the message hop from gap to gap, so it moves much faster.</span></p>
+</section>
+
+<!-- SECTION 3: ACTION POTENTIAL -->
+<section>
+  <div class="section-tag">The electrical part</div>
+  <h2>A Neuron <em>Fires</em> When Its Inputs Push Its Voltage Past a Threshold.</h2>
+  <p><span class="t-a">A neuron at rest is like a battery with a small voltage across its outer membrane: about negative 70 millivolts on the inside compared to the outside. Sodium is concentrated outside the cell and potassium inside, and pumps in the membrane keep it that way.</span><span class="t-k">A resting brain cell is like a tiny battery. Its inside is a little bit negative compared to the outside. Tiny pumps in its skin keep salty sodium outside the cell and potassium inside.</span></p>
+
+  <p><span class="t-a">Input from other neurons arrives as <strong>excitatory postsynaptic potentials</strong>, or EPSPs. Each one is a small bump of a few millivolts that fades within a few milliseconds, so one EPSP alone usually falls short. When several arrive close together, they add up. Once the voltage climbs roughly 10 to 15 millivolts above rest, it crosses the threshold.</span><span class="t-k">Messages from other cells make small bumps in the cell&rsquo;s voltage. Scientists call each bump an <strong>EPSP</strong>. One bump fades away fast, so it is not enough. But when several bumps arrive close together, they stack up. If the stack gets tall enough, it reaches the &ldquo;go&rdquo; line, called the threshold.</span></p>
+
+  <p><span class="t-a">At threshold, voltage-gated sodium channels in the membrane open, sodium rushes in, and the voltage shoots from negative to positive in under a millisecond. The sodium channels then shut, potassium channels open, potassium rushes out, and the voltage falls back, briefly dipping below rest before it settles. This rapid spike is called an <strong>action potential</strong>, and it travels down the axon like a wave of falling dominoes.</span><span class="t-k">At the go line, tiny doors in the cell&rsquo;s skin pop open. Sodium rushes in and the voltage shoots way up. Then those doors shut, other doors open, potassium rushes out, and the voltage drops back down. It even dips a little below where it started before it settles. This quick zap is called an <strong>action potential</strong>. It races down the cell&rsquo;s tail like a row of falling dominoes.</span></p>
+
+  <div class="stage">
+    <div class="chart-scroll" tabindex="0" role="region" aria-label="Diagram (scrolls sideways on narrow screens)"><svg viewBox="0 0 800 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ap-title ap-desc" id="ap-svg">
+      <title id="ap-title">Membrane voltage over 24 milliseconds: EPSPs add up to an action potential</title>
+      <desc id="ap-desc">The voltage rests at minus 70 millivolts. One input makes a small bump of about 6 millivolts that fades. Two inputs close together add up and cross the threshold near minus 60 millivolts. The voltage then shoots up to about plus 28 millivolts in under a millisecond, falls back, dips below rest to about minus 81 millivolts, and settles back to rest over the next several milliseconds.</desc>
+      <line x1="80" y1="312" x2="760" y2="312" stroke="#2E2E2E" stroke-width="1.5"/>
+      <line x1="80" y1="24" x2="80" y2="312" stroke="#2E2E2E" stroke-width="1.5"/>
+      <g font-family="Atkinson Hyperlegible Next, sans-serif" font-size="11" fill="#5A5348" text-anchor="end"><line x1="76" y1="24.0" x2="80" y2="24.0" stroke="#2E2E2E"/><text x="72" y="28.0">+40</text><line x1="76" y1="66.7" x2="80" y2="66.7" stroke="#2E2E2E"/><text x="72" y="70.7">+20</text><line x1="76" y1="109.3" x2="80" y2="109.3" stroke="#2E2E2E"/><text x="72" y="113.3">0</text><line x1="76" y1="152.0" x2="80" y2="152.0" stroke="#2E2E2E"/><text x="72" y="156.0">-20</text><line x1="76" y1="194.7" x2="80" y2="194.7" stroke="#2E2E2E"/><text x="72" y="198.7">-40</text><line x1="76" y1="237.3" x2="80" y2="237.3" stroke="#2E2E2E"/><text x="72" y="241.3">-60</text><line x1="76" y1="280.0" x2="80" y2="280.0" stroke="#2E2E2E"/><text x="72" y="284.0">-80</text><text x="26" y="28" text-anchor="start">mV</text></g>
+      <g font-family="Atkinson Hyperlegible Next, sans-serif" font-size="11" fill="#5A5348" text-anchor="middle"><line x1="80.0" y1="312" x2="80.0" y2="316" stroke="#2E2E2E"/><text x="80.0" y="329">0</text><line x1="193.3" y1="312" x2="193.3" y2="316" stroke="#2E2E2E"/><text x="193.3" y="329">4</text><line x1="306.7" y1="312" x2="306.7" y2="316" stroke="#2E2E2E"/><text x="306.7" y="329">8</text><line x1="420.0" y1="312" x2="420.0" y2="316" stroke="#2E2E2E"/><text x="420.0" y="329">12</text><line x1="533.3" y1="312" x2="533.3" y2="316" stroke="#2E2E2E"/><text x="533.3" y="329">16</text><line x1="646.7" y1="312" x2="646.7" y2="316" stroke="#2E2E2E"/><text x="646.7" y="329">20</text><line x1="760.0" y1="312" x2="760.0" y2="316" stroke="#2E2E2E"/><text x="760.0" y="329">24</text></g>
+      <line x1="80" y1="109.3" x2="760" y2="109.3" stroke="#7C828A" stroke-width="1"/>
+      <line x1="80" y1="258.7" x2="760" y2="258.7" stroke="#D9CBB6" stroke-width="1" stroke-dasharray="4 4"/>
+      <line x1="80" y1="236.7" x2="760" y2="236.7" stroke="#9A4D36" stroke-width="1.2" stroke-dasharray="3 4"/>
+      <g font-family="Atkinson Hyperlegible Next, sans-serif" font-size="11" fill="#9A4D36" text-anchor="end" font-style="italic"><text x="760" y="230.7">threshold, about -60 mV</text></g>
+      <g font-family="Atkinson Hyperlegible Next, sans-serif" font-size="11" fill="#5A5348" text-anchor="end" font-style="italic"><text x="760" y="273.7">resting, -70 mV</text></g>
+      <path d="M131.7,22 L141.7,22 L136.7,31 Z" fill="#2E2E2E"/><path d="M330.0,22 L340.0,22 L335.0,31 Z" fill="#2E2E2E"/><path d="M364.0,22 L374.0,22 L369.0,31 Z" fill="#2E2E2E"/>
+      <text x="145.7" y="30" font-family="Atkinson Hyperlegible Next,sans-serif" font-size="11" fill="#2E2E2E" font-weight="600">input arrives</text>
+      <path id="ap-curve" d="M80.0,258.7 L81.4,258.7 L82.8,258.7 L84.2,258.7 L85.7,258.7 L87.1,258.7 L88.5,258.7 L89.9,258.7 L91.3,258.7 L92.8,258.7 L94.2,258.7 L95.6,258.7 L97.0,258.7 L98.4,258.7 L99.8,258.7 L101.2,258.7 L102.7,258.7 L104.1,258.7 L105.5,258.7 L106.9,258.7 L108.3,258.7 L109.8,258.7 L111.2,258.7 L112.6,258.7 L114.0,258.7 L115.4,258.7 L116.8,258.7 L118.2,258.7 L119.7,258.7 L121.1,258.7 L122.5,258.7 L123.9,258.7 L125.3,258.7 L126.8,258.7 L128.2,258.7 L129.6,258.7 L131.0,258.7 L132.4,258.7 L133.8,258.7 L135.2,258.7 L136.7,258.7 L138.1,258.6 L139.5,258.5 L140.9,258.4 L142.3,258.2 L143.8,258.0 L145.2,257.8 L146.6,257.5 L148.0,257.2 L149.4,256.9 L150.8,256.6 L152.2,256.3 L153.7,256.0 L155.1,255.6 L156.5,255.3 L157.9,254.9 L159.3,254.5 L160.8,254.2 L162.2,253.8 L163.6,253.5 L165.0,253.1 L166.4,252.8 L167.8,252.5 L169.2,252.1 L170.7,251.8 L172.1,251.5 L173.5,251.2 L174.9,250.8 L176.3,250.5 L177.8,250.2 L179.2,250.0 L180.6,249.7 L182.0,249.4 L183.4,249.2 L184.8,248.9 L186.2,248.7 L187.7,248.4 L189.1,248.2 L190.5,248.0 L191.9,247.8 L193.3,247.6 L194.8,247.4 L196.2,247.2 L197.6,247.0 L199.0,246.8 L200.4,246.7 L201.8,246.5 L203.2,246.4 L204.7,246.3 L206.1,246.2 L207.5,246.1 L208.9,246.0 L210.3,246.0 L211.8,245.9 L213.2,245.9 L214.6,245.9 L216.0,245.9 L217.4,245.9 L218.8,245.9 L220.2,246.0 L221.7,246.0 L223.1,246.1 L224.5,246.2 L225.9,246.3 L227.3,246.5 L228.8,246.7 L230.2,246.9 L231.6,247.1 L233.0,247.3 L234.4,247.6 L235.8,247.9 L237.2,248.1 L238.7,248.5 L240.1,248.8 L241.5,249.2 L242.9,249.5 L244.3,249.9 L245.7,250.3 L247.2,250.7 L248.6,251.1 L250.0,251.6 L251.4,252.0 L252.8,252.4 L254.2,252.9 L255.7,253.3 L257.1,253.7 L258.5,254.2 L259.9,254.6 L261.3,255.0 L262.8,255.4 L264.2,255.9 L265.6,256.2 L267.0,256.6 L268.4,257.0 L269.8,257.3 L271.2,257.7 L272.7,258.0 L274.1,258.3 L275.5,258.7 L276.9,259.0 L278.3,259.2 L279.8,259.5 L281.2,259.8 L282.6,260.0 L284.0,260.2 L285.4,260.4 L286.8,260.7 L288.2,260.8 L289.7,261.0 L291.1,261.2 L292.5,261.4 L293.9,261.5 L295.3,261.6 L296.8,261.8 L298.2,261.9 L299.6,262.0 L301.0,262.1 L302.4,262.2 L303.8,262.3 L305.2,262.4 L306.7,262.4 L308.1,262.5 L309.5,262.5 L310.9,262.6 L312.3,262.6 L313.8,262.7 L315.2,262.7 L316.6,262.7 L318.0,262.7 L319.4,262.8 L320.8,262.8 L322.2,262.8 L323.7,262.8 L325.1,262.8 L326.5,262.8 L327.9,262.8 L329.3,262.7 L330.8,262.7 L332.2,262.7 L333.6,262.7 L335.0,262.7 L336.4,262.6 L337.8,262.5 L339.2,262.3 L340.7,262.1 L342.1,261.8 L343.5,261.6 L344.9,261.3 L346.3,260.9 L347.7,260.6 L349.2,260.2 L350.6,259.9 L352.0,259.5 L353.4,259.1 L354.8,258.7 L356.2,258.3 L357.7,257.9 L359.1,257.5 L360.5,257.2 L361.9,256.8 L363.3,256.4 L364.8,256.0 L366.2,255.7 L367.6,255.3 L369.0,255.0 L370.4,254.6 L371.8,254.2 L373.2,253.7 L374.7,253.3 L376.1,252.8 L377.5,252.2 L378.9,251.7 L380.3,251.2 L381.8,250.6 L383.2,250.0 L384.6,249.5 L386.0,248.9 L387.4,248.3 L388.8,247.7 L390.2,247.1 L391.7,246.5 L393.1,245.9 L394.5,245.3 L395.9,244.7 L397.3,244.0 L398.8,243.3 L400.2,242.7 L401.6,242.0 L403.0,241.2 L404.4,240.5 L405.8,239.7 L407.3,238.8 L408.7,237.9 L410.1,236.9 L411.5,235.8 L412.9,234.6 L414.3,233.2 L415.8,231.7 L417.2,229.8 L418.6,227.6 L420.0,224.9 L421.4,221.5 L422.8,217.1 L424.2,211.2 L425.7,202.7 L427.1,190.1 L428.5,170.7 L429.9,140.7 L431.3,100.9 L432.8,66.1 L434.2,51.1 L435.6,51.1 L437.0,57.6 L438.4,67.0 L439.8,77.6 L441.2,88.8 L442.7,100.2 L444.1,111.5 L445.5,122.6 L446.9,133.4 L448.3,143.8 L449.8,153.8 L451.2,163.5 L452.6,172.9 L454.0,182.2 L455.4,191.3 L456.8,200.5 L458.2,210.1 L459.7,220.2 L461.1,231.0 L462.5,242.2 L463.9,253.1 L465.3,262.6 L466.8,269.7 L468.2,274.4 L469.6,277.4 L471.0,279.1 L472.4,280.2 L473.8,280.8 L475.2,281.2 L476.7,281.4 L478.1,281.5 L479.5,281.5 L480.9,281.5 L482.3,281.5 L483.8,281.4 L485.2,281.3 L486.6,281.3 L488.0,281.2 L489.4,281.1 L490.8,281.0 L492.2,280.9 L493.7,280.8 L495.1,280.6 L496.5,280.5 L497.9,280.4 L499.3,280.3 L500.8,280.1 L502.2,280.0 L503.6,279.9 L505.0,279.7 L506.4,279.6 L507.8,279.4 L509.2,279.3 L510.7,279.1 L512.1,279.0 L513.5,278.8 L514.9,278.7 L516.3,278.5 L517.8,278.3 L519.2,278.2 L520.6,278.0 L522.0,277.8 L523.4,277.7 L524.8,277.5 L526.2,277.3 L527.7,277.1 L529.1,276.9 L530.5,276.8 L531.9,276.6 L533.3,276.4 L534.8,276.2 L536.2,276.0 L537.6,275.8 L539.0,275.6 L540.4,275.4 L541.8,275.2 L543.2,275.0 L544.7,274.8 L546.1,274.6 L547.5,274.4 L548.9,274.2 L550.3,274.0 L551.8,273.8 L553.2,273.6 L554.6,273.4 L556.0,273.2 L557.4,273.0 L558.8,272.8 L560.2,272.6 L561.7,272.4 L563.1,272.2 L564.5,272.0 L565.9,271.8 L567.3,271.6 L568.8,271.4 L570.2,271.2 L571.6,271.0 L573.0,270.8 L574.4,270.5 L575.8,270.4 L577.2,270.1 L578.7,270.0 L580.1,269.7 L581.5,269.5 L582.9,269.4 L584.3,269.1 L585.8,268.9 L587.2,268.8 L588.6,268.6 L590.0,268.4 L591.4,268.2 L592.8,268.0 L594.2,267.8 L595.7,267.6 L597.1,267.4 L598.5,267.2 L599.9,267.0 L601.3,266.8 L602.8,266.7 L604.2,266.5 L605.6,266.3 L607.0,266.1 L608.4,265.9 L609.8,265.7 L611.2,265.6 L612.7,265.4 L614.1,265.2 L615.5,265.1 L616.9,264.9 L618.3,264.7 L619.8,264.6 L621.2,264.4 L622.6,264.2 L624.0,264.1 L625.4,263.9 L626.8,263.7 L628.3,263.6 L629.7,263.4 L631.1,263.3 L632.5,263.1 L633.9,263.0 L635.3,262.8 L636.7,262.7 L638.2,262.5 L639.6,262.4 L641.0,262.3 L642.4,262.1 L643.8,262.0 L645.2,261.8 L646.7,261.7 L648.1,261.6 L649.5,261.5 L650.9,261.3 L652.3,261.2 L653.8,261.1 L655.2,260.9 L656.6,260.8 L658.0,260.7 L659.4,260.6 L660.8,260.5 L662.2,260.4 L663.7,260.3 L665.1,260.2 L666.5,260.1 L667.9,259.9 L669.3,259.8 L670.8,259.7 L672.2,259.6 L673.6,259.5 L675.0,259.4 L676.4,259.3 L677.8,259.2 L679.2,259.2 L680.7,259.1 L682.1,259.0 L683.5,258.9 L684.9,258.8 L686.3,258.8 L687.8,258.7 L689.2,258.6 L690.6,258.5 L692.0,258.4 L693.4,258.4 L694.8,258.3 L696.2,258.2 L697.7,258.2 L699.1,258.1 L700.5,258.0 L701.9,258.0 L703.3,257.9 L704.8,257.9 L706.2,257.8 L707.6,257.8 L709.0,257.7 L710.4,257.7 L711.8,257.6 L713.3,257.6 L714.7,257.6 L716.1,257.5 L717.5,257.5 L718.9,257.5 L720.3,257.4 L721.7,257.4 L723.2,257.4 L724.6,257.3 L726.0,257.3 L727.4,257.3 L728.8,257.3 L730.2,257.2 L731.7,257.2 L733.1,257.2 L734.5,257.2 L735.9,257.2 L737.3,257.2 L738.8,257.2 L740.2,257.2 L741.6,257.2 L743.0,257.1 L744.4,257.1 L745.8,257.1 L747.2,257.1 L748.7,257.1 L750.1,257.1 L751.5,257.2 L752.9,257.2 L754.3,257.2 L755.8,257.2 L757.2,257.2 L758.6,257.2 L760.0,257.2" pathLength="1000" fill="none" stroke="#A88732" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1000" stroke-dashoffset="0"/>
+      <g font-family="Atkinson Hyperlegible Next, sans-serif" font-size="11.5" fill="#2E2E2E" font-weight="600">
+        <text x="216.0" y="231.9" text-anchor="middle">one EPSP</text>
+        <text x="216.0" y="250.7" text-anchor="middle" font-weight="400" fill="#5A5348" font-size="15">fades below threshold</text>
+        <text x="380.3" y="202.7" text-anchor="end">two EPSPs</text>
+        <text x="380.3" y="222.3" text-anchor="end">add up</text>
+        <text x="424.2" y="91.1" text-anchor="end">rising phase</text>
+        <text x="424.2" y="109.9" text-anchor="end" font-weight="400" fill="#5A5348" font-size="15">sodium rushes in</text>
+        <text x="446.2" y="91.1" text-anchor="start">falling phase</text>
+        <text x="446.2" y="109.9" text-anchor="start" font-weight="400" fill="#5A5348" font-size="15">potassium rushes out</text>
+        <text x="434.2" y="43.1" text-anchor="middle" font-weight="400" fill="#5A5348" font-size="15">peak, about +27 mV</text>
+        <text x="510.7" y="286.1" text-anchor="start">undershoot</text>
+      </g>
+      <text x="420" y="352" font-family="Atkinson Hyperlegible Next,sans-serif" font-size="11" fill="#5A5348" text-anchor="middle" letter-spacing="2">TIME (MILLISECONDS)</text>
+    </svg></div>
+    <p class="chart-hint">Scroll sideways to see the whole diagram.</p>
+    <div class="controls">
+      <button class="btn btn-outline-primary" onclick="fireAP()">Replay the trace</button>
+    </div>
+    <div class="stage-caption"><span class="t-a">The spike itself lasts about one millisecond. Afterward the voltage dips below rest and takes several milliseconds to settle. Trace computed from a standard model of the membrane&rsquo;s sodium and potassium channels (textbook name: the Hodgkin&ndash;Huxley model), set to rest at -70 mV.</span><span class="t-k">The zap lasts about one thousandth of a second. That is faster than a blink. This line was made with a math model of real brain cells.</span></div>
+  </div>
+
+  <div class="callout">
+    <div class="label">Translation</div>
+    <p style="margin: 0;"><span class="t-a">When you have a thought, millions of these voltage spikes travel through millions of neurons in coordinated patterns. Neuroscientists think the thought lives in the pattern.</span><span class="t-k">When you think, millions of brain cells zap together in patterns. Scientists think your thought lives in the pattern, a bit like a song lives in the order of its notes.</span></p>
+  </div>
+</section>
+
+<!-- SECTION 4: THE SYNAPSE (the chemistry begins) -->
+<section class="dark-section">
+  <div class="inner">
+    <div class="section-tag">Where electricity becomes chemistry</div>
+    <h2>Chemicals Carry Each Message Across the <em>Synapse</em>, a Gap Between Neurons.</h2>
+    <p class="lead"><span class="t-a">At most synapses, two neurons do not touch. Where one ends and the next begins, there is a tiny gap, about twenty nanometers wide, called a synaptic cleft. The electrical signal cannot cross this gap, so a chemical carries the message across.</span><span class="t-k">Most brain cells do not touch each other. A tiny gap sits between them, far thinner than a hair. The zap cannot jump the gap, so a chemical carries the message across.</span></p>
+
+    <p><span class="t-a">That chemical is a <strong>neurotransmitter</strong>, a small molecule the first neuron makes ahead of time and stores in tiny membrane bubbles called vesicles. When the action potential arrives at the terminal, the vesicles fuse with the cell membrane and dump their cargo into the cleft. The molecules drift across, lock onto receptors on the next neuron, and the conversation continues, now in a different language.</span><span class="t-k">That chemical messenger is called a <strong>neurotransmitter</strong>. The cell keeps these messengers packed in tiny bubbles. When the zap arrives, the bubbles pop open at the edge of the cell and spill the messengers into the gap. The messengers float across and click into special spots on the next cell, called receptors. Message delivered.</span></p>
+
+    <div class="stage">
+      <!-- ===== Synapse figure: spike, vesicles, glutamate, ligand gated channels, Na+ inflow, voltage =====
+           Drawn by kit; animated by the "Synapse" script section below. Not to scale: the gap is about
+           20 nm and a vesicle about 40 nm. Three states: resting, glutamate bound, blocker bound. -->
+      <div class="chart-scroll" tabindex="0" role="region" aria-label="Diagram (scrolls sideways on narrow screens)"><svg viewBox="0 0 900 610" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="synapse-title synapse-desc" id="synapse-svg">
+        <title id="synapse-title">A synapse: glutamate opens receptor channels and sodium flows in</title>
+        <desc id="synapse-desc">A spike reaches the sending cell's tip. Vesicles release glutamate into the gap. Glutamate fits into each receptor channel, the gate opens, and sodium ions flow into the receiving cell, so its voltage rises. With a blocker in the binding spot, the gate stays shut and the voltage stays flat.</desc>
+        <!-- the two sides of the membranes: the fluid outside the cells (pale blue, including the gap) and the
+             inside of the receiving cell (cream). The sending cell's tip is cream inside too. -->
+        <path d="M20 304 L20 24 Q20 8 36 8 L864 8 Q880 8 880 24 L880 304 Z" fill="#E2EBF5"/>
+        <rect x="20" y="299" width="860" height="60" fill="#FFFFFF"/>
+        <path d="M20 359 L20 588 Q20 604 36 604 L864 604 Q880 604 880 588 L880 359 Z" fill="#FBEFD2"/>
+        <g fill="none" stroke="#5A5348" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <!-- sending cell: axon from the top widening into its tip (bouton) -->
+          <path d="M320 18 L320 52 C320 70 300 74 250 80 C170 90 120 120 116 164 C114 180 120 192 136 192 L560 192 C576 192 582 180 580 164 C576 120 526 90 446 80 C396 74 376 70 376 52 L376 18" fill="#FBEFD2"/>
+          <!-- vesicles: membrane bubbles, each holding glutamate -->
+          <g id="syn-vesicles">
+            <circle class="syn-ves" cx="190" cy="146" r="22" fill="#FFFFFF"/><circle class="syn-ves" cx="330" cy="128" r="22" fill="#FFFFFF"/>
+            <circle class="syn-ves" cx="470" cy="146" r="22" fill="#FFFFFF"/>
+          </g>
+          <!-- receiving cell membrane: two leaflets of lipid heads with tails between -->
+          <g id="syn-membrane" stroke-width="1.6"></g>
+          <!-- receptor channels: two halves span the membrane, pore between, binding spot on top, gate in the pore -->
+          <g id="syn-channels"></g>
+        </g>
+        <g id="syn-movers"></g>
+        <!-- voltage of the receiving cell, drawn after the ions move -->
+        <g id="syn-trace" font-family="Atkinson Hyperlegible Next, sans-serif">
+          <rect x="430" y="440" width="440" height="156" rx="12" fill="#FFFFFF" stroke="#E6D9C6"/>
+          <text x="450" y="468" font-size="17" font-weight="600" fill="#2B2620">Receiving cell voltage</text>
+          <path id="syn-v-rest" d="M450 540 L850 540" stroke="#C7CBCF" stroke-width="1.5" stroke-dasharray="4 5"/>
+          <path id="syn-v" d="M450 540 L850 540" fill="none" stroke="#9C7C26" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M452 557 L452 584 L546 584" fill="none" stroke="#5A5348" stroke-width="2"/>
+          <text x="556" y="589" font-size="15" fill="#5A5348">5 mV, 10 ms real time (slowed here)</text>
+        </g>
+        <!-- labels: on clear ground beside their parts; hidden on narrow screens, where the key below takes over -->
+        <g class="art-labels" font-family="Atkinson Hyperlegible Next, sans-serif" font-size="17" font-weight="600">
+          <rect x="392" y="22" width="12" height="18" rx="5" fill="#C0392B"/><text x="412" y="36" fill="#2B2620">Red glow: the spike, a voltage flip, arriving</text>
+          <path d="M490 146 L612 128" stroke="#5A5348" stroke-width="1.5"/><text x="620" y="132" fill="#2B2620">Vesicle: a bubble of messengers</text>
+          <circle cx="626" cy="196" r="6" fill="#C9A84C" stroke="#5A5348" stroke-width="1.5"/><text x="640" y="202" fill="#776124">Glutamate: the messenger</text>
+          <circle cx="626" cy="232" r="7" fill="#F3DCD3" stroke="#9A4D36" stroke-width="1.5"/><text x="640" y="238" fill="#9A4D36">Na⁺: sodium ions</text>
+          <text x="640" y="284" fill="#2B2620">Membrane: two layers of fat</text><text x="34" y="236" fill="#44608C">Outside</text><text x="34" y="258" fill="#44608C" font-weight="400">the cells</text><text x="640" y="404" fill="#776124">Inside the receiving cell</text>
+          <text x="40" y="436" fill="#9A4D36">Receptor channel:</text><text x="40" y="463.1" fill="#9A4D36" font-weight="400">a pore that opens</text><text x="40" y="485.1" fill="#9A4D36" font-weight="400">when glutamate binds</text>
+          <path d="M110 414 L146 360" stroke="#9A4D36" stroke-width="1.5"/>
+          <text x="40" y="580" fill="#5A5348" font-style="italic" font-weight="400">Not to scale: the gap is about 20 nm wide</text>
+          <g id="syn-block-label" opacity="0"><circle cx="46" cy="516" r="7" fill="#4F6FA0"/><text x="60" y="522" fill="#44608C">Blocker: fills the spot,</text><text x="60" y="549.1" fill="#44608C" font-weight="400">so the pore stays shut</text></g>
+        </g>
+      </svg></div>
+      <div class="controls syn-controls">
+        <button class="btn btn-outline-primary" onclick="releaseNT(); showStage(this)">Send a signal</button>
+        <button class="btn btn-outline-primary" type="button" aria-pressed="false" onclick="toggleBlocker(this); showStage(this)">Add a blocker</button>
+        <button class="btn btn-outline-primary" onclick="resetSynapse(); showStage(this)">Reset</button>
+      </div>
+    <p class="chart-hint">Scroll sideways to see the whole diagram.</p>
+      <ul class="art-key" aria-hidden="true">
+        <li><span class="key-dot" style="background:#C0392B"></span>Red glow: the spike, a voltage flip, arriving down the sending cell</li>
+        <li><span class="key-dot" style="background:#E2EBF5"></span>Pale blue: the fluid outside the cells, including the gap</li>
+        <li><span class="key-dot" style="background:#FBEFD2"></span>Cream: the inside of each cell</li>
+        <li><span class="key-dot" style="background:#FFFFFF"></span>Circles in the tip: vesicles, bubbles of messengers</li>
+        <li><span class="key-dot" style="background:#C9A84C"></span>Gold dots: glutamate, the messenger</li>
+        <li><span class="key-dot" style="background:#F3DCD3"></span>Na⁺ circles: sodium ions flowing in</li>
+        <li><span class="key-dot" style="background:#C1694F"></span>Coral pores: receptor channels that open when glutamate binds</li>
+        <li><span class="key-dot" style="background:#4F6FA0"></span>Slate shapes: a blocker that keeps the pore shut</li>
+      </ul>
+
+      <div class="stage-caption"><span class="t-a">Three states to compare. At rest, the gates are shut and sodium waits outside. With glutamate bound, each gate swings open, sodium flows in, and only then does the voltage rise. With a blocker in the binding spot, glutamate cannot fit, the gates stay shut, and the voltage stays flat. Slowed for viewing: the real opening takes about a thousandth of a second.</span><span class="t-k">At rest, the little doors are shut. When glutamate fits into its spot, the door opens and sodium rushes in, and the cell gets a tiny bit more ready to fire. A blocker sits in the spot instead, so the door stays shut.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: TWO FLAVORS -->
+<section>
+  <div class="section-tag">Two flavors of message</div>
+  <h2>Each Input Either <em>Excites</em> a Neuron Toward Firing or <em>Inhibits</em> It.</h2>
+  <p class="lead"><span class="t-a">Most messages between neurons fall into two categories: <strong>excitatory</strong>, which makes the receiving neuron more likely to fire, and <strong>inhibitory</strong>, which makes it less likely to fire.</span><span class="t-k">Most messages are one of two kinds. <strong>Go</strong> messages make the next cell more likely to zap. <strong>Stop</strong> messages make it less likely to zap.</span></p>
+
+  <p><span class="t-a">The receiving neuron is constantly tallying up these votes. Each excitatory message makes a small upward bump in its voltage, an EPSP. Each inhibitory message makes a small downward dip, an inhibitory postsynaptic potential, or IPSP. The bumps and dips add up over a few milliseconds, and if the running total crosses the threshold, the neuron fires. Otherwise, it stays quiet. Every thought you have, every movement you make, is the outcome of millions of these little elections.</span><span class="t-k">The cell keeps score like a vote. Each go message makes a little bump up. Each stop message makes a little dip down. If the bumps stack up past the go line, the cell zaps. If not, it stays quiet. Everything you think and do comes from millions of these tiny votes.</span></p>
+
+  <div class="stage">
+    <div class="chart-scroll" tabindex="0" role="region" aria-label="Diagram (scrolls sideways on narrow screens)"><svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="vote-title" id="vote-svg">
+      <title id="vote-title">Excitatory and inhibitory inputs summing on a neuron over 60 milliseconds</title>
+      <line x1="80" y1="270" x2="760" y2="270" stroke="#2E2E2E" stroke-width="1.5"/>
+      <line x1="80" y1="30" x2="80" y2="270" stroke="#2E2E2E" stroke-width="1.5"/>
+      <g font-family="Atkinson Hyperlegible Next, sans-serif" font-size="11" fill="#5A5348" text-anchor="end"><line x1="76" y1="30.0" x2="80" y2="30.0" stroke="#2E2E2E"/><text x="72" y="34.0">+40</text><line x1="76" y1="103.8" x2="80" y2="103.8" stroke="#2E2E2E"/><text x="72" y="107.8">0</text><line x1="76" y1="177.7" x2="80" y2="177.7" stroke="#2E2E2E"/><text x="72" y="181.7">-40</text><line x1="76" y1="251.5" x2="80" y2="251.5" stroke="#2E2E2E"/><text x="72" y="255.5">-80</text><text x="26" y="34" text-anchor="start">mV</text></g>
+      <g font-family="Atkinson Hyperlegible Next, sans-serif" font-size="11" fill="#5A5348" text-anchor="middle"><line x1="80.0" y1="270" x2="80.0" y2="274" stroke="#2E2E2E"/><text x="80.0" y="287">0</text><line x1="193.3" y1="270" x2="193.3" y2="274" stroke="#2E2E2E"/><text x="193.3" y="287">10</text><line x1="306.7" y1="270" x2="306.7" y2="274" stroke="#2E2E2E"/><text x="306.7" y="287">20</text><line x1="420.0" y1="270" x2="420.0" y2="274" stroke="#2E2E2E"/><text x="420.0" y="287">30</text><line x1="533.3" y1="270" x2="533.3" y2="274" stroke="#2E2E2E"/><text x="533.3" y="287">40</text><line x1="646.7" y1="270" x2="646.7" y2="274" stroke="#2E2E2E"/><text x="646.7" y="287">50</text><line x1="760.0" y1="270" x2="760.0" y2="274" stroke="#2E2E2E"/><text x="760.0" y="287">60</text></g>
+      <line x1="80" y1="214.1" x2="760" y2="214.1" stroke="#9A4D36" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <text x="760" y="207.1" font-family="Atkinson Hyperlegible Next,sans-serif" font-size="11" fill="#9A4D36" text-anchor="end" font-style="italic">firing threshold</text>
+      <line x1="80" y1="233.1" x2="760" y2="233.1" stroke="#D9CBB6" stroke-width="1" stroke-dasharray="2 4"/>
+      <text x="760" y="248.1" font-family="Atkinson Hyperlegible Next,sans-serif" font-size="11" fill="#5A5348" text-anchor="end" font-style="italic">resting, -70 mV</text>
+      <g id="vote-events"></g>
+      <path id="vote-trace" d="" fill="none" stroke="#A88732" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <line id="vote-cursor" x1="80" y1="30" x2="80" y2="270" stroke="#2E2E2E" stroke-width="1" opacity=".25"/>
+      <text x="420" y="312" font-family="Atkinson Hyperlegible Next,sans-serif" font-size="11" fill="#5A5348" text-anchor="middle" letter-spacing="2">TIME (MILLISECONDS)</text>
+    </svg></div>
+    <p class="chart-hint">Scroll sideways to see the whole diagram.</p>
+    <p id="vote-status" class="sr-only" aria-live="polite"></p>
+    <div class="controls">
+      <button class="btn btn-outline-primary" onclick="addExcite(); showStage(this)">+ Excitatory input (EPSP)</button>
+      <button class="btn btn-outline-primary" onclick="addInhibit(); showStage(this)">&minus; Inhibitory input (IPSP)</button>
+      <button class="btn btn-outline-primary" onclick="resetVote(); showStage(this)">Reset</button>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-dot" style="background:#A88732;"></span> Membrane voltage</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#C1694F;box-shadow:0 0 0 1px #5A5348;"></span> Excitatory input, marked at the top (e.g. glutamate)</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#4F6FA0;box-shadow:0 0 0 1px #5A5348;"></span> Inhibitory input, marked at the bottom (e.g. GABA)</div>
+    </div>
+    <div class="stage-caption"><span class="t-a">One second on screen is 20 milliseconds for the neuron. Tap excitatory two or three times within about half a second and the EPSPs add up past threshold. Tap slowly and each bump fades before the next arrives. An inhibitory input in between can cancel one out.</span><span class="t-k">Try it. Tap the go button three times fast and the bumps stack up until the cell zaps. Tap slowly and each bump fades away first. A stop tap can cancel a go tap.</span></div>
+  </div>
+
+  <div class="callout">
+    <div class="label">A useful image</div>
+    <p style="margin: 0;"><span class="t-a">A pot of water makes a fair model of the neuron's voltage. Excitatory inputs add hot water; inhibitory inputs add cold. The neuron only "fires" when the pot reaches a certain temperature. Most of your brain is a stew of incoming hots and colds.</span><span class="t-k">A pot of water works the same way. Go messages pour in hot water. Stop messages pour in cold water. The cell only zaps when the pot gets hot enough.</span></p>
+  </div>
+</section>
+
+<!-- SECTION 6: NEUROTRANSMITTER GRID -->
+<section>
+  <div class="section-tag">The cast of characters</div>
+  <h2>Dozens of <em>Chemicals</em> Carry the Brain&rsquo;s Messages, Each with Its Own Job.</h2>
+  <p class="lead"><span class="t-a">There are dozens of known neurotransmitters and the list is still growing. Some are tiny molecules built in seconds; others are short proteins that take longer to make and travel further. Here are the most important ones, organized by what they do.</span><span class="t-k">Your brain uses dozens of different chemical messengers, and scientists keep finding more. Here are the most important ones, grouped by the jobs they do.</span></p>
+
+  <p style="margin-top: 1.5rem;"><span class="t-a">Tap any card to learn more about that chemical: what it does, where it lives, and one fun fact you can drop at a dinner party.</span><span class="t-k">Tap a card to learn about that chemical, plus a fun fact to tell your family.</span></p>
+
+  <div class="divider">· · ·</div>
+
+  <h3 style="font-size: 1.4rem; color: var(--muted); letter-spacing: 0.2em; text-transform: uppercase; font-family: 'Atkinson Hyperlegible Next', sans-serif; font-weight: 600;">The Fast Talkers</h3>
+  <p style="font-style: italic; color: var(--muted); margin-bottom: 1rem;"><span class="t-a">Small molecules that handle most of the moment-to-moment electrical voting.</span><span class="t-k">The fast go and stop messengers.</span></p>
+  <div class="nt-grid">
+    <div class="nt-card" role="button" tabindex="0" style="--accent: #C1694F;" onclick="openNT('glutamate')">
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="17" fill="#C1694F"/><path d="M24 15 v18 M15 24 h18" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="nt-role">Main excitatory</div>
+      <div class="nt-name">Glutamate</div>
+      <div class="nt-vibe">"the gas pedal"</div>
+      <div class="nt-summary"><span class="t-a">The main excitatory messenger, used at most excitatory synapses in your brain. Essential for learning and memory.</span><span class="t-k">The brain&rsquo;s main go messenger. It helps you learn and remember.</span></div>
+      <div class="nt-tap">Tap to learn more →</div>
+    </div>
+    <div class="nt-card" role="button" tabindex="0" style="--accent: #4F6FA0;" onclick="openNT('gaba')">
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="17" fill="#8B9199"/><path d="M15 24 h18" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="nt-role">Main inhibitory</div>
+      <div class="nt-name">GABA</div>
+      <div class="nt-vibe">"the brake"</div>
+      <div class="nt-summary"><span class="t-a">Quiets down neurons that would otherwise fire. A brain that loses it seizes. Alcohol, benzodiazepines and sleep medications all amplify it.</span><span class="t-k">The brain&rsquo;s main stop messenger. It keeps cells calm so they do not all zap at once.</span></div>
+      <div class="nt-tap">Tap to learn more →</div>
+    </div>
+    <div class="nt-card" role="button" tabindex="0" style="--accent: #4F6FA0;" onclick="openNT('glycine')">
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="17" fill="#C9A84C"/><path d="M15 24 h18" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="nt-role">Spinal cord brake</div>
+      <div class="nt-name">Glycine</div>
+      <div class="nt-vibe">"the muscle calmer"</div>
+      <div class="nt-summary"><span class="t-a">Inhibitory, mostly in the spinal cord and brainstem. Keeps your reflexes in check and helps coordinate movement.</span><span class="t-k">A stop messenger in your spinal cord. It helps your muscles move smoothly.</span></div>
+      <div class="nt-tap">Tap to learn more →</div>
+    </div>
+    <div class="nt-card" role="button" tabindex="0" style="--accent: #C1694F;" onclick="openNT('acetylcholine')">
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><ellipse cx="28" cy="31" rx="15" ry="9" fill="#E3CD8E"/><path d="M14 5 l-6 13 h7 l-4 12 l12 -16 h-7 l4 -9 z" fill="#C1694F"/></svg></span>
+      <div class="nt-role">Muscle &amp; attention</div>
+      <div class="nt-name">Acetylcholine</div>
+      <div class="nt-vibe">"the focus dial"</div>
+      <div class="nt-summary"><span class="t-a">The signal your motor neurons send to your muscles. In the brain, it sharpens attention, supports memory formation, and helps you stay alert.</span><span class="t-k">The messenger that tells your muscles to move. In your brain, it helps you pay attention.</span></div>
+      <div class="nt-tap">Tap to learn more →</div>
+    </div>
+  </div>
+
+  <h3 style="font-size: 1.4rem; color: var(--muted); letter-spacing: 0.2em; text-transform: uppercase; font-family: 'Atkinson Hyperlegible Next', sans-serif; font-weight: 600; margin-top: 4rem;">The Mood Movers</h3>
+  <p style="font-style: italic; color: var(--muted); margin-bottom: 1rem;"><span class="t-a">Monoamines: a family that modulates whole networks at once, more like dimmer switches than light switches.</span><span class="t-k">Messengers that change the mood of big brain areas at once, like a dimmer switch on a light.</span></p>
+  <div class="nt-grid">
+    <div class="nt-card" role="button" tabindex="0" style="--accent: #C1694F;" onclick="openNT('dopamine')">
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><circle cx="22" cy="26" r="16" fill="#E3CD8E"/><circle cx="22" cy="26" r="10" fill="#C9A84C"/><circle cx="22" cy="26" r="4" fill="#C1694F"/><path d="M24 24 l16 -16 M34 8 h6 v6" fill="none" stroke="#8B9199" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="nt-role">Reward &amp; movement</div>
+      <div class="nt-name">Dopamine</div>
+      <div class="nt-vibe">"chase the thing"</div>
+      <div class="nt-summary"><span class="t-a">Most famous as the reward chemical, but mostly about <em>wanting</em> rather than liking. Also crucial for movement; loss of dopamine neurons causes Parkinson's.</span><span class="t-k">Dopamine is about <em>wanting</em> things and going after them. It also helps you move.</span></div>
+      <div class="nt-tap">Tap to learn more →</div>
+    </div>
+    <div class="nt-card" role="button" tabindex="0" style="--accent: #5A5348;" onclick="openNT('serotonin')">
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><path d="M24 4 v6 M24 38 v6 M4 24 h6 M38 24 h6 M10 10 l4 4 M34 34 l4 4 M38 10 l-4 4 M14 34 l-4 4" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="24" r="9" fill="#C1694F"/></svg></span>
+      <div class="nt-role">Mood &amp; regulation</div>
+      <div class="nt-name">Serotonin</div>
+      <div class="nt-vibe">"the steadier"</div>
+      <div class="nt-summary"><span class="t-a">Tunes mood, sleep, appetite, body temperature, and the gut. About 90% of it lives in your intestines, not your head.</span><span class="t-k">Helps with mood, sleep, and hunger. Most of it is in your belly, not your head.</span></div>
+      <div class="nt-tap">Tap to learn more →</div>
+    </div>
+    <div class="nt-card" role="button" tabindex="0" style="--accent: #C9A84C;" onclick="openNT('norepinephrine')">
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><path d="M24 6 l19 33 q1 3 -2 3 h-34 q-3 0 -2 -3 z" fill="#C1694F"/><path d="M24 17 v12" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="35" r="2.4" fill="#FFFFFF"/></svg></span>
+      <div class="nt-role">Alertness</div>
+      <div class="nt-name">Norepinephrine</div>
+      <div class="nt-vibe">"wake up, look up"</div>
+      <div class="nt-summary"><span class="t-a">The brain's alarm chemical. Spikes when something matters, sharpens attention, and triggers fight-or-flight in the body.</span><span class="t-k">The brain&rsquo;s alarm bell. It makes you wide awake when something important happens.</span></div>
+      <div class="nt-tap">Tap to learn more →</div>
+    </div>
+    <div class="nt-card" role="button" tabindex="0" style="--accent: #2E2E2E;" onclick="openNT('histamine')">
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><path d="M5 24 q19 -17 38 0 q-19 17 -38 0 z" fill="#C7CBCF"/><circle cx="24" cy="24" r="8.5" fill="#8B9199"/><circle cx="24" cy="24" r="4.2" fill="#2B2620"/><circle cx="26.6" cy="21.4" r="1.8" fill="#FFFFFF"/></svg></span>
+      <div class="nt-role">Wakefulness</div>
+      <div class="nt-name">Histamine</div>
+      <div class="nt-vibe">"the day shift manager"</div>
+      <div class="nt-summary"><span class="t-a">Yes, the same chemical that makes your eyes water in spring. In the brain, it keeps you awake. Antihistamines that get past the blood-brain barrier are why allergy pills make you drowsy.</span><span class="t-k">The same chemical that makes your eyes itchy in spring. In your brain, it helps keep you awake. That is why some allergy medicine makes people sleepy.</span></div>
+      <div class="nt-tap">Tap to learn more →</div>
+    </div>
+  </div>
+
+  <h3 style="font-size: 1.4rem; color: var(--muted); letter-spacing: 0.2em; text-transform: uppercase; font-family: 'Atkinson Hyperlegible Next', sans-serif; font-weight: 600; margin-top: 4rem;">The Peptide Poets</h3>
+  <p style="font-style: italic; color: var(--muted); margin-bottom: 1rem;"><span class="t-a">Short proteins that act slower, last longer, and tend to color experience rather than carry the message.</span><span class="t-k">Slower messengers whose effects last longer.</span></p>
+  <div class="nt-grid">
+    <div class="nt-card" role="button" tabindex="0" style="--accent: #C9A84C;" onclick="openNT('endorphins')">
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><path d="M6 30 c5 -3 9 -3 13 0 l7 2 c2 1 2 4 -1 4 h-8 M6 41 c6 2 13 3 19 1 l14 -6 c2 -1 2 -4 -1 -4 l-10 3" fill="none" stroke="#8B9199" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 21 c-5 -3 -7 -7 -7 -9 a3.5 3.5 0 0 1 7 -1.4 a3.5 3.5 0 0 1 7 1.4 c0 2 -2 6 -7 9 z" fill="#C1694F"/></svg></span>
+      <div class="nt-role">Pain &amp; pleasure</div>
+      <div class="nt-name">Endorphins</div>
+      <div class="nt-vibe">"the body's morphine"</div>
+      <div class="nt-summary"><span class="t-a">Your built-in painkillers. Released during stress and pain, and linked to exercise and laughter. Bind to the same receptors that opioid drugs hijack.</span><span class="t-k">Your body&rsquo;s own painkillers. Exercise and laughing help release them.</span></div>
+      <div class="nt-tap">Tap to learn more →</div>
+    </div>
+    <div class="nt-card" role="button" tabindex="0" style="--accent: #C1694F;" onclick="openNT('oxytocin')">
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><circle cx="17" cy="15" r="6.5" fill="#C1694F"/><path d="M5 41 c0 -9 5 -14 12 -14 s12 5 12 14 z" fill="#C1694F"/><circle cx="34" cy="18" r="5" fill="#C9A84C"/><path d="M26 41 c0 -7 3 -11 8 -11 s9 4 9 11 z" fill="#C9A84C"/></svg></span>
+      <div class="nt-role">Bonding</div>
+      <div class="nt-name">Oxytocin</div>
+      <div class="nt-vibe">"the social glue"</div>
+      <div class="nt-summary"><span class="t-a">Released during childbirth, breastfeeding, hugs, sex, and shared trust. Strengthens bonds with people inside your circle. Often more complicated than the "love hormone" headlines suggest.</span><span class="t-k">Released during hugs and when you trust someone. It helps you feel close to your family and friends.</span></div>
+      <div class="nt-tap">Tap to learn more →</div>
+    </div>
+    <div class="nt-card" role="button" tabindex="0" style="--accent: #5A5348;" onclick="openNT('substancep')">
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><path d="M27 4 l-15 22 h10 l-5 18 l18 -25 h-10 l6 -15 z" fill="#C1694F"/><path d="M8 40 h10 M33 40 h7" fill="none" stroke="#8B9199" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="nt-role">Pain signaling</div>
+      <div class="nt-name">Substance P</div>
+      <div class="nt-vibe">"that hurts"</div>
+      <div class="nt-summary"><span class="t-a">Carries pain messages from the body to the brain, especially the burning, throbbing kind. Also involved in nausea and inflammation.</span><span class="t-k">Carries &ldquo;ouch&rdquo; messages from your body to your brain.</span></div>
+      <div class="nt-tap">Tap to learn more →</div>
+    </div>
+    <div class="nt-card" role="button" tabindex="0" style="--accent: #5A5348;" onclick="openNT('orexin')">
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><circle cx="23" cy="25" r="17" fill="#C7CBCF"/><path d="M23 14 v11 l7 5" fill="none" stroke="#C1694F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 7 a20 20 0 0 1 5 9" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 11 v5.5 h-5.5" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="nt-role">Wakefulness &amp; appetite</div>
+      <div class="nt-name">Orexin</div>
+      <div class="nt-vibe">"awake and hungry"</div>
+      <div class="nt-summary"><span class="t-a">A switch that flips you between sleep and waking. People who lose orexin neurons develop narcolepsy. They can fall asleep suddenly, and strong emotion can make their muscles go slack.</span><span class="t-k">A switch that helps you stay awake during the day.</span></div>
+      <div class="nt-tap">Tap to learn more →</div>
+    </div>
+  </div>
+
+  <h3 style="font-size: 1.4rem; color: var(--muted); letter-spacing: 0.2em; text-transform: uppercase; font-family: 'Atkinson Hyperlegible Next', sans-serif; font-weight: 600; margin-top: 4rem;">The Unusual Suspects</h3>
+  <p style="font-style: italic; color: var(--muted); margin-bottom: 1rem;"><span class="t-a">Chemicals that break the usual rules: a gas, an internal cannabis, and the pressure that builds while you are awake.</span><span class="t-k">Messengers that break the usual rules.</span></p>
+  <div class="nt-grid">
+    <div class="nt-card" role="button" tabindex="0" style="--accent: #C9A84C;" onclick="openNT('anandamide')">
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><path d="M24 5 l5.6 12 l13 1.4 l-9.8 8.8 l2.8 12.8 l-11.6 -6.6 l-11.6 6.6 l2.8 -12.8 l-9.8 -8.8 l13 -1.4 z" fill="#C9A84C"/><circle cx="24" cy="24" r="4" fill="#C1694F"/></svg></span>
+      <div class="nt-role">Endocannabinoid</div>
+      <div class="nt-name">Anandamide</div>
+      <div class="nt-vibe">"the bliss molecule"</div>
+      <div class="nt-summary"><span class="t-a">Your brain makes its own version of cannabis. Linked to "runner's high," appetite, and forgetting things you do not need to remember.</span><span class="t-k">Helps with hunger and with the happy feeling after a long run. It also helps you forget things you do not need.</span></div>
+      <div class="nt-tap">Tap to learn more →</div>
+    </div>
+    <div class="nt-card" role="button" tabindex="0" style="--accent: #C1694F;" onclick="openNT('adenosine')">
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><path d="M30 8 a17 17 0 1 0 11 27 a14 14 0 0 1 -11 -27 z" fill="#C9A84C"/><path d="M33 11 h6 l-6 7 h6" fill="none" stroke="#8B9199" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="nt-role">Sleep pressure</div>
+      <div class="nt-name">Adenosine</div>
+      <div class="nt-vibe">"the tired stuff"</div>
+      <div class="nt-summary"><span class="t-a">Builds up while you are awake and makes you progressively sleepier. Caffeine works by blocking adenosine receptors so its message cannot land.</span><span class="t-k">Builds up all day while you are awake and makes you sleepy. Sleep clears it away.</span></div>
+      <div class="nt-tap">Tap to learn more →</div>
+    </div>
+    <div class="nt-card" role="button" tabindex="0" style="--accent: #5A5348;" onclick="openNT('nitricoxide')">
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><circle cx="17" cy="31" r="9" fill="#C7CBCF"/><circle cx="32" cy="18" r="7" fill="#8B9199"/><circle cx="35" cy="36" r="4.5" fill="#E3CD8E"/><circle cx="14" cy="11" r="3.5" fill="#C1694F"/></svg></span>
+      <div class="nt-role">Gas messenger</div>
+      <div class="nt-name">Nitric oxide</div>
+      <div class="nt-vibe">"the rule breaker"</div>
+      <div class="nt-summary"><span class="t-a">An actual gas. Made on demand, drifts across cell membranes, does not need vesicles or receptors in the usual sense. Involved in memory and blood flow.</span><span class="t-k">A messenger that is a gas! It floats right through cells and helps with memory and blood flow.</span></div>
+      <div class="nt-tap">Tap to learn more →</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: SAME CHEMICAL, DIFFERENT EFFECTS -->
+<section class="dark-section">
+  <div class="inner">
+    <div class="section-tag">The receptor twist</div>
+    <h2>The Receptor Decides What a Chemical Does, so One Chemical Can Do <em>Different</em> Jobs.</h2>
+    <p class="lead"><span class="t-a">The same neurotransmitter can produce opposite effects depending on which receptor it lands on.</span><span class="t-k">One messenger can do different jobs. It depends on where it lands.</span></p>
+
+    <p><span class="t-a">A receptor is a protein shaped to fit a specific neurotransmitter, the way a lock fits a key. But many neurotransmitters have <em>multiple</em> kinds of receptors, scattered through different brain regions, doing different jobs. Acetylcholine binds to one receptor in your muscles to make them contract, and to a completely different receptor in your brain to help you focus. Same key, different locks, different rooms, different consequences.</span><span class="t-k">A receptor is like a lock, and the messenger is the key. But one key can fit <em>many</em> different locks. Each lock opens a different door. So the same key can tell a muscle to move in one place and help you focus in another.</span></p>
+
+    <h3 style="margin-top: 3rem;">Serotonin Alone Has at Least <span style="color:#776124;">14 Different Receptor Types</span></h3>
+    <div style="margin: 2rem 0;">
+      <div class="receptor-row">
+        <div class="receptor-name">5-HT<sub>1A</sub><em>in the raphe nuclei</em></div>
+        <div><span class="t-a">Calms anxiety, reduces blood pressure, dampens activity in the brain's serotonin source itself.</span><span class="t-k">This lock helps calm worry.</span></div>
+      </div>
+      <div class="receptor-row">
+        <div class="receptor-name">5-HT<sub>2A</sub><em>in the cortex</em></div>
+        <div><span class="t-a">The receptor that classic psychedelics like psilocybin and LSD bind to. Strongly active in cognition and perception.</span><span class="t-k">This lock helps with thinking and how you see the world.</span></div>
+      </div>
+      <div class="receptor-row">
+        <div class="receptor-name">5-HT<sub>3</sub><em>in the gut and brainstem</em></div>
+        <div><span class="t-a">Triggers nausea and vomiting. Drugs that block this receptor are given to chemotherapy patients.</span><span class="t-k">This lock can make you feel sick to your stomach.</span></div>
+      </div>
+      <div class="receptor-row">
+        <div class="receptor-name">5-HT<sub>4</sub><em>in the gut wall</em></div>
+        <div><span class="t-a">Speeds up the muscle contractions that move food through your intestines.</span><span class="t-k">This lock helps your belly move food along.</span></div>
+      </div>
+    </div>
+
+    <p style="margin-top: 2rem;"><span class="t-a">All four of these receptors are activated by the same molecule. The molecule does not "know" what it does. The receptor decides.</span><span class="t-k">All four locks open with the same key. The key does not decide what happens. The lock does.</span></p>
+
+    <div class="callout" style="background: rgba(237,225,208,0.08); border-color: var(--gold); color:#2B2620;">
+      <div class="label" style="color:#776124;">Why this matters for medicine</div>
+      <p style="margin: 0;"><span class="t-a">Drug developers usually want to hit one specific receptor type without disturbing the others. A drug that boosts the calming serotonin receptor without touching the nausea triggering one would likely cause fewer side effects. Many side effects of psychiatric medications come from hitting the wrong subtype.</span><span class="t-k">People who make medicines try to open just one lock and leave the others alone. When a medicine opens the wrong lock too, that can cause side effects.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: AFTER THE MESSAGE -->
+<section>
+  <div class="section-tag">Cleanup crew</div>
+  <h2>Each Message Is Cleared Away <em>After It Arrives</em>, so the Next One Can Land.</h2>
+  <p class="lead"><span class="t-a">A neurotransmitter left in the cleft would keep signaling, and the receiving neuron could not tell one message from the next. Neurons clear the cleft in three ways.</span><span class="t-k">If messengers stayed in the gap forever, the next cell would hear the same message again and again. So brain cells have three ways to clean up fast.</span></p>
+
+  <div class="two-col">
+    <div>
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><path d="M12 28 a13 13 0 0 1 22 -14" fill="none" stroke="#C1694F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 6 v8 h-8" fill="none" stroke="#C1694F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 20 a13 13 0 0 1 -22 14" fill="none" stroke="#C9A84C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 42 v-8 h8" fill="none" stroke="#C9A84C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Reuptake</h3>
+      <p><span class="t-a">The sending neuron vacuums its own neurotransmitters back up using little protein pumps called transporters. Most of your brain's serotonin and dopamine ends up recycled this way. SSRIs ("selective serotonin reuptake inhibitors") work by partially blocking these vacuums, keeping more serotonin in the cleft for longer.</span><span class="t-k">The cell that sent the messengers sucks them back up, like a tiny vacuum cleaner, so it can use them again.</span></p>
+    </div>
+    <div>
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><path d="M18 30 L40 8 M30 30 L8 8" fill="none" stroke="#8B9199" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="36" r="6" fill="#C1694F"/><circle cx="34" cy="36" r="6" fill="#C1694F"/><circle cx="14" cy="36" r="2.4" fill="#FFFFFF"/><circle cx="34" cy="36" r="2.4" fill="#FFFFFF"/></svg></span><h3>Enzyme Breakdown</h3>
+      <p><span class="t-a">Specialized enzymes sit in the cleft and snip neurotransmitter molecules into pieces. Acetylcholine, for instance, is broken down by an enzyme called acetylcholinesterase within about a millisecond. Many nerve agents and some Alzheimer's drugs target this enzyme.</span><span class="t-k">Tiny chemical scissors wait in the gap and cut the messengers into pieces.</span></p>
+    </div>
+    <div>
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><circle cx="17" cy="31" r="9" fill="#C7CBCF"/><circle cx="32" cy="18" r="7" fill="#8B9199"/><circle cx="35" cy="36" r="4.5" fill="#E3CD8E"/><circle cx="14" cy="11" r="3.5" fill="#C1694F"/></svg></span><h3>Diffusion</h3>
+      <p><span class="t-a">Some neurotransmitters simply drift away from the cleft and get diluted into the surrounding fluid. Slow, but it works.</span><span class="t-k">Some messengers just float away, like a drop of juice in a pool.</span></p>
+    </div>
+    <div>
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><g transform="rotate(-40 24 24)"><path d="M24 15 h-9 a9 9 0 0 0 0 18 h9 z" fill="#C1694F"/><path d="M24 15 h9 a9 9 0 0 1 0 18 h-9 z" fill="#C9A84C"/></g></svg></span><h3>Why This Is a Target for Drugs</h3>
+      <p><span class="t-a">Many drugs work by changing how long a chemical stays in the cleft. Cocaine blocks dopamine reuptake. SSRIs block serotonin reuptake. The message lingers. The receiving neuron keeps listening.</span><span class="t-k">Some medicines work by keeping a messenger in the gap longer, so the next cell keeps hearing it.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 9: BIG PICTURE -->
+<section class="dark-section">
+  <div class="inner">
+    <div class="section-tag">Putting it together</div>
+    <h2>The Chemicals <em>Regulate Each Other</em>, so No Single One Runs Your Mood.</h2>
+
+    <p class="lead"><span class="t-a">Neurotransmitters run your brain together, in patterns, often regulating each other.</span><span class="t-k">Brain chemicals share the job. They all work together, like players on a team.</span></p>
+
+    <p><span class="t-a">Glutamate excites a circuit, GABA quiets it. Dopamine biases what feels worth pursuing, serotonin sets the emotional tone underneath that pursuit. Acetylcholine sharpens attention to whatever the current goal is, while norepinephrine flags whether anything in the environment has suddenly changed. Adenosine accumulates in the background, slowly tilting the whole system toward sleep, until you finally lie down and sleep clears it out so the cycle can start again.</span><span class="t-k">Glutamate says go and GABA says stop. Dopamine helps you want things. Serotonin helps your mood. Acetylcholine helps you focus, and norepinephrine notices when something changes. All day, adenosine builds up and makes you sleepy. Sleep washes it away so you start fresh.</span></p>
+
+    <p><span class="t-a">This system runs flat, with every chemical sharing the work. The patterns emerge from millions of overlapping conversations, each happening on the timescale of milliseconds, and somehow out of all that chemistry comes <em>you</em>: your taste in music, your memory of last Tuesday, your urge to check your phone, your love of someone in particular.</span><span class="t-k">Millions of tiny chemical chats add up to <em>you</em>: your favorite song, your memories, and the people you love.</span></p>
+
+    <div class="pull-quote">
+      <span class="t-a">Every thought you have ever had was a chemical event. Every chemical event happened because a tiny door opened in a membrane, and a small molecule landed exactly where it fit.</span><span class="t-k">Every thought you have ever had happened because tiny keys found the right tiny locks.</span>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 10: CLOSING -->
+<section>
+  <div class="section-tag">What this is good for</div>
+  <h2>This Chemistry Shows Up in Your <em>Afternoon Slump</em> and Your Morning Coffee.</h2>
+
+  <p><span class="t-a">Knowing the rough chemistry of your own head changes how you read everyday experiences. The mid-afternoon slump is partly adenosine catching up with you. The motivation to start a project involves dopamine forecasting reward. The calm after a long walk may involve endorphins and endocannabinoids. The way coffee feels different from a stimulant medication is a story about which receptors each one hits and for how long.</span><span class="t-k">Now you can spot brain chemistry in your own day. Sleepy in the afternoon: that is partly adenosine. Excited to start a project: dopamine is part of that. Calm after a long walk: your body&rsquo;s own feel-good chemicals may be helping.</span></p>
+
+  <p><span class="t-a">It also changes how you read the news. Every time a headline says "scientists found the chemical that controls X," remember: there is almost never <em>a</em> chemical for any psychological state. Mood is not serotonin. Reward is not dopamine. Memory is not glutamate. Each of those chemicals is part of a richer circuit, and the circuit is what does the work.</span><span class="t-k">If you ever hear &ldquo;this one chemical controls happiness,&rdquo; be a little suspicious. Feelings come from many chemicals and many cells working together.</span></p>
+
+  <p><span class="t-a">And when someone you know is helped by an antidepressant, an anti-seizure drug, an opioid painkiller used carefully, or a stimulant prescribed for attention, what is happening, biologically, is something we now have the language to describe. A molecule, made on demand, drifts across a twenty-nanometer gap, lands on a particular receptor, opens a particular door, and a particular kind of thought becomes more or less likely.</span><span class="t-k">Some brain medicines work the same way. A tiny key finds a lock and changes which messages get through.</span></p>
+
+  <p><span class="t-a">That is the chemistry of the brain. There is much more underneath it, and most of it is still being figured out, but this is the floor.</span><span class="t-k">That is the chemistry of the brain. Scientists are still figuring out much of it. Maybe one day you will help.</span></p>
+</section>
+
+<!-- FOOTER -->
+
+<section class="bc-share" id="share" aria-labelledby="share-title">
+<div class="bc-share-in">
+  <div class="kicker">Share it</div>
+  <h2 id="share-title">Take One Idea with You.</h2>
+  <p class="share-lede"><span class="t-a">Each short video shows one idea. Watch it here, then pass it to someone who would enjoy it.</span><span class="t-k">Each little movie shows one idea. Send one to a friend.</span></p>
+  <ul class="share-grid"><li class="share-item" id="chemistry-a-spike-flips-a-neurons-voltage-for-a-moment"><button type="button" class="share-watch" data-media="videos/chemistry-a-spike-flips-a-neurons-voltage-for-a-moment.mp4" data-media-kind="video" data-media-title="Every Touch and Move You Make Rides on Brain Cell Spikes" data-media-poster="videos/chemistry-a-spike-flips-a-neurons-voltage-for-a-moment-thumb.jpg"><img class="thumb-art" src="videos/chemistry-a-spike-flips-a-neurons-voltage-for-a-moment-thumb.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span><span class="sr-only">Watch: Every touch and move you make rides on brain cell spikes</span></button><span class="share-kind">Short video</span><h3>Every Touch and Move You Make Rides on Brain Cell Spikes</h3><div class="share-actions"><button type="button" class="share-btn solid" data-watch>Watch<span class="sr-only">: Every touch and move you make rides on brain cell spikes</span></button><button type="button" class="share-btn ghost" data-share-url="watch/chemistry-a-spike-flips-a-neurons-voltage-for-a-moment.html" data-share-title="Every Touch and Move You Make Rides on Brain Cell Spikes" data-share-kind="video">Share<span class="sr-only"> video: Every touch and move you make rides on brain cell spikes</span></button></div></li><li class="share-item" id="chemistry-glutamate-pushes-and-gaba-brakes"><button type="button" class="share-watch" data-media="videos/chemistry-glutamate-pushes-and-gaba-brakes.mp4" data-media-kind="video" data-media-title="A Brain Cell Fires Only When Its Go Signals Beat Its Brake" data-media-poster="videos/chemistry-glutamate-pushes-and-gaba-brakes-thumb.jpg"><img class="thumb-art" src="videos/chemistry-glutamate-pushes-and-gaba-brakes-thumb.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span><span class="sr-only">Watch: A brain cell fires only when its go signals beat its brake</span></button><span class="share-kind">Short video</span><h3>A Brain Cell Fires Only When Its Go Signals Beat Its Brake</h3><div class="share-actions"><button type="button" class="share-btn solid" data-watch>Watch<span class="sr-only">: A brain cell fires only when its go signals beat its brake</span></button><button type="button" class="share-btn ghost" data-share-url="watch/chemistry-glutamate-pushes-and-gaba-brakes.html" data-share-title="A Brain Cell Fires Only When Its Go Signals Beat Its Brake" data-share-kind="video">Share<span class="sr-only"> video: A brain cell fires only when its go signals beat its brake</span></button></div></li><li class="share-item" id="chemistry-coffee-blocks-a-sleepiness-signal"><button type="button" class="share-watch" data-media="videos/chemistry-coffee-blocks-a-sleepiness-signal.mp4" data-media-kind="video" data-media-title="Coffee Keeps You Alert by Blocking a Sleepiness Signal" data-media-poster="videos/chemistry-coffee-blocks-a-sleepiness-signal-thumb.jpg"><img class="thumb-art" src="videos/chemistry-coffee-blocks-a-sleepiness-signal-thumb.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span><span class="sr-only">Watch: Coffee keeps you alert by blocking a sleepiness signal</span></button><span class="share-kind">Short video</span><h3>Coffee Keeps You Alert by Blocking a Sleepiness Signal</h3><div class="share-actions"><button type="button" class="share-btn solid" data-watch>Watch<span class="sr-only">: Coffee keeps you alert by blocking a sleepiness signal</span></button><button type="button" class="share-btn ghost" data-share-url="watch/chemistry-coffee-blocks-a-sleepiness-signal.html" data-share-title="Coffee Keeps You Alert by Blocking a Sleepiness Signal" data-share-kind="video">Share<span class="sr-only"> video: Coffee keeps you alert by blocking a sleepiness signal</span></button></div></li><li class="share-item"><button type="button" class="share-watch" data-media="bc-chemistry-card.png" data-media-kind="image" data-media-title="Chemistry of the Brain on One Card" data-media-poster="bc-chemistry-card.png"><img class="thumb-card" src="bc-chemistry-card.png" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#8599;</span><span class="sr-only">View: Chemistry of the Brain on one card</span></button><span class="share-kind">Summary card</span><h3>Chemistry of the Brain on One Card</h3><div class="share-actions"><button type="button" class="share-btn solid" data-watch>View<span class="sr-only">: Chemistry of the Brain on one card</span></button><a class="share-btn ghost" href="bc-chemistry-card.png" download>Download<span class="sr-only"> image: Chemistry of the Brain on one card</span></a><button type="button" class="share-btn ghost" data-share-url="chemistry_of_the_brain.html" data-share-title="Chemistry of the Brain on One Card" data-share-kind="image">Share<span class="sr-only"> image: Chemistry of the Brain on one card</span></button></div></li></ul>
+</div>
+<dialog class="share-dialog" id="share-dialog" aria-labelledby="share-dialog-title">
+  <button type="button" class="share-close" aria-label="Close">&times;</button>
+  <h2 id="share-dialog-title">Share</h2>
+  <p id="share-dialog-desc"></p>
+  <ul>
+    <li class="wide" hidden data-native><button type="button" data-act="native">Share from this device</button></li>
+    <li><a data-net="linkedin" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+    <li><a data-net="facebook" target="_blank" rel="noopener">Facebook<span class="sr-only"> (opens in a new tab)</span></a></li>
+    <li><a data-net="x" target="_blank" rel="noopener">X<span class="sr-only"> (opens in a new tab)</span></a></li>
+    <li><a data-net="bluesky" target="_blank" rel="noopener">Bluesky<span class="sr-only"> (opens in a new tab)</span></a></li>
+    <li><a data-net="email">Email</a></li>
+    <li><button type="button" data-act="copy">Copy link</button></li>
+  </ul>
+  <p class="share-status" role="status" aria-live="polite"></p>
+  <p class="share-tip">Every link opens the video right here, in the exhibit.</p>
+</dialog>
+<dialog class="media-dialog" id="media-dialog" aria-labelledby="media-dialog-title">
+  <button type="button" class="share-close" aria-label="Close">&times;</button>
+  <h2 id="media-dialog-title"></h2>
+  <div class="media-frame"></div>
+  <p class="media-note"></p>
+</dialog>
+</section>
+</main>
+<!-- ===== Site footer, with the exhibit list on top (styles: assets/bc-bootstrap.css, section 7) ===== -->
+<footer class="site-footer bc-foot">
+  <div class="container">
+    <nav class="bc-foot-ex" aria-label="More exhibits"><a href="A_Brief_History_of_Inner_Space.html">A Brief History of Inner Space</a><a href="reflex_arcs.html">Reflex Arcs</a><a href="waves_of_the_brain.html">Waves of the Brain</a><a href="chemistry_of_the_brain.html" aria-current="page">Chemistry of the Brain</a><a href="../museum.html">All exhibits</a></nav>
+    <nav class="bc-foot-nav footer-nav" aria-label="Footer">
+      <a href="../index.html">Home</a><a href="../museum.html">Museum</a><a href="../quiz.html">Quizzes</a><a href="../resources.html">Resources</a><a href="../teach.html">Teach</a><a href="../team.html">Team</a>
+    </nav>
+    <div class="foot-brand-row"><a class="foot-brand" href="../index.html" aria-label="BrainsConnected: Home"><svg class="brand-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M20.0 41.0 Q27.4 42.5 28.3 35.0 Q29.3 27.5 36.7 29.0 Q44.0 30.5 45.0 23.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><path d="M45.0 23.0 Q39.3 26.8 44.7 31.0 Q50.0 35.2 44.3 39.0 Q38.7 42.8 44.0 47.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><path d="M20.0 41.0 Q22.9 46.4 28.0 43.0 Q33.1 39.6 36.0 45.0 Q38.9 50.4 44.0 47.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><circle cx="19" cy="41" r="11" fill="#C1694F"/><circle cx="46" cy="22" r="8.5" fill="#C9A84C"/><circle cx="44" cy="48" r="6" fill="#8B9199"/></svg><span class="foot-word"><span class="foot-name"><span class="fb">Brains</span><span class="fc">Connected</span></span><span class="foot-tag">The Nexus for Consumer Neurotech Buyers</span></span></a></div>
+    <p class="foot-address">BrainsConnected, 461 Second St. #124, San Francisco, CA 94107 &middot; <a href="tel:+14155461259">415 546 1259</a></p>
+    <div class="social-row"><a href="https://twitter.com/neurotechwriter" aria-label="X, formerly Twitter">X</a><a href="https://www.linkedin.com/company/neurotechreports/" aria-label="LinkedIn">in</a></div>
+    <p class="fine">Follow @brainsconnected &middot; brainsconnected.com &middot; &copy; 2026 BrainsConnected. All rights reserved.</p>
+  </div>
+</footer>
+<!-- MODAL -->
+<div class="modal" id="modal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" type="button" aria-label="Close" onclick="closeModal()">&times;</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+
+<script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="../assets/exhibit.js"></script>
+<script src="chemistry_of_the_brain.js"></script>
+<!-- Watch and share: assets/share.js (player, share dialog, links that open a video on arrival) -->
+<script src="../assets/share.js"></script>
+
+</body>
+</html>
