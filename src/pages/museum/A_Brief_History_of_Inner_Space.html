@@ -1,0 +1,453 @@
+<!-- @meta
+id: museum
+bodyClass: 
+headerExtra: museum-header
+footerClass: site-footer bc-foot
+footerNavClass: bc-foot-nav footer-nav
+-->
+<!-- @head -->
+<!--
+  BrainsConnected: A Brief History of Inner Space (museum exhibit)
+  What it is: How the brain knows where you are: step counting, body maps, and spatially encoding cells such as place, grid, head direction, and speed cells.
+
+  Layout (top to bottom):
+    1. Hero: title, credit line, kid mode
+    2. #gps: you have a built in GPS
+    3. #ants: desert ant step counting (interactive: Release the ant, 1 s walk)
+    4. #maps: the touch map of the body (interactive)
+    5. #place: one place cell builds its map (interactive: fast random forage)
+    6. #grid: one grid cell and its triangles (interactive)
+    7. #direction: head direction cell (drag the arrow) and speed cell
+    8. #summary: the four kinds of cells together
+    9. #share: the five Inner Space videos, to watch and share
+
+  Files this page uses (edit the file, not the page, for anything below):
+    ../assets/bootstrap/           Bootstrap 5.3 (grid, buttons, sticky exhibit bar), loaded first
+    ../assets/bc-bootstrap.css     the brand theme: header, exhibit bar (section 11), footer, buttons
+    inner_space.css                every style on this page, in cascade order (later layers override earlier ones)
+    ../assets/fonts.css            the site's fonts
+    ../assets/canvas-colors.js     light look for canvas drawings (runs first, in <head>)
+    ../assets/motion-pause.js      the Pause motion button (in <head>, so it can hold every animation loop)
+    ../assets/exhibit.js           kid mode switch and scroll reveals
+    ../assets/share.js             Take one idea with you: video player, share dialog, links that open a video
+    ../assets/bc-parts.js          shared drawings (rooms, rat, ant, people, heat colors) matched to the videos
+    inner_space.js                 all six interactive figures (ant, touch map, place, grid, head direction, speed)
+  Kid mode: every explanation has an adult version (class t-a) and a kid version (class t-k); kid mode swaps them.
+  Header: the logo row (same as every page) scrolls away; the exhibit bar under it stays on screen on windows wider than 40rem.
+  Videos: museum/videos/*.mp4 are rendered by the build kit (video/videos/<name>.js); do not edit the MP4s by hand.
+-->
+<script src="../assets/canvas-colors.js"></script>
+<meta name="license" content="CC BY-NC-ND 4.0, Sharena Rice">
+<meta name="author" content="BrainsConnected">
+<title>A Brief History of Inner Space &middot; How your brain knows where you are &middot; BrainsConnected</title>
+<meta name="description" content="An interactive tour of the brain's built-in GPS: spatially encoding cells such as place, grid, head direction, and speed cells, with a kid mode so you can explain each idea to a curious child.">
+
+<link rel="canonical" href="https://brainsconnected.com/museum/A_Brief_History_of_Inner_Space.html">
+<meta property="og:url" content="https://brainsconnected.com/museum/A_Brief_History_of_Inner_Space.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BrainsConnected">
+<meta property="og:title" content="A Brief History of Inner Space">
+<meta property="og:description" content="How your brain knows where you are, from spatially encoding cells such as place, grid, head direction, and speed cells.">
+<meta property="og:image" content="https://brainsconnected.com/museum/bc-inner-space-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@brainsconnected">
+
+<link rel="stylesheet" href="inner_space.css">
+<script src="../assets/motion-pause.js"></script>
+<!-- @footer-extra -->
+<nav class="bc-foot-ex" aria-label="More exhibits"><a href="A_Brief_History_of_Inner_Space.html" aria-current="page">A Brief History of Inner Space</a><a href="reflex_arcs.html">Reflex Arcs</a><a href="waves_of_the_brain.html">Waves of the Brain</a><a href="chemistry_of_the_brain.html">Chemistry of the Brain</a><a href="../museum.html">All exhibits</a></nav>
+<!-- @content -->
+<!-- ===== Exhibit bar: the museum and its four exhibits, Kid mode, Pause motion, and signup.
+     Stays at the top while scrolling (Bootstrap sticky-top) on screens wider than 40rem.
+     Styles: assets/bc-bootstrap.css, section 11; the two switches are styled in this page's .css. ===== -->
+<nav class="museum-nav sticky-top" aria-label="Exhibits">
+  <div class="container">
+    <ul class="nav">
+        <li class="nav-item"><a class="nav-link" href="../museum.html">Museum</a></li>
+        <li class="nav-item"><a class="nav-link" href="A_Brief_History_of_Inner_Space.html" aria-current="page">Inner Space</a></li>
+        <li class="nav-item"><a class="nav-link" href="reflex_arcs.html">Reflex Arcs</a></li>
+        <li class="nav-item"><a class="nav-link" href="waves_of_the_brain.html">Waves</a></li>
+        <li class="nav-item"><a class="nav-link" href="chemistry_of_the_brain.html">Chemistry</a></li>
+    </ul>
+    <button class="kswitch" role="switch" aria-checked="false" aria-label="Kid mode"><span class="kd"></span><span>KID MODE</span></button>
+    <button class="motion-toggle" type="button">Pause motion</button>
+    <a class="btn btn-primary" href="../join.html">Sign up for our free newsletter</a>
+  </div>
+</nav>
+<main id="main">
+
+<div class="hero">
+  <div class="hero-text">
+    <div class="kicker">Interactive Field Guide</div>
+    <h1>A Brief History of Inner Space</h1>
+    <div class="sub">How your brain knows where you are.</div>
+    <div class="byline">Sharena Rice &middot; Created for BrainsConnected &middot; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">CC BY-NC-ND 4.0</a></div>
+    <div class="byline-meta">By Sharena Rice, PhD &middot; November 6, 2026 &middot; Updated November 27, 2026<br>Reviewed by Sharena Rice, PhD, Executive Editor, BrainsConnected</div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#gps">Begin the tour</a>
+      <a class="btn btn-outline-primary" href="#direction">Skip to direction &amp; speed</a>
+      <button class="kswitch kswitch-hero" role="switch" aria-checked="false"><span class="kd"></span><span>KID MODE</span></button>
+    </div>
+    <div class="adv-note">
+      <span class="t-a">Flip kid mode and every explanation rewrites itself for a curious child. Best on a wide screen.</span>
+      <span class="t-k">Turn on kid mode and the words get simpler. Ask a grown-up if you get stuck.</span>
+    </div>
+  </div>
+</div>
+
+<!-- GPS INTRO -->
+<section class="page" id="gps">
+  <div class="kicker">Inside every moving creature</div>
+  <h2 class="title">You Have a Built-In GPS.</h2>
+  <p class="intro tight">
+    <span class="t-a">Bugs, lizards, birds, humans. If a creature has both a healthy brain and the ability to move, it can find its way from place to place. We may get lost sometimes, but in familiar places we know how to navigate. In new places, we figure it out. The brain manages it with several tricks at once. Meet them one at a time.</span>
+    <span class="t-k">Every animal that walks or flies has a way of knowing where it is. That way lives inside its brain. Your brain does this too, and it uses a few clever tricks at once. Meet them one at a time.</span>
+  </p>
+  <div class="grid grid-2">
+    <div class="card green-card reveal">
+      <div class="side-h">Trick 1</div>
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><ellipse cx="15" cy="30" rx="6.5" ry="9.5" fill="var(--color-logo-gold)"/><ellipse cx="33" cy="15" rx="6.5" ry="9.5" fill="var(--color-logo-gold)"/><ellipse cx="15" cy="43" rx="4.5" ry="3" fill="var(--color-logo-coral)"/><ellipse cx="33" cy="28" rx="4.5" ry="3" fill="var(--color-logo-coral)"/></svg></span><h4>Counting Steps</h4>
+      <p>
+        <span class="t-a">Some creatures know where they are by counting how far they have walked. Like an internal pedometer.</span>
+        <span class="t-k">Some animals count how many steps they take, like a tiny walking clock.</span>
+      </p>
+    </div>
+    <div class="card green-card reveal">
+      <div class="side-h">Trick 2</div>
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M7 13 L18 9 V37 L7 41 Z" fill="var(--color-gold-soft)"/><path d="M18 9 L30 13 V41 L18 37 Z" fill="var(--color-silver-line)"/><path d="M30 13 L41 9 V37 L30 41 Z" fill="var(--color-gold-soft)"/><path d="M11 31 q6 -10 13 -6 t13 -9" fill="none" stroke="var(--color-logo-coral)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/></svg></span><h4>Drawing Maps</h4>
+      <p>
+        <span class="t-a">Other creatures (you included) build internal maps of the places they go. Special cells light up in specific spots.</span>
+        <span class="t-k">Other animals, including you, draw maps inside their heads. Special brain cells light up in each spot.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ANTS -->
+<section class="page" id="ants">
+  <div class="kicker">Trick 1 &middot; Counting steps</div>
+  <h2 class="title">Desert Ants Find Their Way Home by Counting Steps.</h2>
+  <p class="intro">
+    <span class="t-a">In the desert, ants travel what are, for them, long distances to find food and carry it home. How they judge the distance back showed up in a strange experiment. At the feeder, some ants got tiny stilts made of pig bristles, and others had their legs trimmed. Then every ant walked home.</span>
+    <span class="t-k">In the hot desert, ants walk a long way to find food. Scientists wanted to know how ants find home. So they glued tiny stilts onto some ants and made other ants&rsquo; legs shorter.</span>
+  </p>
+  <div class="pull-quote">
+    <span class="t-a">The stilts changed step length and nothing else.</span>
+    <span class="t-k">The stilts made every step longer.</span>
+  </div>
+  <p class="intro tight">
+    <span class="t-a">The ants on stilts walked right past the nest, covering about one and a half times the true distance before they started searching. The ants with shortened legs stopped well short of it. The ants had not measured the distance. They had counted their steps (Science, 2006).</span>
+    <span class="t-k">The tall ants walked right past their home. The short ants stopped too early. The ants were not measuring how far they went. They were counting their steps. Same count, different step size.</span>
+  </p>
+
+  <div class="stage-card reveal nav-stage">
+    <div class="stage-svg-wrap">
+      <svg id="antSvg" viewBox="0 150 800 150" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="antTitle antDesc">
+        <title id="antTitle">A desert ant walks home from a feeder by counting its steps</title>
+        <desc id="antDesc">An ant seen from the side walks along the sand from a gold feeder toward its coral nest. Longer legs make each step longer, so the same number of steps carries it past the nest; shorter legs leave it short.</desc>
+      </svg>
+    </div>
+    <ul class="art-key" id="antKey" hidden>
+      <li><span class="key-dot" style="--dot:var(--color-logo-gold)"></span>Gold box: the feeder, where it found food</li>
+      <li><span class="key-dot" style="--dot:var(--color-coral-soft)"></span>Coral mound: the nest, its home</li>
+      <li><span class="key-dot" style="--dot:var(--color-ink)"></span>Dark ant: it walks the same number of steps every time</li>
+    </ul>
+    <p class="nav-note">Feeder to nest: 10 m, drawn to scale. The ant is enlarged.</p>
+    <div class="stage-controls">
+      <label for="legLength">Leg length</label>
+      <input type="range" id="legLength" min="50" max="160" value="100" step="5" aria-describedby="legLengthValue">
+      <span class="readout" id="legLengthValue">100 percent</span>
+      <button class="btn btn-primary btn-sm" id="releaseAnt">Release the ant</button>
+    </div>
+    <p class="nav-readout" id="antReadout" aria-live="polite"><span class="t-a">Set the leg length, then release the ant.</span><span class="t-k">Pick a leg length, then let the ant walk home.</span></p>
+    <div class="status-note">
+      <strong><span class="t-a">The upshot.</span><span class="t-k">What just happened.</span></strong>
+      <span class="t-a">The ant takes the same number of steps every time. Stilts make each step longer, so it overshoots. Trimmed legs make each step shorter, so it stops short. Step counting works on flat desert sand and is fooled when step length changes after the trip out.</span>
+      <span class="t-k">The ant took the same number of steps every time. Bigger steps went too far. Smaller steps did not go far enough.</span>
+    </div>
+  </div>
+</section>
+
+<!-- MAPS -->
+<section class="page" id="maps">
+  <div class="kicker">Trick 2 &middot; Drawing maps</div>
+  <h2 class="title">Your Brain Keeps Maps of Your Body and Your Rooms.</h2>
+  <p class="intro">
+    <span class="t-a">Step counting works for ants. Humans need something more flexible. Our surroundings change, our plans change, and we still need to know where we are. So the brain draws maps: one of your body, and others of the rooms and streets you know.</span>
+    <span class="t-k">Ants can count steps because their world does not change much. Yours does. So your brain draws maps instead: of your body, of your rooms, of your streets.</span>
+  </p>
+  <p class="intro tight">
+    <span class="t-a">This idea has a strange backstory. Long ago, people believed the bumps and ridges on someone's skull revealed their personality. Big bump here, cautious. Big bump there, hopeful. That was pseudoscience.</span>
+    <span class="t-k">Long ago, people thought bumps on your head told your personality. That was wrong. But they did notice one true thing: different parts of the brain do different jobs.</span>
+  </p>
+
+  <div class="stage-card reveal">
+    <div style="padding:0.5rem 0.25rem 0.25rem;">
+      <h3 style="margin-bottom:0.5rem;">The Sensory Homunculus</h3>
+      <p style="color:var(--muted);font-size:0.9375rem;">
+        <span class="t-a">Tap a body part. See how much sensory cortex it claims. Parts packed with more touch receptors claim more cortex. This is why you read braille with your fingers, not your toes.</span>
+        <span class="t-k">Tap a body part. See how much of your brain listens to it. Big pieces mean the part feels a lot. That is why you can feel little things with your fingers, not your toes.</span>
+      </p>
+    </div>
+    <div class="homunculus-grid">
+      <!-- Front view body, a node person at adult proportions (about eight head heights), palms forward. Generated by kit/body.py -->
+      <div class="body-wrap"><svg id="bodyMap" viewBox="0 0 220 344" preserveAspectRatio="xMidYMid meet" role="group" aria-label="A man seen from the front in a slate shirt and light shorts. Tap or press a body part."><defs><filter id="bmOutline" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="grow"/><feFlood flood-color="var(--color-coral-text)"/><feComposite in2="grow" operator="in" result="edge"/><feMerge><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g stroke-linecap="round" stroke-linejoin="round"><g data-part="foot" class="bm-part" tabindex="0" role="button" aria-label="Foot"><path class="bm-skin" d="M88 312 C83 320 80 329 83 334 C88 339 102 339 106 335 C108 329 105 320 102 312 Z" fill="var(--color-light-orange)"/></g><g data-part="foot" class="bm-part" tabindex="0" role="button" aria-label="Foot"><path class="bm-skin" d="M 132 312 C 137 320 140 329 137 334 C 132 339 118 339 114 335 C 112 329 115 320 118 312 Z" fill="var(--color-light-orange)"/></g><g data-part="leg" class="bm-part" tabindex="0" role="button" aria-label="Leg"><path class="bm-skin" d="M77 192 C78 214 82 232 84 252 C86 276 88 300 88.5 322 L101.5 322 C101 300 102 276 102 254 C104 232 107 214 108 194 Z" fill="var(--color-light-orange)"/></g><g data-part="leg" class="bm-part" tabindex="0" role="button" aria-label="Leg"><path class="bm-skin" d="M 143 192 C 142 214 138 232 136 252 C 134 276 132 300 131.5 322 L 118.5 322 C 119 300 118 276 118 254 C 116 232 113 214 112 194 Z" fill="var(--color-light-orange)"/></g><g data-part="hand" class="bm-part" tabindex="0" role="button" aria-label="Hand"><g class="bm-skin" fill="var(--color-light-orange)" stroke="var(--color-mid-orange-2)" stroke-width="4.00" transform="translate(55 172) scale(0.25 -0.25) translate(-66 -200)"><path d="M40 200 C38 188 32 174 24 160 C12.7 149.2 8.5 123.9 3.5 111.9 A7.6 7.6 0 0 1 16.5 104.1 C21.6 116.1 30.8 118.0 40.0 130.0 C40 124 37 118 38 112 C34.4 89.0 36.3 64.1 36.4 44.3 A7.6 7.6 0 0 1 51.6 43.7 C51.4 63.5 53.8 84.9 55.0 108.0 Q55.5 113.0 56 107 C54.6 80.9 56.4 54.4 56.2 32.1 A7.8 7.8 0 0 1 71.8 31.9 C71.9 54.3 74.0 79.9 73.0 106.0 Q73.5 112.0 74 107 C74.6 83.7 76.2 61.9 75.6 41.9 A7.4 7.4 0 0 1 90.4 42.1 C91.0 62.1 93.0 86.8 90.0 110.0 Q90.5 117.0 91 112 C94.2 96.1 96.0 83.4 95.4 69.4 A6.6 6.6 0 0 1 108.6 70.6 C109.2 84.5 110.6 104.3 105.0 120.0 C110 132 110 152 106 168 C102 182 96 192 92 200 Z"/><path d="M44 182 C38 166 40 146 50 134" stroke-width="0.8" opacity="0.6" fill="none"/><path d="M48 128 C64 132 84 128 100 124 M54 142 C70 146 86 142 100 136" stroke-width="0.8" opacity="0.5" fill="none"/></g></g><g data-part="hand" class="bm-part" tabindex="0" role="button" aria-label="Hand"><g class="bm-skin" fill="var(--color-light-orange)" stroke="var(--color-mid-orange-2)" stroke-width="4.00" transform="translate(165 172) scale(-0.25 -0.25) translate(-66 -200)"><path d="M40 200 C38 188 32 174 24 160 C12.7 149.2 8.5 123.9 3.5 111.9 A7.6 7.6 0 0 1 16.5 104.1 C21.6 116.1 30.8 118.0 40.0 130.0 C40 124 37 118 38 112 C34.4 89.0 36.3 64.1 36.4 44.3 A7.6 7.6 0 0 1 51.6 43.7 C51.4 63.5 53.8 84.9 55.0 108.0 Q55.5 113.0 56 107 C54.6 80.9 56.4 54.4 56.2 32.1 A7.8 7.8 0 0 1 71.8 31.9 C71.9 54.3 74.0 79.9 73.0 106.0 Q73.5 112.0 74 107 C74.6 83.7 76.2 61.9 75.6 41.9 A7.4 7.4 0 0 1 90.4 42.1 C91.0 62.1 93.0 86.8 90.0 110.0 Q90.5 117.0 91 112 C94.2 96.1 96.0 83.4 95.4 69.4 A6.6 6.6 0 0 1 108.6 70.6 C109.2 84.5 110.6 104.3 105.0 120.0 C110 132 110 152 106 168 C102 182 96 192 92 200 Z"/><path d="M44 182 C38 166 40 146 50 134" stroke-width="0.8" opacity="0.6" fill="none"/><path d="M48 128 C64 132 84 128 100 124 M54 142 C70 146 86 142 100 136" stroke-width="0.8" opacity="0.5" fill="none"/></g></g><g data-part="arm" class="bm-part" tabindex="0" role="button" aria-label="Arm"><path class="bm-skin" d="M56 104 C53 124 50 152 47.6 182 L62.4 182 C63 152 66 126 70 106 Z" fill="var(--color-light-orange)"/></g><g data-part="arm" class="bm-part" tabindex="0" role="button" aria-label="Arm"><path class="bm-skin" d="M 164 104 C 167 124 170 152 172.4 182 L 157.6 182 C 157 152 154 126 150 106 Z" fill="var(--color-light-orange)"/></g><g data-part="face" class="bm-part" tabindex="0" role="button" aria-label="Face"><path class="bm-skin" d="M102 48 C103 54 102 60 100 66 L120 66 C118 60 117 54 118 48 Z" fill="var(--color-light-orange)"/><g transform="translate(110 32) scale(0.56) translate(-100 -100)"><circle class="bm-skin" cx="100" cy="100" r="34" fill="var(--color-light-orange)"/><path d="M66 106 C60 72 80 56 102 56 C124 56 140 70 135 104 C132 90 126 80 116 76 C110 82 98 86 86 86 C78 88 72 94 70 106 Z" fill="var(--color-deep-orange)"/><path d="M66 100 C66 108 67 114 69 118 L72 117 C71 112 70 106 70 100 Z" fill="var(--color-deep-orange)"/><path d="M134 100 C134 108 133 114 131 118 L128 117 C129 112 130 106 130 100 Z" fill="var(--color-deep-orange)"/><circle cx="80" cy="112" r="6" fill="var(--color-coral-soft)" opacity="0.6"/><circle cx="120" cy="112" r="6" fill="var(--color-coral-soft)" opacity="0.6"/><circle cx="88" cy="102" r="3.6" fill="var(--color-ink-soft)"/><circle cx="112" cy="102" r="3.6" fill="var(--color-ink-soft)"/></g></g><g data-part="torso" class="bm-part" tabindex="0" role="button" aria-label="Torso, abdomen, upper legs"><path class="bm-cloth" d="M76 146 C98 143 122 143 144 146 C146 162 146 180 145 200 C135 203 122 203 112 200 C112 192 111 186 110 184 C109 186 108 192 108 200 C98 203 85 203 75 200 C74 180 74 162 76 146 Z" fill="var(--color-slate-soft)"/><path class="bm-cloth" d="M100 62 C92 64 82 66 74 70 C62 74 56 84 54 98 L52 110 C58 113 66 113 71 110 L73 100 C74 116 74 132 75 150 C88 154 100 155 110 155 C120 155 132 154 145 150 C146 132 146 116 147 100 L149 110 C154 113 162 113 168 110 L166 98 C164 84 158 74 146 70 C138 66 128 64 120 62 C116 68 104 68 100 62 Z" fill="var(--color-slate)"/><path d="M98 61 C101 70 106 74 110 74 C114 74 119 70 122 61 C117 66 103 66 98 61 Z" fill="var(--color-pale-blue)"/></g><g data-part="lips" class="bm-part" tabindex="0" role="button" aria-label="Lips"><path d="M105.4 41.0 C108 44.4 112 44.4 114.6 41.0 C112 42.8 108 42.8 105.4 41.0 Z" fill="var(--color-ink-soft)"/></g></g></svg><p class="body-hint">Tap or press a body part</p></div>
+      <div>
+        <h4 id="partName" style="font-size:1.5rem;margin-bottom:0.625rem;">The Body</h4>
+        <p id="partInfo" style="color:var(--muted);font-size:0.90625rem;"><span class="t-a">Each body part takes up a slice of the sensory cortex. Parts packed with more touch receptors, like fingertips and lips, claim bigger slices.</span><span class="t-k">Each part of your body gets its own piece of your brain&rsquo;s touch map. Fingertips and lips have lots of touch sensors, so they get the biggest pieces.</span></p>
+        <div class="part-real-estate">
+          <div class="label">Brain real estate</div>
+          <div class="bar-track"><div id="partBar" class="bar-fill"></div></div>
+          <div id="partRank" style="font-size:0.75rem;margin-top:0.375rem;color:var(--muted);font-family:'Atkinson Hyperlegible Next',sans-serif;letter-spacing:0.03125rem;">Average</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLACE CELLS -->
+<section class="page" id="place">
+  <div class="kicker">Trick 2a &middot; The hippocampus</div>
+  <h2 class="title">Place Cells Fire in One Spot of a Room.</h2>
+  <p class="intro">
+    <span class="t-a">Let a rat forage for chocolate in an open arena, like an Easter egg hunt where the human is the bunny and the rat is the seeker. Now record electrical activity from its hippocampus, a part of the brain needed to make new memories.</span>
+    <span class="t-k">Let a rat hunt for chocolate in a box and listen to its brain. Listen to a part called the hippocampus, which helps make new memories.</span>
+  </p>
+  <div class="pull-quote">Mnemonic: if there were a hippo on campus, you would form a new memory. Hippocampus. New memories.</div>
+  <p class="intro">
+    <span class="t-a">Certain neurons light up only when the rat is in one specific spot in the arena. Whether the rat is eating, grooming, or sitting still, as long as it is in that spot, those cells fire.</span>
+    <span class="t-k">Some brain cells light up only when the rat stands in one specific spot. Move away, they stop. Come back, they light up again.</span>
+  </p>
+  <div class="pull-quote">A natural first worry: maybe the signal is an artefact, noise from the equipment.</div>
+  <p class="intro tight">
+    <span class="t-a">The signal holds up. The same cells fire in the same spot the next day. And the next. And in lab after lab. These are place cells. The spot where each one fires is its place field. Place cells keep working in darkness, and rats blind from birth have them too.</span>
+    <span class="t-k">Try again the next day. Same cells, same spot. The signal is real. They are called place cells. They work even in the dark. Rats born blind have them too.</span>
+  </p>
+
+  <div class="stage-card reveal nav-stage">
+    <div class="nav-stage__head">
+      <h3>Watch One Place Cell Build Its Map</h3>
+      <p>
+        <span class="t-a">A rat forages for chocolate in a closed arena while a recording follows one place cell. Each patch of floor the rat crosses takes the color of how often that cell&rsquo;s voltage spiked there. Switch cells to see that each one has its own spot.</span>
+        <span class="t-k">A rat looks for chocolate in a box. Each patch of floor it walks on turns the color of how much one brain cell fired there. Try another cell: each one has its own favorite spot.</span>
+      </p>
+    </div>
+    <div class="stage-svg-wrap">
+      <svg id="placeSvg" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="placeTitle placeDesc">
+        <title id="placeTitle">A heat map of one place cell builds up as a rat explores a closed arena</title>
+        <desc id="placeDesc">A closed square arena seen from above. A dark rat runs a grey path. Floor it has crossed fills in from pale (the cell rarely fires) to deep red (it fires often). The red builds in one spot, which a dashed coral circle then marks.</desc>
+      </svg>
+    </div>
+    <ul class="art-key" id="placeKey" hidden>
+      <li><span class="key-line" style="--line:var(--color-logo-silver)"></span>Grey line: the path the rat ran</li>
+      <li><span class="key-dot key-dot--square" style="--dot:var(--color-floor-cream)"></span>Plain floor: not visited yet</li>
+      <li><span class="key-bar" aria-hidden="true"></span><span>Heat map: how often this cell&rsquo;s voltage spikes there <span class="key-ends">(left: rarely, right: often)</span></span></li>
+      <li><span class="key-ring" style="--line:var(--color-logo-coral)"></span>Dashed coral circle: the one spot where it fires</li>
+    </ul>
+    <div class="stage-controls">
+      <button class="btn btn-primary btn-sm" id="placeStart">Start foraging</button>
+      <button class="btn btn-outline-primary btn-sm" id="placeReset">Start over</button>
+      <label for="placeSpeed">Speed</label>
+      <input type="range" id="placeSpeed" min="1" max="5" value="3" step="1">
+      <div class="seg" role="group" aria-label="Which place cell to record">
+        <button class="seg__btn" data-cell="0" aria-pressed="true">Cell A</button>
+        <button class="seg__btn" data-cell="1" aria-pressed="false">Cell B</button>
+        <button class="seg__btn" data-cell="2" aria-pressed="false">Cell C</button>
+      </div>
+    </div>
+    <p class="nav-readout" id="placeReadout" aria-live="polite">Press Start foraging. The map fills in only where the rat has been.</p>
+  </div>
+</section>
+
+<!-- GRID CELLS -->
+<section class="page" id="grid">
+  <div class="kicker">Trick 2b &middot; The medial entorhinal cortex</div>
+  <h2 class="title">One Grid Cell Fires at the Corners of Triangles.</h2>
+  <p class="intro">
+    <span class="t-a">One step upstream sits the medial entorhinal cortex, which sends signals into the hippocampus. Record there during the same chocolate hunt and a different kind of cell appears: it fires in many spots, not just one. Map the firing locations and the spots seem to sit at the corners of triangles.</span>
+    <span class="t-k">Now listen to a different part of the brain during the same chocolate hunt. Those cells light up in many places, not just one. The pattern looks like triangles.</span>
+  </p>
+  <div class="pull-quote">One brain cell can fire in a regular, repeating pattern.</div>
+  <p class="intro tight">
+    <span class="t-a">In a larger arena, the firing spots line up into a regular grid of triangles that tiles space in a hexagonal pattern (Nature, 2005). Each grid cell works like a ruler laid across the floor. Cells with different spacings, read together, pin down where you are.</span>
+    <span class="t-k">In a bigger box, the spots make a neat honeycomb pattern. Many of these cells, each with a different spacing, work together like rulers to tell you where you are.</span>
+  </p>
+
+  <div class="stage-card reveal nav-stage">
+    <div class="nav-stage__head">
+      <h3>Watch One Grid Cell Build Its Map</h3>
+      <p>
+        <span class="t-a">The same kind of arena, recorded in the entorhinal cortex, which feeds the hippocampus. This grid cell fires in broad patches at many evenly spaced spots. Drag the rat, or press Auto walk, and the patches appear wherever it goes. Then show the triangles.</span>
+        <span class="t-k">Drag the rat around the box, or press Auto walk. This cell lights up in lots of spots. Press Show the triangles to see the pattern they make.</span>
+      </p>
+    </div>
+    <div class="stage-svg-wrap">
+      <svg id="gridSvg" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid meet" style="touch-action:none;" role="img" aria-labelledby="gridTitle gridDesc">
+        <title id="gridTitle">A heat map of one grid cell builds up as a rat explores, with hot patches at the corners of triangles</title>
+        <desc id="gridDesc">A closed square arena seen from above. Floor the rat has crossed fills in from pale to deep red. Hot patches appear at many evenly spaced spots, and dashed coral lines join them into triangles.</desc>
+      </svg>
+    </div>
+    <ul class="art-key" id="gridKey" hidden>
+      <li><span class="key-line" style="--line:var(--color-logo-silver)"></span>Grey line: the path the rat ran</li>
+      <li><span class="key-dot key-dot--square" style="--dot:var(--color-floor-cream)"></span>Plain floor: not visited yet</li>
+      <li><span class="key-bar" aria-hidden="true"></span><span>Heat map: how often this cell&rsquo;s voltage spikes there <span class="key-ends">(left: rarely, right: often)</span></span></li>
+      <li><span class="key-line key-line--dash" style="--line:var(--color-logo-coral)"></span>Dashed coral lines: the triangle pattern its hot spots follow (predicted where the rat has not been)</li>
+    </ul>
+    <div class="stage-controls">
+      <button class="btn btn-primary btn-sm" id="gridStart">Auto walk</button>
+      <button class="btn btn-outline-primary btn-sm" id="gridReset">Start over</button>
+      <button class="btn btn-outline-primary btn-sm" id="gridTri" aria-pressed="false">Show the triangles</button>
+      <label for="gridScale">Spacing</label>
+      <input type="range" id="gridScale" min="70" max="130" value="100" step="5">
+    </div>
+    <p class="nav-readout" id="gridReadout" aria-live="polite">Drag the rat or press Auto walk.</p>
+    <p class="nav-note"><span class="t-a">A real animal has many grid cells. Cells come in groups that share a spacing, and the spacing grows in steps along the entorhinal cortex, so together they work like rulers of several sizes. Most of this evidence comes from rodents.</span><span class="t-k">A real animal has many of these cells, with patterns of different sizes. Together they work like rulers of several sizes.</span></p>
+  </div>
+</section>
+
+<!-- DIRECTION AND SPEED -->
+<section class="page" id="direction">
+  <div class="kicker">Two more crew members</div>
+  <h2 class="title">Other Cells Track Which Way You Face and How Fast You Move.</h2>
+  <p class="intro tight">
+    <span class="t-a">Place and grid cells tell you where you are. To find your way, you also need to know which way you face and how fast you move, and the brain has cells for both.</span>
+    <span class="t-k">Knowing where you are is only half the trick. You also need to know which way you are facing and how fast you are moving. Your brain has special cells for each.</span>
+  </p>
+
+  <div class="two-col two-col--even">
+    <div class="stage-card reveal nav-stage">
+      <div class="nav-stage__head">
+        <h3>Head Direction Cells</h3>
+        <p>
+          <span class="t-a">A compass tied to the room rather than to magnetic north (first found in rats). This cell fires when she faces the window, the room&rsquo;s main landmark. Drag the slate arrow to turn her (or use the arrow keys), or press Turn a full circle.</span>
+          <span class="t-k">A compass in your head that points by the room. This cell fires when she faces the window. Drag the arrow to turn her around.</span>
+        </p>
+      </div>
+      <div class="stage-svg-wrap">
+        <svg id="hdSvg" viewBox="0 0 340 340" preserveAspectRatio="xMidYMid meet" style="touch-action:none;" role="img" aria-labelledby="hdTitle hdDesc" tabindex="0">
+          <title id="hdTitle">A woman turns in a room while a ring heat map shows which way one head direction cell fires</title>
+          <desc id="hdDesc">A closed room seen from above, with a window in the top wall. A woman stands in the middle; a slate arrow shows the way she faces. A ring around her fills in, for each direction she has faced, with how often the cell spikes. It is hot toward the window and pale elsewhere. Use the left and right arrow keys to turn her.</desc>
+        </svg>
+      </div>
+      <ul class="art-key art-key--flow">
+        <li><span class="key-dot" style="--dot:var(--color-logo-gold)"></span>Gold hair and coral shoulders: her, seen from above</li>
+        <li><span class="key-arrow" style="--line:var(--color-slate)"></span>Slate arrow: the way she faces</li>
+        <li><span class="key-dot" style="--dot:var(--color-pale-blue-3)"></span>Pale blue: the window, the room&rsquo;s landmark</li>
+        <li><span class="key-bar" aria-hidden="true"></span><span>Heat ring: how often this cell spikes facing each way <span class="key-ends">(left: rarely, right: often)</span></span></li>
+        <li><span class="key-wedge" style="--line:var(--color-logo-coral)"></span>Dashed coral wedge: the directions where it fires</li>
+      </ul>
+      <div class="stage-controls">
+        <button class="btn btn-primary btn-sm" id="hdTurn">Turn a full circle</button>
+        <button class="btn btn-outline-primary btn-sm" id="hdReset">Start over</button>
+      </div>
+      <p class="nav-readout" id="hdReadout" aria-live="polite">Facing the window. This cell fires near its peak.</p>
+    </div>
+
+    <div class="stage-card reveal nav-stage">
+      <div class="nav-stage__head">
+        <h3>Speed Cells</h3>
+        <p>
+          <span class="t-a">These cells fire more often the faster the animal runs, along any path. Set the rat&rsquo;s speed and watch one speed cell&rsquo;s voltage.</span>
+          <span class="t-k">These cells fire more when you go faster. Slide to make the rat walk or run, and watch the cell.</span>
+        </p>
+      </div>
+      <div class="stage-svg-wrap">
+        <svg id="speedSvg" viewBox="0 0 340 260" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="speedTitle speedDesc">
+          <title id="speedTitle">A rat runs along a track while one speed cell spikes more often the faster it runs</title>
+          <desc id="speedDesc">A straight track seen from above with a dark rat running along it. Below, a recording of one speed cell's voltage scrolls past; each spike is a sharp tick, and the spikes come closer together as the rat runs faster.</desc>
+        </svg>
+      </div>
+      <ul class="art-key art-key--flow">
+        <li><span class="key-line" style="--line:var(--color-gold-trace)"></span>Gold line: one speed cell&rsquo;s voltage, recorded by a wire next to the cell</li>
+        <li><span class="key-spike" aria-hidden="true"></span>Each sharp dip and rise is one spike (widened to be seen)</li>
+      </ul>
+      <div class="stage-controls">
+        <label for="speedSlider">Running speed</label>
+        <input type="range" id="speedSlider" min="0" max="50" value="15" step="1">
+        <span class="readout" id="speedValue">15 cm a second</span>
+      </div>
+      <p class="nav-readout" id="speedReadout" aria-live="polite">Walking about 15 cm a second. This cell fires about 10 spikes a second.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="page" id="summary">
+  <div class="kicker">Putting it together</div>
+  <h2 class="title">Four Kinds of Cells Keep Your Inner Map Working Together.</h2>
+  <p class="intro">
+    <span class="t-a">Place cells say where you are. Grid cells tile the space around you. Head direction cells say which way you point. Speed cells track how fast you move. These four are examples of spatially encoding cells, neurons whose firing tracks where you are and how you move, and they are not the whole list. Researchers keep finding new types, and the full set is still being mapped. Working together, these cells form a navigation system you carry everywhere.</span>
+    <span class="t-k">Place cells: where you are. Grid cells: the map around you. Direction cells: which way you face. Speed cells: how fast you move. They are a few of your brain&rsquo;s spatially encoding cells, and scientists are still finding new kinds. They all run at once, and you take them everywhere.</span>
+  </p>
+  <p class="intro tight">
+    <span class="t-a">On the walk from a parking spot to a door you have never visited, all these cells fire at once, and your brain draws the map as you go.</span>
+    <span class="t-k">When you walk somewhere new, all these cells work at once. Your brain draws the map as you go.</span>
+  </p>
+
+  <div class="grid grid-2">
+    <div class="card green-card reveal">
+      <div class="cell-badge">Where</div>
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><ellipse cx="24" cy="41" rx="11" ry="3.5" fill="var(--color-silver-line)"/><g transform="translate(24,20) scale(1.45)"><path d="M0 -12 c-5 0 -8.5 3.6 -8.5 8.2 c0 6.4 8.5 14 8.5 14 s8.5 -7.6 8.5 -14 c0 -4.6 -3.5 -8.2 -8.5 -8.2 z" fill="var(--color-logo-coral)"/><circle cx="0" cy="-4" r="3" fill="var(--color-white)"/></g></svg></span><h4>Place Cells</h4>
+      <p><span class="t-a">Hippocampus. Fire in single locations.</span><span class="t-k">They light up in one special spot.</span></p>
+    </div>
+    <div class="card green-card reveal">
+      <div class="cell-badge">Map</div>
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M8 11 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="var(--color-logo-gold)"/><path d="M19 11 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="var(--color-gold-soft)"/><path d="M30 11 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="var(--color-logo-gold)"/><path d="M13.5 21 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="var(--color-gold-soft)"/><path d="M24.5 21 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="var(--color-logo-coral)"/><path d="M35.5 21 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="var(--color-gold-soft)"/><path d="M8 31 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="var(--color-logo-gold)"/><path d="M19 31 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="var(--color-gold-soft)"/><path d="M30 31 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="var(--color-logo-gold)"/></svg></span><h4>Grid Cells</h4>
+      <p><span class="t-a">Medial entorhinal cortex. Fire in hexagonal patterns.</span><span class="t-k">They light up in a honeycomb pattern.</span></p>
+    </div>
+    <div class="card green-card reveal">
+      <div class="cell-badge">Which way</div>
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="18" fill="var(--color-silver-line)"/><path d="M24 9 l5.5 15 h-11 z" fill="var(--color-logo-coral)"/><path d="M24 39 l5.5 -15 h-11 z" fill="var(--color-logo-silver)"/><circle cx="24" cy="24" r="2.6" fill="var(--color-white)"/></svg></span><h4>Head Direction Cells</h4>
+      <p><span class="t-a">Fire based on which direction your head points.</span><span class="t-k">They light up when your head points one way, like a compass.</span></p>
+    </div>
+    <div class="card green-card reveal">
+      <div class="cell-badge">How fast</div>
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M8 33 a16 16 0 0 1 32 0" fill="none" stroke="var(--color-silver-line)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 33 a16 16 0 0 1 9 -14.4" fill="none" stroke="var(--color-logo-gold)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 33 l9 -10" fill="none" stroke="var(--color-logo-coral)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="33" r="3.6" fill="var(--color-logo-coral)"/></svg></span><h4>Speed Cells</h4>
+      <p><span class="t-a">Fire faster as you move faster.</span><span class="t-k">They fire faster when you move faster, like a speedometer.</span></p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>May you be well in all the places you will go.</strong>
+    Adapted from a 2020 piece originally written for general readers, with new interactive elements added for fun.
+  </div>
+</section>
+
+<section class="bc-share" id="share" aria-labelledby="share-title">
+<div class="bc-share-in">
+  <div class="kicker">Share it</div>
+  <h2 id="share-title">Take One Idea with You.</h2>
+  <p class="share-lede"><span class="t-a">Each short video shows one idea. Watch it here, then pass it to someone who would enjoy it.</span><span class="t-k">Each little movie shows one idea. Send one to a friend.</span></p>
+  <ul class="share-grid"><li class="share-item" id="inner-space-place-cells-fire-in-one-spot"><button type="button" class="share-watch" data-media="videos/inner-space-place-cells-fire-in-one-spot.mp4" data-media-kind="video" data-media-title="One Brain Cell Fires When You Stand in One Spot" data-media-poster="videos/inner-space-place-cells-fire-in-one-spot-thumb.jpg"><img class="thumb-art" src="videos/inner-space-place-cells-fire-in-one-spot-thumb.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span><span class="sr-only">Watch: One brain cell fires when you stand in one spot</span></button><span class="share-kind">Short video</span><h3>One Brain Cell Fires When You Stand in One Spot</h3><div class="share-actions"><button type="button" class="share-btn solid" data-watch>Watch<span class="sr-only">: One brain cell fires when you stand in one spot</span></button><button type="button" class="share-btn ghost" data-share-url="watch/inner-space-place-cells-fire-in-one-spot.html" data-share-title="One Brain Cell Fires When You Stand in One Spot" data-share-kind="video">Share<span class="sr-only"> video: One brain cell fires when you stand in one spot</span></button></div></li><li class="share-item" id="inner-space-grid-cells-tile-space-in-triangles"><button type="button" class="share-watch" data-media="videos/inner-space-grid-cells-tile-space-in-triangles.mp4" data-media-kind="video" data-media-title="Grid Cells Lay a Pattern of Triangles Over a Room" data-media-poster="videos/inner-space-grid-cells-tile-space-in-triangles-thumb.jpg"><img class="thumb-art" src="videos/inner-space-grid-cells-tile-space-in-triangles-thumb.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span><span class="sr-only">Watch: Grid cells lay a pattern of triangles over a room</span></button><span class="share-kind">Short video</span><h3>Grid Cells Lay a Pattern of Triangles Over a Room</h3><div class="share-actions"><button type="button" class="share-btn solid" data-watch>Watch<span class="sr-only">: Grid cells lay a pattern of triangles over a room</span></button><button type="button" class="share-btn ghost" data-share-url="watch/inner-space-grid-cells-tile-space-in-triangles.html" data-share-title="Grid Cells Lay a Pattern of Triangles Over a Room" data-share-kind="video">Share<span class="sr-only"> video: Grid cells lay a pattern of triangles over a room</span></button></div></li><li class="share-item" id="inner-space-head-direction-cells-work-like-a-compass"><button type="button" class="share-watch" data-media="videos/inner-space-head-direction-cells-work-like-a-compass.mp4" data-media-kind="video" data-media-title="Some Brain Cells Fire Only When You Face One Way" data-media-poster="videos/inner-space-head-direction-cells-work-like-a-compass-thumb.jpg"><img class="thumb-art" src="videos/inner-space-head-direction-cells-work-like-a-compass-thumb.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span><span class="sr-only">Watch: Some brain cells fire only when you face one way</span></button><span class="share-kind">Short video</span><h3>Some Brain Cells Fire Only When You Face One Way</h3><div class="share-actions"><button type="button" class="share-btn solid" data-watch>Watch<span class="sr-only">: Some brain cells fire only when you face one way</span></button><button type="button" class="share-btn ghost" data-share-url="watch/inner-space-head-direction-cells-work-like-a-compass.html" data-share-title="Some Brain Cells Fire Only When You Face One Way" data-share-kind="video">Share<span class="sr-only"> video: Some brain cells fire only when you face one way</span></button></div></li><li class="share-item" id="inner-space-landmarks-correct-the-drift-in-your-inner-map"><button type="button" class="share-watch" data-media="videos/inner-space-landmarks-correct-the-drift-in-your-inner-map.mp4" data-media-kind="video" data-media-title="A Landmark Resets Your Inner Map When It Drifts in the Dark" data-media-poster="videos/inner-space-landmarks-correct-the-drift-in-your-inner-map-thumb.jpg"><img class="thumb-art" src="videos/inner-space-landmarks-correct-the-drift-in-your-inner-map-thumb.jpg" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#9654;</span><span class="sr-only">Watch: A landmark resets your inner map when it drifts in the dark</span></button><span class="share-kind">Short video</span><h3>A Landmark Resets Your Inner Map When It Drifts in the Dark</h3><div class="share-actions"><button type="button" class="share-btn solid" data-watch>Watch<span class="sr-only">: A landmark resets your inner map when it drifts in the dark</span></button><button type="button" class="share-btn ghost" data-share-url="watch/inner-space-landmarks-correct-the-drift-in-your-inner-map.html" data-share-title="A Landmark Resets Your Inner Map When It Drifts in the Dark" data-share-kind="video">Share<span class="sr-only"> video: A landmark resets your inner map when it drifts in the dark</span></button></div></li><li class="share-item"><button type="button" class="share-watch" data-media="bc-inner-space-card.png" data-media-kind="image" data-media-title="A Brief History of Inner Space on One Card" data-media-poster="bc-inner-space-card.png"><img class="thumb-card" src="bc-inner-space-card.png" alt="" loading="lazy"><span class="play-badge" aria-hidden="true">&#8599;</span><span class="sr-only">View: A Brief History of Inner Space on one card</span></button><span class="share-kind">Summary card</span><h3>A Brief History of Inner Space on One Card</h3><div class="share-actions"><button type="button" class="share-btn solid" data-watch>View<span class="sr-only">: A Brief History of Inner Space on one card</span></button><a class="share-btn ghost" href="bc-inner-space-card.png" download>Download<span class="sr-only"> image: A Brief History of Inner Space on one card</span></a><button type="button" class="share-btn ghost" data-share-url="A_Brief_History_of_Inner_Space.html" data-share-title="A Brief History of Inner Space on One Card" data-share-kind="image">Share<span class="sr-only"> image: A Brief History of Inner Space on one card</span></button></div></li></ul>
+</div>
+<dialog class="share-dialog" id="share-dialog" aria-labelledby="share-dialog-title">
+  <button type="button" class="share-close" aria-label="Close">&times;</button>
+  <h2 id="share-dialog-title">Share</h2>
+  <p id="share-dialog-desc"></p>
+  <ul>
+    <li class="wide" hidden data-native><button type="button" data-act="native">Share from this device</button></li>
+    <li><a data-net="linkedin" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+    <li><a data-net="facebook" target="_blank" rel="noopener">Facebook<span class="sr-only"> (opens in a new tab)</span></a></li>
+    <li><a data-net="x" target="_blank" rel="noopener">X<span class="sr-only"> (opens in a new tab)</span></a></li>
+    <li><a data-net="bluesky" target="_blank" rel="noopener">Bluesky<span class="sr-only"> (opens in a new tab)</span></a></li>
+    <li><a data-net="email">Email</a></li>
+    <li><button type="button" data-act="copy">Copy link</button></li>
+  </ul>
+  <p class="share-status" role="status" aria-live="polite"></p>
+  <p class="share-tip">Every link opens the video right here, in the exhibit.</p>
+</dialog>
+<dialog class="media-dialog" id="media-dialog" aria-labelledby="media-dialog-title">
+  <button type="button" class="share-close" aria-label="Close">&times;</button>
+  <h2 id="media-dialog-title"></h2>
+  <div class="media-frame"></div>
+  <p class="media-note"></p>
+</dialog>
+</section>
+</main>
+<!-- ===== Site footer, with the exhibit list on top (styles: assets/bc-bootstrap.css, section 7) ===== -->
+<!-- @after -->
+<script src="../assets/exhibit.js"></script>
+<!-- Watch and share: assets/share.js (player, share dialog, links that open a video on arrival) -->
+<script src="../assets/share.js"></script>
+<script src="../assets/bc-parts.js"></script>
+<script src="inner_space.js"></script>

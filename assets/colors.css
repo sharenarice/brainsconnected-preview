@@ -1,0 +1,103 @@
+/* BrainsConnected colors.
+   Every color on the site is named here once.
+   Other files use var(--color-...) and never a raw hex or rgb value.
+   Channel variables exist so Bootstrap can build translucent colors. */
+:root {
+  --color-page-tan: #F5EDE1; /* Warm tan page background */
+  --color-band-tan: #EDE1D0; /* Deeper tan for alternate bands and dividers */
+  --color-white: #FFFFFF; /* White cards, menus, and icon ink on dark fills */
+  --color-logo-coral: #C1694F; /* Logo coral, the left node and the word Brains in large type */
+  --color-coral-soft: #DDA391; /* Soft coral tint for borders, never small text */
+  --color-logo-gold: #C9A84C; /* Logo gold, the top node and the word Connected */
+  --color-gold-soft: #E3CD8E; /* Soft gold tint, never small text */
+  --color-logo-silver: #8B9199; /* Logo silver, the small node and slider tracks */
+  --color-silver-line: #C7CBCF; /* Silver hairlines and the logo wave */
+  --color-ink: #2B2620; /* Main text, warm near-black */
+  --color-ink-soft: #5A5348; /* Secondary text */
+  --color-coral-text: #9A4D36; /* Coral used for words and links */
+  --color-gold-text: #776124; /* Gold used for words, kickers, and focus rings */
+  --color-silver-text: #5F646C; /* Grey words */
+  --color-slate-text: #44608C; /* Blue words */
+  --color-coral-punch: #E0603F; /* Bright coral fills and icon tiles */
+  --color-coral-punch-text: #B8452A; /* Coral buttons and strong coral links */
+  --color-coral-punch-deep: #9E3A22; /* Coral buttons on hover */
+  --color-coral-pressed: #8A321D; /* Coral buttons while pressed */
+  --color-coral-hover: #7F3F2C; /* Links on hover */
+  --color-gold-punch: #F2B33D; /* Bright gold icon tiles */
+  --color-slate-punch: #3E6FC2; /* Bright slate icon tiles */
+  --color-slate: #4F6FA0; /* Slate drawings and nodes */
+  --color-slate-soft: #A9BAD6; /* Soft slate tint */
+  --color-border-tan: #E6D9C6; /* Light tan hairline borders */
+  --color-signal-red: #C0392B; /* Electrical signal red in the exhibits */
+  --color-gold-trace: #9C7C26; /* Recorded gold traces on the light background */
+  --color-animal-charcoal: #3D3D3D; /* Dark fur on the exhibit animals */
+  --color-charcoal: #2E2E2E; /* Near-black charcoal in drawings */
+  --color-floor-cream: #FBF6EE; /* Cream floor in the top-down drawings */
+  --color-heat-pale: #F1EBE2; /* Heat map, rarely fires */
+  --color-heat-gold: #EBCB86; /* Heat map, the gold middle stop */
+  --color-heat-coral: #D9805C; /* Heat map, the coral stop */
+  --color-heat-deep: #A8321F; /* Heat map, fires most often */
+  --color-bright-gold: #F0C318; /* Bright gold wave traces */
+  --color-gold-wash: #E0C886; /* Pale gold wash under a trace */
+  --color-deep-charcoal: #000000; /* Interface and drawing color */
+  --color-dark-blue: #112244; /* Interface and drawing color */
+  --color-deep-blue: #2F4F86; /* Interface and drawing color */
+  --color-deep-charcoal-2: #43474D; /* Interface and drawing color */
+  --color-deep-charcoal-3: #4A443B; /* Interface and drawing color */
+  --color-dark-amber: #5A4710; /* Interface and drawing color */
+  --color-deep-orange: #6B5A4E; /* Interface and drawing color */
+  --color-mid-slate-gray: #7C828A; /* Interface and drawing color */
+  --color-mid-slate-gray-2: #7E7E7E; /* Interface and drawing color */
+  --color-deep-red: #8D3A22; /* Interface and drawing color */
+  --color-deep-red-2: #8D4128; /* Interface and drawing color */
+  --color-mid-violet: #8F86A0; /* Interface and drawing color */
+  --color-light-blue: #9DB2D4; /* Interface and drawing color */
+  --color-mid-amber: #A88732; /* Interface and drawing color */
+  --color-mid-gray: #B0B0B0; /* Interface and drawing color */
+  --color-mid-orange: #B87333; /* Interface and drawing color */
+  --color-mid-amber-2: #B8862A; /* Interface and drawing color */
+  --color-mid-amber-3: #B9AE9E; /* Interface and drawing color */
+  --color-light-purple: #B9AFC2; /* Interface and drawing color */
+  --color-mid-orange-2: #C08E6C; /* Interface and drawing color */
+  --color-mid-red: #C4272B; /* Interface and drawing color */
+  --color-light-blue-2: #C6D3E8; /* Interface and drawing color */
+  --color-light-amber: #C7B9A4; /* Interface and drawing color */
+  --color-mid-red-2: #C98A7A; /* Interface and drawing color */
+  --color-mid-orange-3: #C9A884; /* Interface and drawing color */
+  --color-light-gray: #CCCCCC; /* Interface and drawing color */
+  --color-mid-red-3: #D2542F; /* Interface and drawing color */
+  --color-light-amber-2: #D9CBB6; /* Interface and drawing color */
+  --color-light-amber-3: #DCCDB8; /* Interface and drawing color */
+  --color-pale-blue: #DCE4F0; /* Interface and drawing color */
+  --color-pale-blue-2: #DCE6F6; /* Interface and drawing color */
+  --color-light-orange: #DDB08F; /* Interface and drawing color */
+  --color-light-orange-2: #DDB59C; /* Interface and drawing color */
+  --color-light-amber-4: #E0D2BE; /* Interface and drawing color */
+  --color-light-mist: #E1E3E6; /* Interface and drawing color */
+  --color-pale-blue-3: #E2EBF5; /* Interface and drawing color */
+  --color-pale-mist: #E4E6E9; /* Interface and drawing color */
+  --color-pale-orange: #E9DFD3; /* Interface and drawing color */
+  --color-pale-purple: #EAE3EE; /* Interface and drawing color */
+  --color-light-red: #EBB5A6; /* Interface and drawing color */
+  --color-pale-amber: #EFE6D8; /* Interface and drawing color */
+  --color-light-orange-3: #F0D6C2; /* Interface and drawing color */
+  --color-pale-orange-2: #F3DCD3; /* Interface and drawing color */
+  --color-pale-orange-3: #F3DED6; /* Interface and drawing color */
+  --color-pale-amber-2: #F4EBCF; /* Interface and drawing color */
+  --color-light-orange-4: #F6CDBE; /* Interface and drawing color */
+  --color-pale-amber-3: #F7F1E8; /* Interface and drawing color */
+  --color-pale-orange-4: #F7F3EE; /* Interface and drawing color */
+  --color-pale-orange-5: #F8DACE; /* Interface and drawing color */
+  --color-pale-orange-6: #F9EFEA; /* Interface and drawing color */
+  --color-pale-red: #FBDCD2; /* Interface and drawing color */
+  --color-pale-amber-4: #FBE7C2; /* Interface and drawing color */
+  --color-pale-orange-7: #FBEDE4; /* Interface and drawing color */
+  --color-pale-amber-5: #FBEFD2; /* Interface and drawing color */
+  --color-pale-orange-8: #FBF1E4; /* Interface and drawing color */
+  --color-pale-orange-9: #FBF3EC; /* Interface and drawing color */
+  --color-pale-amber-6: #FDEBC4; /* Interface and drawing color */
+  --color-pale-orange-10: #FDFAF6; /* Interface and drawing color */
+  --color-coral-text-channels: 154, 77, 54; /* coral text, split for Bootstrap */
+  --color-coral-hover-channels: 127, 63, 44; /* coral hover, split for Bootstrap */
+  --color-coral-punch-text-channels: 184, 69, 42; /* coral button, split for Bootstrap */
+}

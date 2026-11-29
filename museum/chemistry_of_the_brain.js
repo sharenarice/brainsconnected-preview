@@ -52,7 +52,7 @@
       if (d > 70 && d < 170) {
         const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
         p.setAttribute('d', wavePath(points[i].x, points[i].y, points[j].x, points[j].y, 1.5, d * 0.08));
-        p.setAttribute('stroke', '#C7CBCF'); p.setAttribute('stroke-width', '1.4'); p.setAttribute('stroke-linecap', 'round');
+        p.setAttribute('stroke', bcColor('--color-silver-line')); p.setAttribute('stroke-width', '1.4'); p.setAttribute('stroke-linecap', 'round');
         net.appendChild(p);
       }
     }
@@ -65,7 +65,7 @@
     c.setAttribute('cx', p.x);
     c.setAttribute('cy', p.y);
     c.setAttribute('r', 2);
-    c.setAttribute('fill', i % 7 === 0 ? '#9C7C26' : '#5A5348');
+    c.setAttribute('fill', i % 7 === 0 ? bcColor('--color-gold-trace') : bcColor('--color-ink-soft'));
     c.setAttribute('opacity', 0.6);
 
     const anim = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
@@ -129,8 +129,8 @@ const SYN = {
     spike: [0, 600], fuse: [600, 1000], drift: [1000, 1700], open: [1700, 1900],
     ions: [1900, 2900], voltage: [2000, 3600], end: 4200,
   },
-  ink: '#5A5348', gold: '#C9A84C', coralSoft: '#F3DCD3', coralText: '#9A4D36',
-  coral: '#C1694F', slate: '#4F6FA0', signal: '#C0392B',
+  ink: bcColor('--color-ink-soft'), gold: bcColor('--color-logo-gold'), coralSoft: bcColor('--color-pale-orange-2'), coralText: bcColor('--color-coral-text'),
+  coral: bcColor('--color-logo-coral'), slate: bcColor('--color-slate'), signal: bcColor('--color-signal-red'),
 };
 let synBlocked = false, synRun = null;
 
@@ -148,10 +148,10 @@ function synDrawMembrane() {
   const M = SYN.membrane;
   for (let x = M.x0; x <= M.x1; x += 14) {
     if (SYN.channelsX.some(c => Math.abs(x - c) < 40)) continue;   // leave room for channels
-    synEl('path', { d: `M${x-2} ${M.outer+6} L${x-2} ${M.outer+20} M${x+2} ${M.outer+6} L${x+2} ${M.outer+20}`, stroke: '#C7CBCF' }, g);
-    synEl('path', { d: `M${x-2} ${M.inner-6} L${x-2} ${M.inner-20} M${x+2} ${M.inner-6} L${x+2} ${M.inner-20}`, stroke: '#C7CBCF' }, g);
-    synEl('circle', { cx: x, cy: M.outer, r: 5, fill: '#FFFFFF' }, g);
-    synEl('circle', { cx: x, cy: M.inner, r: 5, fill: '#FFFFFF' }, g);
+    synEl('path', { d: `M${x-2} ${M.outer+6} L${x-2} ${M.outer+20} M${x+2} ${M.outer+6} L${x+2} ${M.outer+20}`, stroke: bcColor('--color-silver-line') }, g);
+    synEl('path', { d: `M${x-2} ${M.inner-6} L${x-2} ${M.inner-20} M${x+2} ${M.inner-6} L${x+2} ${M.inner-20}`, stroke: bcColor('--color-silver-line') }, g);
+    synEl('circle', { cx: x, cy: M.outer, r: 5, fill: bcColor('--color-white') }, g);
+    synEl('circle', { cx: x, cy: M.inner, r: 5, fill: bcColor('--color-white') }, g);
   }
 }
 
@@ -163,7 +163,7 @@ function synDrawChannels(open) {
   SYN.channelsX.forEach(cx => {
     [-1, 1].forEach(side => {   // left half (-1) and right half (+1), mirror images
       const o = cx + side * 42, n0 = cx + side * (P + 6), n1 = cx + side * (P + 16), i = cx + side * P;
-      synEl('path', { d: `M${o} ${top+8} Q${o} ${top} ${o - side*8} ${top} L${n1} ${top} C${n1} ${top+10} ${n0} ${top+10} ${n0} ${top} L${i} ${top} L${i} ${bot} L${o - side*8} ${bot} Q${o} ${bot} ${o} ${bot-8} Z`, fill: '#F3DCD3' }, g);
+      synEl('path', { d: `M${o} ${top+8} Q${o} ${top} ${o - side*8} ${top} L${n1} ${top} C${n1} ${top+10} ${n0} ${top+10} ${n0} ${top} L${i} ${top} L${i} ${bot} L${o - side*8} ${bot} Q${o} ${bot} ${o} ${bot-8} Z`, fill: bcColor('--color-pale-orange-2') }, g);
     });
     const gy = (top + bot) / 2;
     if (open) synEl('path', { d: `M${cx+P} ${gy-16} L${cx+P} ${gy+8}`, stroke: SYN.coralText, 'stroke-width': 4 }, g);
@@ -307,7 +307,7 @@ function drawVote() {
   st.allEvents.forEach(e => { const x = vx(e.t), ex = e.kind === 'excite';
     const tri = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
     tri.setAttribute('points', ex ? `${x-5},16 ${x+5},16 ${x},26` : `${x-5},268 ${x+5},268 ${x},258`);
-    tri.setAttribute('fill', ex ? '#C1694F' : '#4F6FA0'); tri.setAttribute('stroke', '#5A5348'); tri.setAttribute('stroke-width', '1'); ev.appendChild(tri); });
+    tri.setAttribute('fill', ex ? bcColor('--color-logo-coral') : bcColor('--color-slate')); tri.setAttribute('stroke', bcColor('--color-ink-soft')); tri.setAttribute('stroke-width', '1'); ev.appendChild(tri); });
 }
 function voteTick() {
   voteStep(voteState, MS_PER_TICK); drawVote();
@@ -339,7 +339,7 @@ function flashFiring(fx) {
   flash.setAttribute('y', 20);
   flash.setAttribute('width', 680);
   flash.setAttribute('height', 260);
-  flash.setAttribute('fill', '#9C7C26');
+  flash.setAttribute('fill', bcColor('--color-gold-trace'));
   flash.setAttribute('opacity', 0);
   flash.style.pointerEvents = 'none';
   svg.appendChild(flash);
@@ -355,7 +355,7 @@ function flashFiring(fx) {
   txt.setAttribute('font-family', 'Fraunces, serif');
   txt.setAttribute('font-style', 'italic');
   txt.setAttribute('font-size', '16');
-  txt.setAttribute('fill', '#9C7C26');
+  txt.setAttribute('fill', bcColor('--color-gold-trace'));
   txt.setAttribute('font-weight', '600');
   txt.textContent = 'FIRED!';
   svg.appendChild(txt);
@@ -377,7 +377,7 @@ const neurotransmitters = {
   glutamate: {
     name: 'Glutamate',
     vibe: 'the gas pedal of the brain',
-    accent: '#C1694F',
+    accent: bcColor('--color-logo-coral'),
     role: 'Main excitatory neurotransmitter',
     summary: 'Glutamate is the workhorse. Roughly 80 percent of every excitatory message in your brain is carried by this one molecule. Without it, no learning, no memory, no thought.',
     functions: [
@@ -392,7 +392,7 @@ const neurotransmitters = {
   gaba: {
     name: 'GABA',
     vibe: 'the brake pedal',
-    accent: '#4F6FA0',
+    accent: bcColor('--color-slate'),
     role: 'Main inhibitory neurotransmitter',
     summary: 'GABA stands for gamma-aminobutyric acid. About a third of your synapses use it, and it does one main thing: it tells the receiving neuron to calm down.',
     functions: [
@@ -407,7 +407,7 @@ const neurotransmitters = {
   glycine: {
     name: 'Glycine',
     vibe: 'the muscle calmer',
-    accent: '#4F6FA0',
+    accent: bcColor('--color-slate'),
     role: 'Inhibitory in the spinal cord and brainstem',
     summary: 'Glycine is the simplest amino acid in your body and also serves as a neurotransmitter. It is the main inhibitory signal below the brain, where GABA does less of the work.',
     functions: [
@@ -421,7 +421,7 @@ const neurotransmitters = {
   acetylcholine: {
     name: 'Acetylcholine',
     vibe: 'the focus dial',
-    accent: '#C1694F',
+    accent: bcColor('--color-logo-coral'),
     role: 'Muscle activation and cortical attention',
     summary: 'Acetylcholine has two distinct day jobs. At the neuromuscular junction, it tells your muscles to contract. In the brain, it sharpens attention and helps form memories.',
     functions: [
@@ -436,7 +436,7 @@ const neurotransmitters = {
   dopamine: {
     name: 'Dopamine',
     vibe: 'chase the thing',
-    accent: '#C1694F',
+    accent: bcColor('--color-logo-coral'),
     role: 'Reward learning, motivation, and movement',
     summary: 'Dopamine is the most misunderstood neurotransmitter in pop culture. It is not the "pleasure chemical." It is closer to the "this is worth pursuing" chemical, and it has a separate, equally important job in motor control.',
     functions: [
@@ -451,7 +451,7 @@ const neurotransmitters = {
   serotonin: {
     name: 'Serotonin',
     vibe: 'the steadier',
-    accent: '#5A5348',
+    accent: bcColor('--color-ink-soft'),
     role: 'Mood, sleep, appetite, body regulation',
     summary: 'Serotonin is involved in too many things to summarize neatly: mood, sleep cycles, appetite, body temperature, sexual behavior, gut motility, blood clotting. It is less a single signal and more a system-wide background tone.',
     functions: [
@@ -467,7 +467,7 @@ const neurotransmitters = {
   norepinephrine: {
     name: 'Norepinephrine',
     vibe: 'wake up, look up',
-    accent: '#9C7C26',
+    accent: bcColor('--color-gold-trace'),
     role: 'Alertness, attention, and stress response',
     summary: 'Norepinephrine, also called noradrenaline, is the brain\'s alarm system. When something matters, when something is new, when something has changed, this is the chemical that flags it.',
     functions: [
@@ -482,7 +482,7 @@ const neurotransmitters = {
   histamine: {
     name: 'Histamine',
     vibe: 'the day shift manager',
-    accent: '#2E2E2E',
+    accent: bcColor('--color-charcoal'),
     role: 'Wakefulness in the brain, inflammation in the body',
     summary: 'Yes, the same histamine that makes your nose run during allergy season is also a neurotransmitter in your brain, where it helps keep you awake.',
     functions: [
@@ -497,7 +497,7 @@ const neurotransmitters = {
   endorphins: {
     name: 'Endorphins',
     vibe: 'the body\'s morphine',
-    accent: '#9C7C26',
+    accent: bcColor('--color-gold-trace'),
     role: 'Pain reduction and pleasure',
     summary: 'Endorphins are your built-in painkillers. The name is short for "endogenous morphine," meaning morphine made inside the body. They bind to the same receptors that opioid drugs target.',
     functions: [
@@ -512,7 +512,7 @@ const neurotransmitters = {
   oxytocin: {
     name: 'Oxytocin',
     vibe: 'the social glue',
-    accent: '#C1694F',
+    accent: bcColor('--color-logo-coral'),
     role: 'Bonding, trust, and birth physiology',
     summary: 'Oxytocin gets called the "love hormone," but the real story is more specific: it strengthens bonds with people inside your social circle, sometimes at the cost of trust toward people outside it.',
     functions: [
@@ -527,7 +527,7 @@ const neurotransmitters = {
   substancep: {
     name: 'Substance P',
     vibe: 'that hurts',
-    accent: '#5A5348',
+    accent: bcColor('--color-ink-soft'),
     role: 'Pain signaling and inflammation',
     summary: 'Substance P (the P stands for "powder," because it was first isolated as a powder) is the brain and body\'s main carrier of slow, throbbing, burning pain signals. It also triggers inflammation in the tissue around an injury.',
     functions: [
@@ -542,7 +542,7 @@ const neurotransmitters = {
   orexin: {
     name: 'Orexin',
     vibe: 'awake and hungry',
-    accent: '#5A5348',
+    accent: bcColor('--color-ink-soft'),
     role: 'Wakefulness and arousal',
     summary: 'Orexin (also called hypocretin) is a relatively recent discovery from 1998. It functions as a switch between wakefulness and sleep, and also links wakefulness to hunger.',
     functions: [
@@ -557,7 +557,7 @@ const neurotransmitters = {
   anandamide: {
     name: 'Anandamide',
     vibe: 'the bliss molecule',
-    accent: '#9C7C26',
+    accent: bcColor('--color-gold-trace'),
     role: 'Endocannabinoid signaling',
     summary: 'Anandamide is named after the Sanskrit word for bliss, ananda. Your brain makes its own version of cannabis, on demand, and uses it to fine-tune almost everything: mood, appetite, memory, pain, motivation.',
     functions: [
@@ -573,7 +573,7 @@ const neurotransmitters = {
   adenosine: {
     name: 'Adenosine',
     vibe: 'the tired stuff',
-    accent: '#C1694F',
+    accent: bcColor('--color-logo-coral'),
     role: 'Sleep pressure and cellular signaling',
     summary: 'Adenosine is a byproduct of your brain cells using energy. Every time a neuron fires, it makes a little adenosine. The longer you stay awake, the more accumulates. By bedtime, the levels are high enough to make you sleepy. Sleep clears it out.',
     functions: [
@@ -588,7 +588,7 @@ const neurotransmitters = {
   nitricoxide: {
     name: 'Nitric oxide',
     vibe: 'the rule breaker',
-    accent: '#5A5348',
+    accent: bcColor('--color-ink-soft'),
     role: 'Diffusible gas messenger',
     summary: 'Nitric oxide breaks every rule in the neurotransmitter handbook. It is a gas. It is not packaged in vesicles. It does not need a receptor on the cell surface, because it diffuses straight through the cell membrane.',
     functions: [

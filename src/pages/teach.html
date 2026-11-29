@@ -1,0 +1,401 @@
+<!-- @meta
+id: teach
+bodyClass: 
+headerExtra: 
+footerClass: site-footer
+footerNavClass: footer-nav
+-->
+<!-- @head -->
+<!--
+  BrainsConnected: Teach
+  What it is: Neurotech lesson plans for K to 12 classrooms, and how to use the museum in class.
+
+  Layout (top to bottom):
+    1. Header (same as every page)
+    2. Intro
+    3. Lesson plans
+    4. #museum-in-class: using the exhibits in class
+    5. Footer (same as every page)
+
+  Files this page uses: assets/fonts.css (fonts), assets/bootstrap/ (Bootstrap 5.3: the menu, grid, buttons, cards, tabs, and pop up window), assets/bc-bootstrap.css (the brand theme for Bootstrap, with the shared header and footer styles),
+  assets/site.css (page parts), assets/site.js (opens a pop up window from the address).
+  Header and footer are copied on every page (Bootstrap navbar and footer): change the menu on all pages together (see README-for-Jim.txt).
+-->
+<title>Neurotech Lesson Plans for K-12 | BrainsConnected</title>
+<meta name="description" content="Four classroom-ready lesson plans that teach the nervous system through hands-on experiments, plus a neurotech hook. Most need nothing but paperclips and a ruler.">
+
+<meta property="og:title" content="Neurotech Lesson Plans for K-12 | BrainsConnected">
+<meta property="og:description" content="Four classroom-ready lessons on the nervous system with a neurotech hook. Most need nothing but paperclips and a ruler.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://brainsconnected.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+<!-- @footer-extra -->
+
+<!-- @content -->
+<main id="main">
+
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-inner">
+      <p class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Teach</p>
+      <span class="kicker">For teachers, scout leaders, and museum educators</span>
+      <h1>The Nervous System Unit Does Not Have to Be <span class="accent">a Diagram and a Worksheet.</span></h1>
+      <p class="lede">Four lessons, one per grade band, each built around an experiment students run on themselves. Three of them need a ruler, some paperclips, and no budget. Every one ends by connecting what students just measured to the devices now showing up in stores, because that is the part they will bring up at dinner.</p>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="callout coral">
+    <h4>What Makes These Different from the Unit You Already Have</h4>
+    <p>Students generate their own messy data and then have to deal with it. Reaction times vary wildly between trials, touch maps disagree between partners, and somebody always produces an outlier they want to throw out. That argument, about what counts as good data, is the actual science lesson, and it happens to be exactly the argument the consumer neurotech industry is having right now.</p>
+  </div>
+</div>
+
+<div class="container" style="padding-top:2.125rem;">
+  <span class="kicker">Warm-up material</span>
+  <div class="section-heading">
+    <h3>Five Facts That Reliably Get a Reaction</h3>
+    <div class="rule"></div>
+  </div>
+  <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 gasp-grid-row">
+    <div class="col"><div class="card h-100 gasp">
+      <div class="gasp-head"><span class="num">1</span><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><circle cx="8" cy="24" r="5" fill="var(--color-gold-punch)"/><path d="M14 24 h26" fill="none" stroke="var(--color-coral-punch)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 17 l7 7 l-7 7" fill="none" stroke="var(--color-coral-punch)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 14 h10 M18 34 h12" fill="none" stroke="var(--color-slate-punch)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <p>Signals in your nerves travel up to around 120 metres per second. Fast, but nowhere near the speed of electricity in a wire. Nerves are slow, chemical, and staggeringly parallel instead.</p>
+    </div></div>
+    <div class="col"><div class="card h-100 gasp">
+      <div class="gasp-head"><span class="num">2</span><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M5 24 q19 -17 38 0 q-19 17 -38 0 z" fill="var(--color-slate-soft)"/><circle cx="24" cy="24" r="8.5" fill="var(--color-slate-punch)"/><circle cx="24" cy="24" r="4.2" fill="var(--color-ink)"/><circle cx="26.6" cy="21.4" r="1.8" fill="var(--color-white)"/></svg></span></div>
+      <p>You have a blind spot in each eye and your brain fills it in. You have never once seen the hole. Students can find theirs in about ninety seconds, and it disturbs them appropriately.</p>
+    </div></div>
+    <div class="col"><div class="card h-100 gasp">
+      <div class="gasp-head"><span class="num">3</span><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><rect x="6" y="37" width="36" height="6" rx="3" fill="var(--color-gold-soft)"/><circle cx="24" cy="22" r="7" fill="var(--color-coral-punch)"/><path d="M14 29 a12 12 0 0 1 0 -14 M34 15 a12 12 0 0 1 0 14 M9 33 a19 19 0 0 1 0 -22 M39 11 a19 19 0 0 1 0 22" fill="none" stroke="var(--color-slate-punch)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <p>Your fingertips can tell two touches apart at a couple of millimetres. Your back needs several centimetres. Same skin, wildly different resolution, and they can measure it themselves with a bent paperclip.</p>
+    </div></div>
+    <div class="col"><div class="card h-100 gasp">
+      <div class="gasp-head"><span class="num">4</span><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><g transform="translate(0,-5) scale(0.084)"><path d="M325.8 498.6C323.2 497.9 319.6 496.2 317.7 494.8C315.9 493.3 303.0 479.1 289.1 463.2C275.2 447.2 262.9 433.9 261.7 433.6C260.5 433.3 257.9 433.0 255.9 433.0C251.2 433.0 242.5 430.3 237.4 427.4C231.6 424.0 223.9 415.5 221.1 409.3L218.7 404.1L212.6 407.2C186.9 420.2 157.3 419.3 132.6 404.8C118.6 396.6 104.6 380.4 98.4 365.2L95.5 358.3L86.0 357.7C70.7 356.8 54.8 351.2 43.0 342.5C35.8 337.2 24.7 325.0 20.2 317.4C14.4 307.6 9.9 293.4 9.2 283.0C8.9 277.8 8.0 273.1 7.0 271.0C2.9 262.9 0.6 252.8 0.6 242.5C0.5 230.2 1.9 224.2 7.5 212.4C10.8 205.7 13.6 201.5 18.4 196.6C24.8 190.0 24.9 189.7 26.0 182.2C30.7 151.7 55.3 128.6 86.6 125.4C92.5 124.8 93.2 124.4 94.7 121.7C95.5 120.0 99.4 115.5 103.4 111.5C121.2 93.7 147.6 87.6 171.2 95.7L179.7 98.7L186.0 94.8C199.4 86.8 212.3 83.6 228.5 84.3C241.3 84.9 249.8 87.2 260.9 93.1L268.3 97.1L276.4 95.0C304.1 87.9 336.4 94.5 359.6 112.1C365.7 116.7 367.4 117.5 374.5 118.7C402.2 123.4 426.4 139.1 441.2 162.0C451.2 177.3 456.4 193.2 457.6 211.5L458.3 221.6L464.9 225.0C469.1 227.3 474.4 231.4 479.6 236.6C486.4 243.3 488.5 246.2 492.3 254.1C494.8 259.3 497.4 266.2 498.1 269.5C499.9 278.1 499.7 292.3 497.6 300.0C493.5 315.0 482.6 330.3 470.1 338.5L463.9 342.5L464.7 347.0C465.1 349.5 465.5 357.1 465.5 364.0C465.4 374.9 465.1 377.4 462.8 383.8C452.7 411.9 427.0 432.1 392.0 439.6C387.3 440.6 379.6 441.1 371.2 441.1L358.0 441.1L358.0 459.7C358.0 480.9 357.3 484.2 351.8 490.5C345.2 498.0 335.1 501.1 325.8 498.6ZM338.5 480.6C341.7 477.4 342.1 474.2 341.8 454.6L341.5 437.7L335.0 435.5C314.0 428.6 294.9 413.9 285.1 397.3C281.7 391.4 281.3 391.0 277.0 390.5C268.6 389.4 259.0 387.0 251.2 384.1L243.3 381.3L238.5 386.7C234.0 391.8 233.8 392.4 234.3 396.7C234.9 402.2 239.0 408.3 244.6 412.3C247.9 414.6 250.7 415.4 258.5 416.5C266.4 417.6 269.3 418.5 272.5 420.7C274.7 422.3 286.5 435.0 298.8 449.0C331.3 486.2 328.1 483.0 332.4 483.0C335.0 483.0 336.8 482.3 338.5 480.6ZM394.3 422.0C398.8 420.8 407.2 417.6 412.9 414.8C422.0 410.4 424.5 408.6 432.0 401.1C441.8 391.2 446.2 383.6 448.6 372.0C450.1 365.0 450.0 356.9 448.4 350.6C447.9 348.4 447.6 348.4 442.2 349.3C435.1 350.4 422.2 349.5 415.0 347.4C408.7 345.5 397.7 340.2 394.0 337.2L391.6 335.2L386.6 342.3C367.9 368.9 336.9 387.0 303.1 391.2C300.8 391.5 300.8 391.6 304.7 396.5C314.9 409.4 333.5 419.5 354.2 423.5C364.2 425.4 383.4 424.7 394.3 422.0ZM193.6 397.2C203.9 394.0 214.0 388.0 221.2 380.9C225.0 377.2 228.0 373.9 228.0 373.4C228.0 372.9 225.7 371.0 222.9 369.1C213.5 362.7 211.8 358.1 216.9 352.9C220.9 348.9 223.7 349.2 230.6 354.3C270.8 383.9 323.7 381.2 359.5 347.7C364.1 343.5 370.4 336.1 373.6 331.5L379.4 322.9L377.6 320.2C374.1 314.8 369.8 304.9 369.3 301.1C368.8 297.8 369.2 296.7 371.3 294.6C376.7 289.2 383.3 292.0 386.5 301.0C390.0 311.0 400.1 322.5 409.6 327.3C425.8 335.5 445.2 334.9 459.6 325.7C469.8 319.3 478.4 307.4 481.5 295.5C486.5 276.0 478.1 254.0 461.3 242.7L455.7 238.9L453.5 246.6C452.2 250.8 450.4 255.1 449.3 256.1C446.8 258.6 440.6 258.9 438.1 256.6C434.8 253.6 434.8 250.5 437.7 241.7C440.1 234.2 440.4 232.1 440.4 218.0C440.5 204.8 440.2 201.4 438.2 194.7C431.1 170.1 411.8 148.6 389.1 139.9L384.1 138.0L387.5 144.3C391.9 152.3 392.1 157.0 388.4 159.9C383.1 164.1 378.2 162.3 374.4 154.7C365.5 137.1 349.3 122.3 330.5 114.6C308.5 105.7 279.3 107.7 259.1 119.5C255.6 121.6 251.8 123.0 249.9 123.0C241.3 123.0 239.0 111.7 246.7 107.6C249.2 106.3 249.3 106.2 247.4 105.2C242.0 102.3 232.3 100.8 222.0 101.2C213.0 101.6 210.3 102.1 203.2 105.0C198.7 106.8 195.0 108.6 195.0 109.0C195.0 109.3 196.2 110.7 197.6 112.1C206.4 120.1 208.2 127.0 202.8 131.5C198.0 135.5 195.2 134.5 187.0 125.7C176.5 114.5 164.5 109.0 150.6 109.0C141.7 109.1 136.3 110.3 128.3 114.1C122.2 117.0 110.6 126.5 111.5 127.9C111.7 128.3 113.7 129.3 116.0 130.0C124.5 132.8 127.3 138.8 122.9 144.4C120.3 147.6 116.6 147.8 108.4 144.9C100.9 142.3 90.2 141.5 82.5 142.9C68.4 145.5 53.9 156.4 47.5 169.2C43.3 177.6 43.1 179.5 46.3 178.6C52.9 176.6 58.9 175.8 61.3 176.4C64.8 177.2 67.4 182.1 66.5 186.1C65.7 189.8 63.0 191.6 55.4 193.5C37.1 198.2 23.1 211.9 18.5 229.7C14.2 246.1 19.2 264.2 31.5 276.6C34.8 280.0 39.1 283.5 41.0 284.5C50.4 289.2 52.7 295.5 46.8 300.5C43.1 303.7 40.2 303.4 33.9 299.5C31.7 298.0 29.6 297.0 29.4 297.2C29.2 297.4 30.2 300.0 31.6 303.0C41.6 324.7 61.5 338.4 87.1 341.4L91.7 341.9L92.3 330.2C92.9 316.5 94.6 309.5 99.9 298.5C110.8 275.7 130.4 260.0 156.9 252.8C163.6 251.0 168.3 250.7 196.4 250.2C228.2 249.8 228.3 249.8 230.7 247.4C232.0 246.1 233.0 243.9 233.0 242.2C233.0 237.4 235.8 229.7 239.0 225.8C240.6 223.8 244.3 221.0 247.2 219.6C252.2 217.1 253.1 217.0 269.0 217.0C282.6 217.0 286.0 217.3 287.8 218.6C291.0 220.8 292.1 224.3 290.9 228.0C289.1 233.1 285.9 234.0 269.5 234.0C255.6 234.0 254.8 234.1 252.6 236.3C251.1 237.8 250.1 240.3 249.7 243.8C248.6 253.5 243.6 260.5 235.0 264.4C230.8 266.3 228.1 266.5 197.0 267.0C163.7 267.6 163.4 267.6 155.6 270.3C133.9 277.9 117.9 293.8 111.4 314.4C106.9 328.8 108.5 349.1 115.2 362.4C119.0 370.0 126.1 379.0 132.3 384.2C139.7 390.3 152.0 396.5 161.0 398.5C169.5 400.4 185.4 399.8 193.6 397.2Z" fill="var(--color-coral-punch)" fill-rule="evenodd" stroke="var(--color-coral-punch)" stroke-width="9" stroke-linejoin="round"/></g><circle cx="39" cy="40" r="7" fill="var(--color-slate-punch)"/><path d="M36 37 l6 6 M42 37 l-6 6" fill="none" stroke="var(--color-white)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <p>The brain has no pain receptors of its own. Brain surgery can be done on an awake patient who is talking the whole time. Headaches come from everything around the brain, not the brain itself.</p>
+    </div></div>
+    <div class="col"><div class="card h-100 gasp">
+      <div class="gasp-head"><span class="num">5</span><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M12 24 h-6 M18 18 v-8 M22 28 l6 6 M24 21 l8 -6" fill="none" stroke="var(--color-coral-soft)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="24" r="7" fill="var(--color-coral-punch)"/><path d="M35 29 v-6 M40 34 h4 M31 38 l-3 4 M39 38 l3 4" fill="none" stroke="var(--color-gold-soft)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="35" cy="34" r="5.5" fill="var(--color-gold-punch)"/></svg></span></div>
+      <p>Roughly half of your brain cells are not neurons at all. Glial cells prune connections, speed up signals, and shape how synapses work. The neuron-only diagram in most textbooks is missing half the machine.</p>
+    </div></div>
+  </div>
+</div>
+
+<svg class="wave" viewBox="0 0 1440 52" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="margin-top:3.75rem;">
+  <path d="M0 26 C240 52 480 0 720 26 C960 52 1200 0 1440 26 L1440 52 L0 52 Z" fill="var(--color-band-tan)"/>
+</svg>
+
+<section style="background:var(--tan-deep); padding: 1.625rem 0 4.5rem;">
+  <div class="container">
+    <span class="kicker">The lessons</span>
+    <div class="section-heading">
+      <h3>Pick Your Grade Band</h3>
+      <div class="rule"></div>
+    </div>
+    <p style="color:var(--ink-soft); max-width:42.5rem; margin-bottom:2rem;">Each one expands. They are written to be run by a non-specialist, so if you are a maths teacher who inherited the science block this term, these will work. Print-friendly: use your browser's print function and the plans expand automatically.</p>
+
+    <!-- ============ K-2 ============ -->
+    <details class="card lesson">
+      <summary>
+        <span class="grade-chip k2">Grades K&ndash;2</span>
+        <h3>The Message Race</h3>
+      </summary>
+      <div class="lesson-inner">
+        <div class="lesson-meta">
+          <div class="meta-item"><span>Time</span><strong>30&ndash;40 minutes</strong></div>
+          <div class="meta-item"><span>Prep</span><strong>5 minutes</strong></div>
+          <div class="meta-item"><span>Cost</span><strong>None</strong></div>
+          <div class="meta-item"><span>Group size</span><strong>8 or more</strong></div>
+          <div class="meta-item"><span>Aligns with</span><strong>NGSS 1-LS1-1</strong></div>
+        </div>
+
+        <div class="hook">
+          <p>Open with this: "I am going to time how long it takes a message to get all the way around this room. Faster than a phone? Slower? Put your hand up for faster." Then do not tell them the answer. Make them find out.</p>
+        </div>
+
+        <h4>The Big Idea</h4>
+        <p>Your body sends messages, those messages take time, and the messages travel between your body and your brain. That is the whole lesson. Everything else is evidence for it.</p>
+
+        <h4>What You Need</h4>
+        <ul>
+          <li>A stopwatch or phone timer</li>
+          <li>Enough floor space for a circle</li>
+        </ul>
+
+        <h4>How It Runs</h4>
+        <ol>
+          <li>Form the circle and hold hands. Tell students they are now a nerve, and each of them is one piece of it.</li>
+          <li>Run the squeeze. You squeeze the hand of the student next to you. The moment they feel it, they squeeze the next hand. Time from your squeeze to the message returning to you.</li>
+          <li>Run it three more times. It gets faster. Ask why. They will tell you they are expecting it now, which is a sophisticated observation about prediction, and you should tell them so.</li>
+          <li>Now close your eyes. Same experiment, everyone's eyes shut. Compare. Discuss what changed and whether that is a fair test.</li>
+          <li>Break the chain. Have two students let go. The message stops. Ask what that tells us about someone whose nerve pathway is damaged. Handle gently and honestly; young students often have a family connection here.</li>
+        </ol>
+
+        <h4>What They Should Walk Away With</h4>
+        <ul>
+          <li>Messages in the body travel along paths and take time.</li>
+          <li>If the path is broken, the message does not arrive.</li>
+          <li>Practice changes how fast we respond.</li>
+        </ul>
+
+        <h4>Check for Understanding</h4>
+        <p>Ask each student to draw the path a message takes from a hand that touches something hot to the brain and back. Look for a loop rather than a one-way arrow. That is the concept landing.</p>
+
+        <h4>The Neurotech Connection</h4>
+        <p>Show them a picture of a headband with sensors on it. "Some people are building things that listen to those messages from outside your head. What would you want yours to do?" Collect answers. They are better than most product roadmaps, and they are free.</p>
+      </div>
+    </details>
+
+    <!-- ============ 3-5 ============ -->
+    <details class="card lesson">
+      <summary>
+        <span class="grade-chip g35">Grades 3&ndash;5</span>
+        <h3>Your Skin Is Lying to You</h3>
+      </summary>
+      <div class="lesson-inner">
+        <div class="lesson-meta">
+          <div class="meta-item"><span>Time</span><strong>50 minutes</strong></div>
+          <div class="meta-item"><span>Prep</span><strong>10 minutes</strong></div>
+          <div class="meta-item"><span>Cost</span><strong>Under $5</strong></div>
+          <div class="meta-item"><span>Group size</span><strong>Pairs</strong></div>
+          <div class="meta-item"><span>Aligns with</span><strong>NGSS 4-LS1-2</strong></div>
+        </div>
+
+        <div class="hook">
+          <p>Open with this: Touch a student volunteer's back with two pencil points held close together, and ask how many points they feel. They will say one. Show the class it was two. <strong>The gasp is the lesson.</strong></p>
+        </div>
+
+        <h4>The Big Idea</h4>
+        <p>Sensory receptors are not spread evenly. Where they are dense, you get high resolution. Where they are sparse, two separate touches blur into one. Students can map this on their own bodies and graph the result.</p>
+
+        <h4>What You Need</h4>
+        <ul>
+          <li>One paperclip per pair, bent into a U with two points</li>
+          <li>A ruler with millimetre markings</li>
+          <li>Recording sheet with body areas listed</li>
+        </ul>
+
+        <h4>How It Runs</h4>
+        <ol>
+          <li>Set the rules. The person being tested closes their eyes and says "one" or "two" every time. Eyes stay shut, and guesses stay silent until the touch.</li>
+          <li>Start wide. Points about 4 cm apart on the forearm. Then squeeze them closer, testing again each time, until the partner reports one point instead of two. Record that distance.</li>
+          <li>Test four areas: fingertip, palm, forearm, and back of the neck. Record the threshold distance for each.</li>
+          <li>Sneak in some controls. Every few trials, touch with only one point. If your partner says "two," you have learned something important about expectation, and about why scientists include trials like this.</li>
+          <li>Swap and repeat. Then pool the class data on the board and graph the averages.</li>
+        </ol>
+
+        <h4>The Discussion That Matters</h4>
+        <p>Ask why fingertips would need more receptors than a back. Push past "because we touch things" to the real answer: the body invests resolution where it is useful, and that investment has a cost. Then ask why braille is read with fingertips and not elbows.</p>
+
+        <h4>Check for Understanding</h4>
+        <p>Give students a body outline and ask them to shade where they would predict the highest receptor density, then justify one prediction they did not test. Lips and fingertips should come out dark.</p>
+
+        <h4>The Neurotech Connection</h4>
+        <p>Sensors face the same tradeoff. A device with four sensors on your head sees a blurry picture; one with sixty-four sees more detail but costs more and takes longer to put on. Ask them which they would buy and why. There is no wrong answer, which is the point.</p>
+      </div>
+    </details>
+
+    <!-- ============ 6-8 ============ -->
+    <details class="card lesson">
+      <summary>
+        <span class="grade-chip g68">Grades 6&ndash;8</span>
+        <h3>Catch the Ruler: Measuring the Speed of Thought</h3>
+      </summary>
+      <div class="lesson-inner">
+        <div class="lesson-meta">
+          <div class="meta-item"><span>Time</span><strong>60 minutes, or two 40s</strong></div>
+          <div class="meta-item"><span>Prep</span><strong>10 minutes</strong></div>
+          <div class="meta-item"><span>Cost</span><strong>None</strong></div>
+          <div class="meta-item"><span>Group size</span><strong>Pairs</strong></div>
+          <div class="meta-item"><span>Aligns with</span><strong>NGSS MS-LS1-8</strong></div>
+        </div>
+
+        <div class="hook">
+          <p>Open with this: "Your eyes see the ruler drop. Your brain decides to grab. Your hand closes. All three of those take time, and today you are going to measure the total in thousandths of a second, using a ruler and nothing else."</p>
+        </div>
+
+        <h4>The Big Idea</h4>
+        <p>Stimulus, processing, response. Each stage costs time, the total is measurable, and it varies between trials in ways that are themselves informative. This is the lesson where students meet real variability and have to decide what to do about it.</p>
+
+        <h4>What You Need</h4>
+        <ul>
+          <li>One 30 cm ruler per pair</li>
+          <li>Recording sheet, ten trial rows per condition</li>
+          <li>Calculators, or the conversion table below</li>
+        </ul>
+
+        <h4>How It Runs</h4>
+        <ol>
+          <li>Set up. The catcher rests their forearm on the desk with their hand off the edge, thumb and finger open about 3 cm. The dropper holds the ruler so the zero mark sits between them.</li>
+          <li>Drop without warning. Let go without a countdown or a "ready." Record the centimetre mark where the catcher pinches.</li>
+          <li>Ten trials each. Then convert distance to time. The formula is <em>t</em> = &radic;(2<em>d</em>/<em>g</em>), and if the algebra is not where you want to spend the period, hand out the conversion table: 5 cm is about 0.10 s, 10 cm about 0.14 s, 15 cm about 0.17 s, 20 cm about 0.20 s, 25 cm about 0.23 s.</li>
+          <li>Now change one thing. Non-dominant hand. Or catching while reciting the seven times table. Or after twenty jumping jacks. Each pair picks one variable and runs another ten trials.</li>
+          <li>Pool the class data and compare conditions.</li>
+        </ol>
+
+        <h4>The Argument to Let Them Have</h4>
+        <p>Somebody will have a trial where they caught it at 2 cm and another at 28 cm. They will want to delete the bad one. Let the class debate whether that is allowed. Introduce the idea that you decide your exclusion rule <em>before</em> you see the data, not after. These ten minutes teach the most valuable idea in the lesson, and that idea is about deciding rules before seeing data.</p>
+
+        <h4>Check for Understanding</h4>
+        <p>Students write a short conclusion stating their variable, their result, and one reason their result might be wrong. Full credit requires a real limitation, not "we could have done more trials."</p>
+
+        <h4>The Neurotech Connection</h4>
+        <p>Their measured time, likely somewhere around 0.15 to 0.25 seconds, is the benchmark every brain-controlled device is judged against. A headset that takes a full second to register an intention feels broken, and now they know exactly why. Ask what they would accept from a device controlling a wheelchair versus a video game.</p>
+
+        <h4>If You Have More Time</h4>
+        <p>Add an auditory condition: the catcher closes their eyes and the dropper says "now" as they release. Sound routes to the brain slightly faster than vision. Depending on class technique, they may or may not detect the difference, which is a fine result and a good conversation about measurement sensitivity.</p>
+      </div>
+    </details>
+
+    <!-- ============ 9-12 ============ -->
+    <details class="card lesson">
+      <summary>
+        <span class="grade-chip g912">Grades 9&ndash;12</span>
+        <h3>Design a Brain-Computer Interface, Then Defend It</h3>
+      </summary>
+      <div class="lesson-inner">
+        <div class="lesson-meta">
+          <div class="meta-item"><span>Time</span><strong>Two to three periods</strong></div>
+          <div class="meta-item"><span>Prep</span><strong>15 minutes</strong></div>
+          <div class="meta-item"><span>Cost</span><strong>None</strong></div>
+          <div class="meta-item"><span>Group size</span><strong>Teams of 3&ndash;4</strong></div>
+          <div class="meta-item"><span>Aligns with</span><strong>NGSS HS-LS1-3, HS-ETS1-2</strong></div>
+        </div>
+
+        <div class="hook">
+          <p>Open with this: Put a real product claim on the board, ideally one from an actual company's marketing page. Ask the class what it would take to be true. Then ask what it would take to be false. Most students have never been asked the second question about a product.</p>
+        </div>
+
+        <h4>The Big Idea</h4>
+        <p>Engineering design under real constraints, plus the ethical reasoning that has to run alongside it. Teams design a plausible brain-computer interface for a specific user need and then have to survive questions from their classmates.</p>
+
+        <h4>Part One: The Design Brief</h4>
+        <p>Each team draws a user need from a hat. Suggested set:</p>
+        <ul>
+          <li>A person with ALS who can move only their eyes and wants to write.</li>
+          <li>A warehouse worker who needs to know when their fatigue becomes dangerous.</li>
+          <li>A student who wants to know whether they studied or just sat near their notes.</li>
+          <li>A musician who wants to control an effects pedal without their hands.</li>
+          <li>A hospital that wants to detect seizures before they become visible.</li>
+        </ul>
+
+        <p>Each team must specify five things:</p>
+        <ol>
+          <li>The signal. What physical thing are you measuring? Brain electrical activity, muscle activity, eye movement, heart rate? Justify it.</li>
+          <li>The sensor and its placement. Invasive or not, how many channels, and what the user has to do to put it on every day.</li>
+          <li>The decoding step. How does a wobbly voltage become a decision? What is the error rate you would accept?</li>
+          <li>The failure modes. What happens when it misreads? Rank the consequences from annoying to dangerous.</li>
+          <li>The consent and data model. Who sees the data, how long is it kept, who can it be sold to, and what happens if the company folds?</li>
+        </ol>
+
+        <h4>Part Two: The Defence</h4>
+        <p>Teams present for five minutes and then take questions. Seed the audience with required challenges so it is not polite applause:</p>
+        <ul>
+          <li>"How do you know your device measured intention and not a jaw clench?"</li>
+          <li>"Your accuracy is 85%. Describe the 15% in terms of what happens to the user."</li>
+          <li>"An employer wants to buy your fatigue monitor and require it. Do you sell?"</li>
+          <li>"A court subpoenas your user's data. What do you hand over?"</li>
+        </ul>
+
+        <h4>The Neuroethics Thread</h4>
+        <p>Neural data has begun getting its own legal protection, distinct from other health data. Several US states have moved to classify it as sensitive personal information, Chile amended its constitution to protect mental integrity, and UNESCO has adopted a recommendation on neurotechnology ethics. Have students find one such rule and argue whether it would constrain their own design. Note that this area is changing quickly, so treat any specific provision as a starting point for research rather than a settled fact.</p>
+
+        <h4>Assessment</h4>
+        <p>Rubric across four strands: technical plausibility, honesty about limitations, quality of the ethical reasoning, and quality of the questions the team asked <em>other</em> teams. That last strand matters, and weighting it signals that scrutiny is part of the work rather than an attack on it.</p>
+
+        <h4>Where This Goes</h4>
+        <p>The strongest designs from this lesson are worth sending somewhere. Student work has a way of naming problems that people inside an industry have stopped seeing.</p>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1440 52" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="transform: scaleY(-1); background: var(--color-page-tan);">
+  <path d="M0 26 C240 52 480 0 720 26 C960 52 1200 0 1440 26 L1440 52 L0 52 Z" fill="var(--color-band-tan)"/>
+</svg>
+
+<div class="container teach-museum" id="museum-in-class" style="padding-top:2.25rem;">
+  <span class="kicker">From the Museum</span>
+  <div class="section-heading">
+    <h3>Use the Museum Exhibits as Live Demos</h3>
+    <div class="rule"></div>
+  </div>
+  <p class="intro">The four <a href="museum.html">Museum</a> exhibits are free, interactive, and built to pair with these lessons. Each one has a kid mode that rewrites the words for younger readers, and a Pause motion button for anyone who needs a still screen.</p>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 grid-2-row">
+        <div class="col"><div class="card h-100 res-item">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><rect x="8" y="6" width="32" height="18" rx="3" fill="var(--color-slate-soft)"/><path d="M14 15 h12" fill="none" stroke="var(--color-white)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="34" r="4.5" fill="var(--color-coral-punch)"/><circle cx="24" cy="35" r="4.5" fill="var(--color-gold-punch)"/><circle cx="36" cy="34" r="4.5" fill="var(--color-coral-punch)"/></svg></span><h4>In Front of the Class</h4>
+          <p>Project an exhibit and explore it together. Pause on each step, ask students to predict what happens next, then press play. Turn on kid mode for younger grades.</p>
+        </div></div>
+        <div class="col"><div class="card h-100 res-item">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><rect x="6" y="11" width="17" height="27" rx="4" fill="var(--color-slate-soft)"/><path d="M10 29 l3 -5 l3 3 l3 -7" fill="none" stroke="var(--color-gold-punch)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="35" cy="17" r="6" fill="var(--color-coral-punch)"/><path d="M26 41 c0 -8 4 -13 9 -13 s9 5 9 13 z" fill="var(--color-coral-soft)"/></svg></span><h4>One Screen per Learner</h4>
+          <p>Students explore on their own laptop, tablet, or phone at their own pace. Ask each one to bring back one finding, or to download the short video that explains it.</p>
+        </div></div>
+  </div>
+  <h4 class="teach-museum-sub">Exhibits That Pair with Each Lesson</h4>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 grid-2-row">
+        <div class="col"><div class="card h-100 res-item">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M7 13 L18 9 V37 L7 41 Z" fill="var(--color-gold-soft)"/><path d="M18 9 L30 13 V41 L18 37 Z" fill="var(--color-slate-soft)"/><path d="M30 13 L41 9 V37 L30 41 Z" fill="var(--color-gold-soft)"/><g transform="translate(30,18) scale(1)"><path d="M0 -12 c-5 0 -8.5 3.6 -8.5 8.2 c0 6.4 8.5 14 8.5 14 s8.5 -7.6 8.5 -14 c0 -4.6 -3.5 -8.2 -8.5 -8.2 z" fill="var(--color-coral-punch)"/><circle cx="0" cy="-4" r="3" fill="var(--color-white)"/></g></svg></span><h4>A Brief History of Inner Space</h4>
+          <p>Pairs with Your Skin Is Lying to You. Its touch map shows why fingertips and lips feel more detail than your back.</p>
+          <div class="links"><a href="museum/A_Brief_History_of_Inner_Space.html">Open the exhibit</a></div>
+        </div></div>
+        <div class="col"><div class="card h-100 res-item">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M7 15 H25 L31 37 H40" fill="none" stroke="var(--color-coral-punch)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 6 L35 17" fill="none" stroke="var(--color-slate-punch)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="28" y="14" width="11" height="7" rx="2.5" transform="rotate(-50 33.5 17.5)" fill="var(--color-gold-punch)"/><path d="M37 27 q4 2 4.5 6" fill="none" stroke="var(--color-gold-punch)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h4>Reflex Arcs</h4>
+          <p>Pairs with The Message Race and Catch the Ruler. Students see why a reflex beats a decision: the fastest loops never reach the thinking brain.</p>
+          <div class="links"><a href="museum/reflex_arcs.html">Open the exhibit</a></div>
+        </div></div>
+        <div class="col"><div class="card h-100 res-item">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M9 6 h30 v7 q0 11 -15 11 q-15 0 -15 -11 z" fill="var(--color-coral-punch)"/><circle cx="17" cy="30" r="2.8" fill="var(--color-gold-punch)"/><circle cx="24" cy="33" r="2.8" fill="var(--color-gold-punch)"/><circle cx="31" cy="30" r="2.8" fill="var(--color-gold-punch)"/><rect x="8" y="38" width="32" height="6" rx="3" fill="var(--color-slate-punch)"/></svg></span><h4>Chemistry of the Brain</h4>
+          <p>Pairs with The Message Race. Students watch a signal cross the gap between two cells as a chemical message.</p>
+          <div class="links"><a href="museum/chemistry_of_the_brain.html">Open the exhibit</a></div>
+        </div></div>
+        <div class="col"><div class="card h-100 res-item">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M6 14 q6 -9 12 0 t12 0 t12 0" fill="none" stroke="var(--color-coral-punch)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 26 q3 -6 6 0 t6 0 t6 0 t6 0 t6 0 t6 0" fill="none" stroke="var(--color-gold-punch)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 37 q1.5 -3.5 3 0 t3 0 t3 0 t3 0 t3 0 t3 0 t3 0 t3 0 t3 0 t3 0 t3 0 t3 0" fill="none" stroke="var(--color-slate-punch)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h4>Waves of the Brain</h4>
+          <p>Pairs with Design a Brain-Computer Interface. Students learn what a headband can and cannot read before they design one.</p>
+          <div class="links"><a href="museum/waves_of_the_brain.html">Open the exhibit</a></div>
+        </div></div>
+  </div>
+  <p class="teach-museum-all"><a href="museum.html" class="card-link">See all Museum exhibits</a></p>
+</div>
+
+<div class="container" style="padding-top:1.25rem;">
+  <div class="section-heading">
+    <h3>Practical Notes</h3>
+    <div class="rule"></div>
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 grid-2-row">
+    <div class="col"><div class="card h-100 res-item">
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="17" fill="var(--color-gold-punch)"/><path d="M28.5 17 c-2 -2 -10 -2 -10 3 s10 3 10 8 s-8 5 -10 3 M23.5 12 v4 M23.5 32 v4" fill="none" stroke="var(--color-white)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 38 l28 -28" fill="none" stroke="var(--color-coral-punch)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h4>If Your Budget Is Exactly Zero</h4>
+      <p>Three of the four lessons need no purchase at all. The paperclip lesson costs whatever a box of paperclips costs. Every lesson here runs without a device, and we have kept it that way on purpose, because a lesson plan that depends on a $400 headset works as an advertisement.</p>
+    </div></div>
+    <div class="col"><div class="card h-100 res-item">
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M9 30 a15 15 0 0 1 30 0" fill="none" stroke="var(--color-coral-punch)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="27" width="9" height="13" rx="4" fill="var(--color-coral-punch)"/><rect x="35" y="27" width="9" height="13" rx="4" fill="var(--color-coral-punch)"/><circle cx="17" cy="19" r="2.4" fill="var(--color-gold-punch)"/><circle cx="24" cy="16" r="2.4" fill="var(--color-gold-punch)"/><circle cx="31" cy="19" r="2.4" fill="var(--color-gold-punch)"/></svg></span><h4>If You Have One EEG Headband and Thirty Students</h4>
+      <p>Run it as a demo station, not a class set. One volunteer wears it while the signal projects on the board. Have them blink hard, clench their jaw, then close their eyes for thirty seconds. The alpha rhythm rising with closed eyes is the single most reliable live EEG demo there is, and the jaw clench artifact teaches skepticism better than any lecture.</p>
+    </div></div>
+    <div class="col"><div class="card h-100 res-item">
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><rect x="8" y="6" width="32" height="37" rx="4" fill="var(--color-slate-soft)"/><path d="M13 15 l2.5 2.5 l4 -4.5 M13 25 l2.5 2.5 l4 -4.5 M13 35 l2.5 2.5 l4 -4.5" fill="none" stroke="var(--color-coral-punch)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 15 h10 M24 25 h10 M24 35 h10" fill="none" stroke="var(--color-white)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h4>On Standards Alignment</h4>
+      <p>The NGSS codes listed are our reading of the closest fit, and state standards vary. Check against your own framework before submitting these in a formal plan. If you map one of these to your state's standards, send us the mapping and we will publish it for the next teacher.</p>
+    </div></div>
+    <div class="col"><div class="card h-100 res-item">
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M6 30 c5 -3 9 -3 13 0 l7 2 c2 1 2 4 -1 4 h-8 M6 41 c6 2 13 3 19 1 l14 -6 c2 -1 2 -4 -1 -4 l-10 3" fill="none" stroke="var(--color-slate-punch)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 21 c-5 -3 -7 -7 -7 -9 a3.5 3.5 0 0 1 7 -1.4 a3.5 3.5 0 0 1 7 1.4 c0 2 -2 6 -7 9 z" fill="var(--color-coral-punch)"/></svg></span><h4>Handling the Sensitive Parts</h4>
+      <p>Nervous system lessons touch real lives: students with epilepsy, family members with Parkinson's or ALS, classmates with sensory processing differences. Say up front that brains differ and that difference is not deficit. If a student discloses something personal, follow your school's process rather than the lesson plan.</p>
+    </div></div>
+  </div>
+</div>
+
+<section class="join-band">
+  <div class="container">
+    <h3>Tell Us What Happened When You Ran It</h3>
+    <p>Which lesson landed, which fell flat, and what your students asked that you could not answer. That last category is the most useful thing you can send us, and it shapes what we write next.</p>
+    <a href="join.html#signup" class="btn btn-primary">Join the educator list</a>
+  </div>
+</section>
+
+</main>
+<!-- @after -->
+

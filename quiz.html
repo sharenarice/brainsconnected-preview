@@ -1,8 +1,21 @@
+<!-- Built from src/pages/quiz.html. Edit that file, then run npm run build. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
+<!-- Preview build: keep this tag so the GitHub Pages preview is not indexed in place of brainsconnected.com. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="">
+<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="assets/colors.css">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/bc-bootstrap.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="assets/bc-color.js"></script>
+<script>document.querySelector('meta[name="theme-color"]').setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--color-page-tan").trim());</script>
 <!--
   BrainsConnected: Quizzes
   What it is: Two short quizzes; answers are saved through api/collect.php so the team can read them in api/report.php.
@@ -19,7 +32,6 @@
   assets/site.css (page parts), assets/site.js (opens a pop up window from the address), assets/collect.js (saves answers); the quiz questions and scoring are in the script at the end of this page.
   Header and footer are copied on every page (Bootstrap navbar and footer): change the menu on all pages together (see README-for-Jim.txt).
 -->
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Which Neurotech Should You Try? | BrainsConnected</title>
 <meta name="description" content="A two-minute quiz that points you toward the kind of consumer neurotech worth your attention, plus an honest read on what the evidence supports.">
 
@@ -29,68 +41,58 @@
 <meta property="og:image" content="https://brainsconnected.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
-<link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/bc-bootstrap.css">
 <link rel="stylesheet" href="assets/site.css">
-<script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
 <script src="assets/site.js" defer></script>
 <script src="assets/collect.js"></script>
 </head>
 <body>
-
 <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
-
-<!-- ===== Site header (the same on every page; copy changes to all pages) =====
-     Logo on the left; the hamburger button in the upper right opens the whole menu as a dropdown on every
-     screen size. On laptops and wider the menu row also shows under the logo, with Museum and Teach grouped
-     under Discover. Bootstrap runs both dropdowns (data-bs-toggle="dropdown"); styles: assets/bc-bootstrap.css,
-     section 5. -->
+<!-- Site header: logo and the top menu. Used on every page. The menu itself is nav.html. -->
 <header class="site-header">
   <nav class="navbar navbar-expand-lg" aria-label="Main">
     <div class="container">
       <a class="navbar-brand brand" href="index.html" aria-label="BrainsConnected, The Nexus for Consumer Neurotech Buyers: Home">
-        <svg class="brand-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M20.0 41.0 Q27.4 42.5 28.3 35.0 Q29.3 27.5 36.7 29.0 Q44.0 30.5 45.0 23.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><path d="M45.0 23.0 Q39.3 26.8 44.7 31.0 Q50.0 35.2 44.3 39.0 Q38.7 42.8 44.0 47.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><path d="M20.0 41.0 Q22.9 46.4 28.0 43.0 Q33.1 39.6 36.0 45.0 Q38.9 50.4 44.0 47.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><circle cx="19" cy="41" r="11" fill="#C1694F"/><circle cx="46" cy="22" r="8.5" fill="#C9A84C"/><circle cx="44" cy="48" r="6" fill="#8B9199"/></svg>
+        <svg class="brand-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M20.0 41.0 Q27.4 42.5 28.3 35.0 Q29.3 27.5 36.7 29.0 Q44.0 30.5 45.0 23.0" fill="none" stroke="var(--color-silver-line)" stroke-width="2.4" stroke-linecap="round"/><path d="M45.0 23.0 Q39.3 26.8 44.7 31.0 Q50.0 35.2 44.3 39.0 Q38.7 42.8 44.0 47.0" fill="none" stroke="var(--color-silver-line)" stroke-width="2.4" stroke-linecap="round"/><path d="M20.0 41.0 Q22.9 46.4 28.0 43.0 Q33.1 39.6 36.0 45.0 Q38.9 50.4 44.0 47.0" fill="none" stroke="var(--color-silver-line)" stroke-width="2.4" stroke-linecap="round"/><circle cx="19" cy="41" r="11" fill="var(--color-logo-coral)"/><circle cx="46" cy="22" r="8.5" fill="var(--color-logo-gold)"/><circle cx="44" cy="48" r="6" fill="var(--color-logo-silver)"/></svg>
         <span class="brand-text"><span class="h1"><span class="brand-brains">Brains</span><span class="brand-connected">Connected</span></span><span class="brand-tag">The Nexus for Consumer Neurotech Buyers</span></span>
       </a>
-      <!-- Hamburger menu: always in the upper right -->
-      <div class="dropdown site-menu">
-        <button class="site-menu-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Site menu">
-          <span class="site-menu-icon" aria-hidden="true"><span></span></span>
-        </button>
-        <ul class="dropdown-menu dropdown-menu-end">
-          <li><a class="dropdown-item" href="index.html">Home</a></li>
-          <li><hr class="dropdown-divider"></li>
-          <li><span class="dropdown-header">Discover</span></li>
-          <li><a class="dropdown-item" href="museum.html">Museum</a></li>
-          <li><a class="dropdown-item" href="teach.html">Teach</a></li>
-          <li><hr class="dropdown-divider"></li>
-          <li><a class="dropdown-item" href="quiz.html" aria-current="page">Quizzes</a></li>
-          <li><a class="dropdown-item" href="resources.html">Resources</a></li>
-          <li><a class="dropdown-item" href="join.html">Connect</a></li>
-          <li><a class="dropdown-item" href="team.html">Team</a></li>
-          <li class="site-menu-signup"><a class="btn btn-primary w-100" href="join.html">Sign up for our free newsletter</a></li>
-        </ul>
-      </div>
-      <!-- Menu row: laptops and wider (992px and up); hidden on smaller screens, where the hamburger is the menu -->
-      <ul class="navbar-nav site-nav-row d-none d-lg-flex">
-        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-        <li class="nav-item dropdown">
-          <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Discover</button>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="museum.html">Museum</a></li>
-            <li><a class="dropdown-item" href="teach.html">Teach</a></li>
-          </ul>
-        </li>
-        <li class="nav-item"><a class="nav-link" href="quiz.html" aria-current="page">Quizzes</a></li>
-        <li class="nav-item"><a class="nav-link" href="resources.html">Resources</a></li>
-        <li class="nav-item"><a class="nav-link" href="join.html">Connect</a></li>
-        <li class="nav-item"><a class="nav-link" href="team.html">Team</a></li>
-        <li class="nav-item nav-signup"><a class="btn btn-primary" href="join.html">Sign up for our free newsletter</a></li>
-      </ul>
+      <!-- Top menu. Edit this file to change the menu on every page.
+     The build prefixes links for pages inside folders and marks the current page. -->
+<div class="dropdown site-menu">
+  <button class="site-menu-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Site menu">
+    <span class="site-menu-icon" aria-hidden="true"><span></span></span>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><a class="dropdown-item" href="index.html">Home</a></li>
+    <li><a class="dropdown-item" href="about.html">About</a></li>
+    <li><a class="dropdown-item" href="team.html">Team</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><span class="dropdown-header">Discover</span></li>
+    <li><a class="dropdown-item" href="quiz.html" aria-current="page">Quizzes</a></li>
+    <li><a class="dropdown-item" href="museum.html">Museum</a></li>
+    <li><a class="dropdown-item" href="teach.html">Teach</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="resources.html">Resources</a></li>
+    <li><a class="dropdown-item" href="sponsors.html">Sponsors</a></li>
+    <li><a class="dropdown-item" href="newsletter.html">Newsletter</a></li>
+  </ul>
+</div>
+<ul class="navbar-nav site-nav-row d-none d-lg-flex">
+  <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+  <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+  <li class="nav-item"><a class="nav-link" href="team.html">Team</a></li>
+  <li class="nav-item dropdown">
+    <button class="nav-link dropdown-toggle is-current" type="button" data-bs-toggle="dropdown" aria-expanded="false">Discover</button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="quiz.html" aria-current="page">Quizzes</a></li>
+      <li><a class="dropdown-item" href="museum.html">Museum</a></li>
+      <li><a class="dropdown-item" href="teach.html">Teach</a></li>
+    </ul>
+  </li>
+  <li class="nav-item"><a class="nav-link" href="resources.html">Resources</a></li>
+  <li class="nav-item"><a class="nav-link" href="sponsors.html">Sponsors</a></li>
+  <li class="nav-item"><a class="nav-link" href="newsletter.html">Newsletter</a></li>
+</ul>
+
     </div>
   </nav>
 </header>
@@ -104,15 +106,15 @@
       <span class="kicker">Two quizzes, no email required</span>
       <h1>Among the Many Devices, <span class="accent">a Few Might Be Worth Exploring.</span></h1>
       <p class="lede">Two separate quizzes. Quiz one points you toward the kinds of consumer neurotech worth a look. Quiz two tests what you know about the brain. Answers are saved without names, so we can see what people here are curious about.</p>
-      <div class="row row-cols-1 row-cols-sm-2 g-3 quiz-picks-row"><div class="col"><a class="card h-100 start-card quiz-pick" href="#quiz-one"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><circle cx="21" cy="21" r="12" fill="#E3CD8E"/><circle cx="21" cy="21" r="12" fill="none" stroke="#E0603F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 30 l10 10" fill="none" stroke="#3E6FC2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="quiz-pick-kicker">Quiz one</span><h3>Find Devices Worth Exploring</h3><p>Eight questions about your days. About two minutes.</p><span class="card-link">Start quiz one</span></a></div><div class="col"><a class="card h-100 start-card quiz-pick" href="#quiz-two"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><rect x="8" y="6" width="32" height="37" rx="4" fill="#A9BAD6"/><path d="M13 15 l2.5 2.5 l4 -4.5 M13 25 l2.5 2.5 l4 -4.5 M13 35 l2.5 2.5 l4 -4.5" fill="none" stroke="#E0603F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 15 h10 M24 25 h10 M24 35 h10" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="quiz-pick-kicker">Quiz two</span><h3>Myth or Neuroscience?</h3><p>Seven claims about the brain. True, false, or unsettled?</p><span class="card-link">Start quiz two</span></a></div></div>
+      <div class="row row-cols-1 row-cols-sm-2 g-3 quiz-picks-row"><div class="col"><a class="card h-100 start-card quiz-pick" href="#quiz-one"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><circle cx="21" cy="21" r="12" fill="var(--color-gold-soft)"/><circle cx="21" cy="21" r="12" fill="none" stroke="var(--color-coral-punch)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 30 l10 10" fill="none" stroke="var(--color-slate-punch)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="quiz-pick-kicker">Quiz one</span><h3>Find Devices Worth Exploring</h3><p>Eight questions about your days. About two minutes.</p><span class="card-link">Start quiz one</span></a></div><div class="col"><a class="card h-100 start-card quiz-pick" href="#quiz-two"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><rect x="8" y="6" width="32" height="37" rx="4" fill="var(--color-slate-soft)"/><path d="M13 15 l2.5 2.5 l4 -4.5 M13 25 l2.5 2.5 l4 -4.5 M13 35 l2.5 2.5 l4 -4.5" fill="none" stroke="var(--color-coral-punch)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 15 h10 M24 25 h10 M24 35 h10" fill="none" stroke="var(--color-white)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="quiz-pick-kicker">Quiz two</span><h3>Myth or Neuroscience?</h3><p>Seven claims about the brain. True, false, or unsettled?</p><span class="card-link">Start quiz two</span></a></div></div>
     </div>
   </div>
 </section>
 
 <section class="quiz-block" id="quiz-one" aria-labelledby="quiz-one-title">
-<div class="container container-narrow" style="padding-bottom:20px;">
+<div class="container container-narrow" style="padding-bottom:1.25rem;">
   <span class="kicker">Quiz one</span>
-  <div class="section-heading quiz-head"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><circle cx="21" cy="21" r="12" fill="#E3CD8E"/><circle cx="21" cy="21" r="12" fill="none" stroke="#E0603F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 30 l10 10" fill="none" stroke="#3E6FC2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 id="quiz-one-title">Find Devices Worth Exploring</h2>
+  <div class="section-heading quiz-head"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><circle cx="21" cy="21" r="12" fill="var(--color-gold-soft)"/><circle cx="21" cy="21" r="12" fill="none" stroke="var(--color-coral-punch)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 30 l10 10" fill="none" stroke="var(--color-slate-punch)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 id="quiz-one-title">Find Devices Worth Exploring</h2>
     <div class="rule"></div>
   </div>
   <p class="quiz-intro">Most neurotech buying guides start with the hardware. This one starts with your Tuesday night. Answer eight questions to see which kinds of consumer neurotech fit your life, what the research supports, and what to try before you spend anything.</p>
@@ -136,21 +138,21 @@
 </section>
 
 <svg class="wave" viewBox="0 0 1440 52" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <path d="M0 26 C240 52 480 0 720 26 C960 52 1200 0 1440 26 L1440 52 L0 52 Z" fill="#EDE1D0"/>
+  <path d="M0 26 C240 52 480 0 720 26 C960 52 1200 0 1440 26 L1440 52 L0 52 Z" fill="var(--color-band-tan)"/>
 </svg>
 
-<section class="quiz-block" id="quiz-two" aria-labelledby="quiz-two-title" style="background:var(--tan-deep); padding: 26px 0 70px;">
+<section class="quiz-block" id="quiz-two" aria-labelledby="quiz-two-title" style="background:var(--tan-deep); padding: 1.625rem 0 4.375rem;">
   <div class="container container-narrow">
     <span class="kicker">Quiz two</span>
-    <div class="section-heading quiz-head"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><rect x="8" y="6" width="32" height="37" rx="4" fill="#A9BAD6"/><path d="M13 15 l2.5 2.5 l4 -4.5 M13 25 l2.5 2.5 l4 -4.5 M13 35 l2.5 2.5 l4 -4.5" fill="none" stroke="#E0603F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 15 h10 M24 25 h10 M24 35 h10" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <div class="section-heading quiz-head"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><rect x="8" y="6" width="32" height="37" rx="4" fill="var(--color-slate-soft)"/><path d="M13 15 l2.5 2.5 l4 -4.5 M13 25 l2.5 2.5 l4 -4.5 M13 35 l2.5 2.5 l4 -4.5" fill="none" stroke="var(--color-coral-punch)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 15 h10 M24 25 h10 M24 35 h10" fill="none" stroke="var(--color-white)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <h2 id="quiz-two-title">Myth or Neuroscience?</h2>
       <div class="rule"></div>
     </div>
-    <p style="color:var(--ink-soft); max-width:660px;">Seven claims about the brain. Some are repeated constantly and wrong. One is unsettled, which is the most interesting kind. Good for a classroom warm-up, a dinner party, or settling an argument with your brother-in-law.</p>
+    <p style="color:var(--ink-soft); max-width:41.25rem;">Seven claims about the brain. Some are repeated constantly and wrong. One is unsettled, which is the most interesting kind. Good for a classroom warm-up, a dinner party, or settling an argument with your brother-in-law.</p>
 
-    <div id="tfList" style="margin-top:28px;"></div>
+    <div id="tfList" style="margin-top:1.75rem;"></div>
 
-    <p id="tfScore" style="font-weight:700; color:var(--ink); margin-top:22px;" aria-live="polite"></p>
+    <p id="tfScore" style="font-weight:700; color:var(--ink); margin-top:1.375rem;" aria-live="polite"></p>
   </div>
 </section>
 
@@ -163,20 +165,29 @@
 </section>
 
 </main>
-
-<!-- ===== Site footer (the same on every page). Styles: assets/bc-bootstrap.css, section 7. ===== -->
+<!-- Site footer. Used on every page. Exhibit pages add their exhibit list above these links. -->
 <footer class="site-footer">
   <div class="container">
+    
     <nav class="footer-nav" aria-label="Footer">
-      <a href="index.html">Home</a><a href="museum.html">Museum</a><a href="quiz.html">Quizzes</a><a href="resources.html">Resources</a><a href="teach.html">Teach</a><a href="team.html">Team</a>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="team.html">Team</a>
+      <a href="quiz.html" aria-current="page">Quizzes</a>
+      <a href="museum.html">Museum</a>
+      <a href="teach.html">Teach</a>
+      <a href="resources.html">Resources</a>
+      <a href="sponsors.html">Sponsors</a>
+      <a href="newsletter.html">Newsletter</a>
     </nav>
-    <div class="foot-brand-row"><a class="foot-brand" href="index.html" aria-label="BrainsConnected: Home"><svg class="brand-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M20.0 41.0 Q27.4 42.5 28.3 35.0 Q29.3 27.5 36.7 29.0 Q44.0 30.5 45.0 23.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><path d="M45.0 23.0 Q39.3 26.8 44.7 31.0 Q50.0 35.2 44.3 39.0 Q38.7 42.8 44.0 47.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><path d="M20.0 41.0 Q22.9 46.4 28.0 43.0 Q33.1 39.6 36.0 45.0 Q38.9 50.4 44.0 47.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><circle cx="19" cy="41" r="11" fill="#C1694F"/><circle cx="46" cy="22" r="8.5" fill="#C9A84C"/><circle cx="44" cy="48" r="6" fill="#8B9199"/></svg><span class="foot-word"><span class="foot-name"><span class="fb">Brains</span><span class="fc">Connected</span></span><span class="foot-tag">The Nexus for Consumer Neurotech Buyers</span></span></a></div>
+    <div class="foot-brand-row"><a class="foot-brand" href="index.html" aria-label="BrainsConnected: Home"><svg class="brand-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M20.0 41.0 Q27.4 42.5 28.3 35.0 Q29.3 27.5 36.7 29.0 Q44.0 30.5 45.0 23.0" fill="none" stroke="var(--color-silver-line)" stroke-width="2.4" stroke-linecap="round"/><path d="M45.0 23.0 Q39.3 26.8 44.7 31.0 Q50.0 35.2 44.3 39.0 Q38.7 42.8 44.0 47.0" fill="none" stroke="var(--color-silver-line)" stroke-width="2.4" stroke-linecap="round"/><path d="M20.0 41.0 Q22.9 46.4 28.0 43.0 Q33.1 39.6 36.0 45.0 Q38.9 50.4 44.0 47.0" fill="none" stroke="var(--color-silver-line)" stroke-width="2.4" stroke-linecap="round"/><circle cx="19" cy="41" r="11" fill="var(--color-logo-coral)"/><circle cx="46" cy="22" r="8.5" fill="var(--color-logo-gold)"/><circle cx="44" cy="48" r="6" fill="var(--color-logo-silver)"/></svg><span class="foot-word"><span class="foot-name"><span class="fb">Brains</span><span class="fc">Connected</span></span><span class="foot-tag">The Nexus for Consumer Neurotech Buyers</span></span></a></div>
     <p class="foot-address">BrainsConnected, 461 Second St. #124, San Francisco, CA 94107 &middot; <a href="tel:+14155461259">415 546 1259</a></p>
     <div class="social-row"><a href="https://twitter.com/neurotechwriter" aria-label="X, formerly Twitter">X</a><a href="https://www.linkedin.com/company/neurotechreports/" aria-label="LinkedIn">in</a></div>
     <p class="fine">Follow @brainsconnected &middot; brainsconnected.com &middot; &copy; 2026 BrainsConnected. All rights reserved.</p>
   </div>
 </footer>
 
+<script src="assets/bootstrap/bootstrap.bundle.min.js"></script>
 <script>
 (function () {
   "use strict";
@@ -269,7 +280,7 @@
     focus: {
       name: "Focus & Flow",
       tagline: "Attention, measured",
-      color: "#C1694F",
+      color: "var(--color-logo-coral)",
       blurb: "You are not looking for a wellness experience, you are looking for evidence that your attention is doing what you think it is doing. This corner of neurotech is about measurement first: devices that track markers of focus during work sessions and give you a record you can argue with.",
       evidence: ["mixed", "Mixed evidence"],
       evidenceNote: "Neurofeedback for attention has decades of research behind it and a persistent replication problem. Studies that blind participants properly tend to find smaller effects than open-label ones. Treat any device promising ADHD-grade improvement with real suspicion, and treat the metrics as a mirror rather than a diagnosis.",
@@ -284,7 +295,7 @@
     sleep: {
       name: "Sleep & Dreams",
       tagline: "The overnight shift",
-      color: "#8B9199",
+      color: "var(--color-logo-silver)",
       blurb: "Sleep is the one place consumer neurotech has the cleanest shot, because you are lying still for eight hours and the signals are large and well characterized. It is also where the gap between tracking and improving is widest, and the most interesting experimental work is happening.",
       evidence: ["solid", "Strongest signal"],
       evidenceNote: "Sleep staging from EEG is well established, and consumer devices have gotten respectably close to lab polysomnography for coarse staging. Interventions are a different story: acoustic stimulation during deep sleep has real published support, while most \u201csleep optimization\u201d claims stack far more inference on top of the measurement than the measurement can carry.",
@@ -299,7 +310,7 @@
     calm: {
       name: "Calm & Regulation",
       tagline: "Noticing before it is a problem",
-      color: "#C9A84C",
+      color: "var(--color-logo-gold)",
       blurb: "You want an early warning system. The useful devices in this category are not trying to make you calm, they are trying to make your own state legible to you sooner than you would notice unaided, which turns out to be the harder and more valuable problem.",
       evidence: ["mixed", "Mixed evidence"],
       evidenceNote: "Heart rate variability and breath-linked biofeedback have decent support for short-term physiological effects. EEG-based meditation feedback has enthusiastic users and thin controlled evidence, partly because a good control condition for \u201cmeditating with a gadget\u201d is hard to design. The practice may matter more than the hardware.",
@@ -314,7 +325,7 @@
     play: {
       name: "Play & Control",
       tagline: "Brains as input devices",
-      color: "#C1694F",
+      color: "var(--color-logo-coral)",
       blurb: "You are less interested in optimizing yourself than in what happens when a brain or muscle signal becomes a controller. This is the most honest corner of consumer neurotech, because the demo either works or it does not and no wellness framing can paper over the difference.",
       evidence: ["early", "Early but honest"],
       evidenceNote: "Non-invasive control is real but low-bandwidth. Neural wristbands reading muscle signals at the forearm are dramatically more responsive than anything reading through the skull, which is why that is where the mainstream input work has gone. Consumer EEG control is closer to a well-executed party trick than a mouse replacement, and it is still a good time.",
@@ -329,7 +340,7 @@
     body: {
       name: "Body & Recovery",
       tagline: "The nervous system below the neck",
-      color: "#8B9199",
+      color: "var(--color-logo-silver)",
       blurb: "Your nervous system does not stop at your skull, and neither does neurotech. This category covers stimulation and sensing aimed at recovery, pain, and physical regulation. It is the corner where the medical device world and the consumer world overlap most, which cuts both ways.",
       evidence: ["mixed", "Depends heavily on the claim"],
       evidenceNote: "Some of this has serious clinical backing and regulatory clearance behind specific claims. Some of it is the same electrode with a lifestyle label and no clearance at all. The technology is not the variable, the specific claim is. Two devices can be electrically near-identical and have completely different evidence behind what they say they do.",
@@ -344,7 +355,7 @@
     make: {
       name: "Curiosity & Making",
       tagline: "Give me the raw signal",
-      color: "#C9A84C",
+      color: "var(--color-logo-gold)",
       blurb: "You do not want a wellness product, you want an instrument. The good news: this is the best-served corner of neurotech for the money, because open hardware and open software communities have been building here for fifteen years and the tooling is excellent.",
       evidence: ["solid", "The tooling is real"],
       evidenceNote: "No claims to evaluate here, which is the appeal. Open EEG hardware plus mature signal processing libraries will teach you more about what these devices can and cannot do in a weekend than any amount of reading. You will also develop a useful allergy to marketing copy, because you will have seen how much of the signal is jaw clench.",
@@ -480,7 +491,7 @@
       '<div class="quiz-shell">' +
         '<div class="result-head">' +
           '<span class="result-badge" style="background:' + top.color + '22;">' +
-            '<span class="dot" style="width:26px;height:26px;background:' + top.color + ';"></span>' +
+            '<span class="dot" style="width:1.625rem;height:1.625rem;background:' + top.color + ';"></span>' +
           '</span>' +
           '<div>' +
             '<h3>' + top.name + '</h3>' +
@@ -495,7 +506,7 @@
           '<p>' + top.evidenceNote + '</p>' +
 
           '<h4>What to Look At</h4>' +
-          '<ul style="color:var(--ink-soft); padding-left:20px;">' + lookList + '</ul>' +
+          '<ul style="color:var(--ink-soft); padding-left:1.25rem;">' + lookList + '</ul>' +
 
           '<div class="callout coral">' +
             '<h4>Try This First, for Free</h4>' +
@@ -512,12 +523,12 @@
           '<p style="font-size:0.92rem;">Nobody is one category. Your second-strongest pull was <strong>' + second.name + '</strong>, and the overlap between your top two is usually where the device you keep wearing lives.</p>' +
           bars +
 
-          '<div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:30px;">' +
+          '<div style="display:flex; gap:0.875rem; flex-wrap:wrap; margin-top:1.875rem;">' +
             '<a href="resources.html" class="btn btn-primary">See the resource shelf</a>' +
             '<button type="button" class="btn btn-outline-primary" id="againBtn">Take it again</button>' +
           '</div>' +
 
-          '<p style="font-size:0.82rem; color:var(--silver-text); margin-top:26px;">This quiz is orientation, not diagnosis or medical advice. It reflects the state of published evidence as our editors read it, and we update it as that changes. Disagree with a call? Tell us, and bring the paper.</p>' +
+          '<p style="font-size:0.82rem; color:var(--silver-text); margin-top:1.625rem;">This quiz is orientation, not diagnosis or medical advice. It reflects the state of published evidence as our editors read it, and we update it as that changes. Disagree with a call? Tell us, and bring the paper.</p>' +
         '</div>' +
       '</div>';
 
@@ -634,6 +645,5 @@
 
 })();
 </script>
-
 </body>
 </html>

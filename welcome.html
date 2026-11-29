@@ -1,8 +1,21 @@
+<!-- Built from src/pages/welcome.html. Edit that file, then run npm run build. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
+<!-- Preview build: keep this tag so the GitHub Pages preview is not indexed in place of brainsconnected.com. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="">
+<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="assets/colors.css">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/bc-bootstrap.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="assets/bc-color.js"></script>
+<script>document.querySelector('meta[name="theme-color"]').setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--color-page-tan").trim());</script>
 <!--
   BrainsConnected welcome letter
   Takeaway: Jim Cavuoto welcomes readers and says where BrainsConnected is going, who is behind it, and how to take part.
@@ -11,9 +24,7 @@
   Links in: the "A Welcome Message from Our Founder and Editor" story card on index.html.
   Accuracy ledger: letter text carried over unchanged from the previous home page.
 -->
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Jim Cavuoto">
-<meta name="theme-color" content="#F5EDE1">
 <title>A welcome from our founder · BrainsConnected</title>
 <meta name="description" content="Jim Cavuoto on why BrainsConnected exists: this team is joining its third technology revolution as co-creators.">
 <meta property="og:title" content="A welcome from our founder · BrainsConnected">
@@ -22,67 +33,57 @@
 <meta property="og:site_name" content="BrainsConnected">
 <meta property="og:image" content="https://brainsconnected.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
-<link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/bc-bootstrap.css">
 <link rel="stylesheet" href="assets/site.css">
-<script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
 <script src="assets/site.js" defer></script>
 </head>
 <body>
-
 <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
-
-<!-- ===== Site header (the same on every page; copy changes to all pages) =====
-     Logo on the left; the hamburger button in the upper right opens the whole menu as a dropdown on every
-     screen size. On laptops and wider the menu row also shows under the logo, with Museum and Teach grouped
-     under Discover. Bootstrap runs both dropdowns (data-bs-toggle="dropdown"); styles: assets/bc-bootstrap.css,
-     section 5. -->
+<!-- Site header: logo and the top menu. Used on every page. The menu itself is nav.html. -->
 <header class="site-header">
   <nav class="navbar navbar-expand-lg" aria-label="Main">
     <div class="container">
       <a class="navbar-brand brand" href="index.html" aria-label="BrainsConnected, The Nexus for Consumer Neurotech Buyers: Home">
-        <svg class="brand-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M20.0 41.0 Q27.4 42.5 28.3 35.0 Q29.3 27.5 36.7 29.0 Q44.0 30.5 45.0 23.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><path d="M45.0 23.0 Q39.3 26.8 44.7 31.0 Q50.0 35.2 44.3 39.0 Q38.7 42.8 44.0 47.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><path d="M20.0 41.0 Q22.9 46.4 28.0 43.0 Q33.1 39.6 36.0 45.0 Q38.9 50.4 44.0 47.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><circle cx="19" cy="41" r="11" fill="#C1694F"/><circle cx="46" cy="22" r="8.5" fill="#C9A84C"/><circle cx="44" cy="48" r="6" fill="#8B9199"/></svg>
+        <svg class="brand-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M20.0 41.0 Q27.4 42.5 28.3 35.0 Q29.3 27.5 36.7 29.0 Q44.0 30.5 45.0 23.0" fill="none" stroke="var(--color-silver-line)" stroke-width="2.4" stroke-linecap="round"/><path d="M45.0 23.0 Q39.3 26.8 44.7 31.0 Q50.0 35.2 44.3 39.0 Q38.7 42.8 44.0 47.0" fill="none" stroke="var(--color-silver-line)" stroke-width="2.4" stroke-linecap="round"/><path d="M20.0 41.0 Q22.9 46.4 28.0 43.0 Q33.1 39.6 36.0 45.0 Q38.9 50.4 44.0 47.0" fill="none" stroke="var(--color-silver-line)" stroke-width="2.4" stroke-linecap="round"/><circle cx="19" cy="41" r="11" fill="var(--color-logo-coral)"/><circle cx="46" cy="22" r="8.5" fill="var(--color-logo-gold)"/><circle cx="44" cy="48" r="6" fill="var(--color-logo-silver)"/></svg>
         <span class="brand-text"><span class="h1"><span class="brand-brains">Brains</span><span class="brand-connected">Connected</span></span><span class="brand-tag">The Nexus for Consumer Neurotech Buyers</span></span>
       </a>
-      <!-- Hamburger menu: always in the upper right -->
-      <div class="dropdown site-menu">
-        <button class="site-menu-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Site menu">
-          <span class="site-menu-icon" aria-hidden="true"><span></span></span>
-        </button>
-        <ul class="dropdown-menu dropdown-menu-end">
-          <li><a class="dropdown-item" href="index.html">Home</a></li>
-          <li><hr class="dropdown-divider"></li>
-          <li><span class="dropdown-header">Discover</span></li>
-          <li><a class="dropdown-item" href="museum.html">Museum</a></li>
-          <li><a class="dropdown-item" href="teach.html">Teach</a></li>
-          <li><hr class="dropdown-divider"></li>
-          <li><a class="dropdown-item" href="quiz.html">Quizzes</a></li>
-          <li><a class="dropdown-item" href="resources.html">Resources</a></li>
-          <li><a class="dropdown-item" href="join.html">Connect</a></li>
-          <li><a class="dropdown-item" href="team.html">Team</a></li>
-          <li class="site-menu-signup"><a class="btn btn-primary w-100" href="join.html">Sign up for our free newsletter</a></li>
-        </ul>
-      </div>
-      <!-- Menu row: laptops and wider (992px and up); hidden on smaller screens, where the hamburger is the menu -->
-      <ul class="navbar-nav site-nav-row d-none d-lg-flex">
-        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-        <li class="nav-item dropdown">
-          <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Discover</button>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="museum.html">Museum</a></li>
-            <li><a class="dropdown-item" href="teach.html">Teach</a></li>
-          </ul>
-        </li>
-        <li class="nav-item"><a class="nav-link" href="quiz.html">Quizzes</a></li>
-        <li class="nav-item"><a class="nav-link" href="resources.html">Resources</a></li>
-        <li class="nav-item"><a class="nav-link" href="join.html">Connect</a></li>
-        <li class="nav-item"><a class="nav-link" href="team.html">Team</a></li>
-        <li class="nav-item nav-signup"><a class="btn btn-primary" href="join.html">Sign up for our free newsletter</a></li>
-      </ul>
+      <!-- Top menu. Edit this file to change the menu on every page.
+     The build prefixes links for pages inside folders and marks the current page. -->
+<div class="dropdown site-menu">
+  <button class="site-menu-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Site menu">
+    <span class="site-menu-icon" aria-hidden="true"><span></span></span>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><a class="dropdown-item" href="index.html">Home</a></li>
+    <li><a class="dropdown-item" href="about.html">About</a></li>
+    <li><a class="dropdown-item" href="team.html">Team</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><span class="dropdown-header">Discover</span></li>
+    <li><a class="dropdown-item" href="quiz.html">Quizzes</a></li>
+    <li><a class="dropdown-item" href="museum.html">Museum</a></li>
+    <li><a class="dropdown-item" href="teach.html">Teach</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="resources.html">Resources</a></li>
+    <li><a class="dropdown-item" href="sponsors.html">Sponsors</a></li>
+    <li><a class="dropdown-item" href="newsletter.html">Newsletter</a></li>
+  </ul>
+</div>
+<ul class="navbar-nav site-nav-row d-none d-lg-flex">
+  <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+  <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+  <li class="nav-item"><a class="nav-link" href="team.html">Team</a></li>
+  <li class="nav-item dropdown">
+    <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Discover</button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="quiz.html">Quizzes</a></li>
+      <li><a class="dropdown-item" href="museum.html">Museum</a></li>
+      <li><a class="dropdown-item" href="teach.html">Teach</a></li>
+    </ul>
+  </li>
+  <li class="nav-item"><a class="nav-link" href="resources.html">Resources</a></li>
+  <li class="nav-item"><a class="nav-link" href="sponsors.html">Sponsors</a></li>
+  <li class="nav-item"><a class="nav-link" href="newsletter.html">Newsletter</a></li>
+</ul>
+
     </div>
   </nav>
 </header>
@@ -118,18 +119,29 @@
 </main>
 
 <!-- ===== Footer (shared with every page) ===== -->
-<!-- ===== Site footer (the same on every page). Styles: assets/bc-bootstrap.css, section 7. ===== -->
+<!-- Site footer. Used on every page. Exhibit pages add their exhibit list above these links. -->
 <footer class="site-footer">
   <div class="container">
+    
     <nav class="footer-nav" aria-label="Footer">
-      <a href="index.html">Home</a><a href="museum.html">Museum</a><a href="quiz.html">Quizzes</a><a href="resources.html">Resources</a><a href="teach.html">Teach</a><a href="team.html">Team</a>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="team.html">Team</a>
+      <a href="quiz.html">Quizzes</a>
+      <a href="museum.html">Museum</a>
+      <a href="teach.html">Teach</a>
+      <a href="resources.html">Resources</a>
+      <a href="sponsors.html">Sponsors</a>
+      <a href="newsletter.html">Newsletter</a>
     </nav>
-    <div class="foot-brand-row"><a class="foot-brand" href="index.html" aria-label="BrainsConnected: Home"><svg class="brand-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M20.0 41.0 Q27.4 42.5 28.3 35.0 Q29.3 27.5 36.7 29.0 Q44.0 30.5 45.0 23.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><path d="M45.0 23.0 Q39.3 26.8 44.7 31.0 Q50.0 35.2 44.3 39.0 Q38.7 42.8 44.0 47.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><path d="M20.0 41.0 Q22.9 46.4 28.0 43.0 Q33.1 39.6 36.0 45.0 Q38.9 50.4 44.0 47.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><circle cx="19" cy="41" r="11" fill="#C1694F"/><circle cx="46" cy="22" r="8.5" fill="#C9A84C"/><circle cx="44" cy="48" r="6" fill="#8B9199"/></svg><span class="foot-word"><span class="foot-name"><span class="fb">Brains</span><span class="fc">Connected</span></span><span class="foot-tag">The Nexus for Consumer Neurotech Buyers</span></span></a></div>
+    <div class="foot-brand-row"><a class="foot-brand" href="index.html" aria-label="BrainsConnected: Home"><svg class="brand-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M20.0 41.0 Q27.4 42.5 28.3 35.0 Q29.3 27.5 36.7 29.0 Q44.0 30.5 45.0 23.0" fill="none" stroke="var(--color-silver-line)" stroke-width="2.4" stroke-linecap="round"/><path d="M45.0 23.0 Q39.3 26.8 44.7 31.0 Q50.0 35.2 44.3 39.0 Q38.7 42.8 44.0 47.0" fill="none" stroke="var(--color-silver-line)" stroke-width="2.4" stroke-linecap="round"/><path d="M20.0 41.0 Q22.9 46.4 28.0 43.0 Q33.1 39.6 36.0 45.0 Q38.9 50.4 44.0 47.0" fill="none" stroke="var(--color-silver-line)" stroke-width="2.4" stroke-linecap="round"/><circle cx="19" cy="41" r="11" fill="var(--color-logo-coral)"/><circle cx="46" cy="22" r="8.5" fill="var(--color-logo-gold)"/><circle cx="44" cy="48" r="6" fill="var(--color-logo-silver)"/></svg><span class="foot-word"><span class="foot-name"><span class="fb">Brains</span><span class="fc">Connected</span></span><span class="foot-tag">The Nexus for Consumer Neurotech Buyers</span></span></a></div>
     <p class="foot-address">BrainsConnected, 461 Second St. #124, San Francisco, CA 94107 &middot; <a href="tel:+14155461259">415 546 1259</a></p>
     <div class="social-row"><a href="https://twitter.com/neurotechwriter" aria-label="X, formerly Twitter">X</a><a href="https://www.linkedin.com/company/neurotechreports/" aria-label="LinkedIn">in</a></div>
     <p class="fine">Follow @brainsconnected &middot; brainsconnected.com &middot; &copy; 2026 BrainsConnected. All rights reserved.</p>
   </div>
 </footer>
+
+<script src="assets/bootstrap/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

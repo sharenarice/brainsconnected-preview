@@ -18,13 +18,13 @@
    WAVE GENERATORS
    ============================================================ */
 
-/* Trace colors match the videos: recorded signals in trace gold (#9C7C26, the video engine's C.goldTrace);
+/* Trace colors match the videos: recorded signals in trace gold (var(--color-gold-trace), the video engine's C.goldTrace);
    coral marks the part a panel is about. Names say the role, not a color (renamed November 26, 2026). */
 const palette = {
-    trace: '#9C7C26',
-    inkSoft: '#5A5348',
-    coral: '#C1694F',
-    grid: 'rgba(43,38,32,0.06)'
+    trace: bcColor('--color-gold-trace'),
+    inkSoft: bcColor('--color-ink-soft'),
+    coral: bcColor('--color-logo-coral'),
+    grid: bcColor('--color-ink', 0.06)
 };
 
 function drawGrid(ctx, w, hFull, divs = 8) {
@@ -189,14 +189,14 @@ function scaleBars(ctx, w, h, gain, unit, win, opts = {}) {
   const maxPx = Math.min(opts.maxPx || 26, SCALE_STRIP - 8), val = niceBar(maxPx / gain), px = val * gain;
   const tVal = opts.tBar || niceBar(win / 4), tpx = tVal / win * w;
   const x0 = opts.x0 || 10, y0 = h - 6;
-  ctx.strokeStyle = 'rgba(43,38,32,0.75)'; ctx.lineWidth = 1.5;
+  ctx.strokeStyle = bcColor('--color-ink', 0.75); ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.moveTo(x0, y0 - px); ctx.lineTo(x0, y0); ctx.lineTo(x0 + tpx, y0); ctx.stroke();
-  ctx.fillStyle = 'rgba(43,38,32,0.85)'; ctx.font = '600 14px "Atkinson Hyperlegible Next", sans-serif';
+  ctx.fillStyle = bcColor('--color-ink', 0.85); ctx.font = '600 14px "Atkinson Hyperlegible Next", sans-serif';
   // words sit to the right of both bars, on clear ground inside the strip
   ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
   ctx.fillText(`bars: ${val} ${unit} tall, ${tVal >= 1 ? tVal + ' s' : Math.round(tVal * 1000) + ' ms'} wide`, x0 + tpx + 12, y0 - 2);
 }
-function label(ctx, text, x, y, align = 'right', color = 'rgba(43,38,32,0.85)', size = 11) {
+function label(ctx, text, x, y, align = 'right', color = bcColor('--color-ink', 0.85), size = 11) {
   ctx.fillStyle = color; ctx.font = `600 ${size}px "Atkinson Hyperlegible Next", sans-serif`; ctx.textAlign = align; ctx.textBaseline = 'top'; ctx.fillText(text, x, y);
 }
 
@@ -230,10 +230,10 @@ function setupCanvas(canvas) {
     window.addEventListener('resize', resize);
 
     const layers = [
-        { freq: 0.6, amp: 50, speed: 0.6, color: 'rgba(201,168,76, 0.55)', width: 1.2 },
-        { freq: 1.4, amp: 32, speed: 0.9, color: 'rgba(43,38,32,0.35)', width: 1 },
-        { freq: 2.6, amp: 18, speed: 1.4, color: 'rgba(193,105,79, 0.45)', width: 0.8 },
-        { freq: 4.0, amp: 12, speed: 2.0, color: 'rgba(201,168,76, 0.3)', width: 0.6 }
+        { freq: 0.6, amp: 50, speed: 0.6, color: bcColor('--color-logo-gold', 0.55), width: 1.2 },
+        { freq: 1.4, amp: 32, speed: 0.9, color: bcColor('--color-ink', 0.35), width: 1 },
+        { freq: 2.6, amp: 18, speed: 1.4, color: bcColor('--color-logo-coral', 0.45), width: 0.8 },
+        { freq: 4.0, amp: 12, speed: 2.0, color: bcColor('--color-logo-gold', 0.3), width: 0.6 }
     ];
 
     let t = 0;
@@ -293,13 +293,13 @@ function setupCanvas(canvas) {
     function frame() {
         ctx.clearRect(0, 0, w, h);
         drawGrid(ctx, w, h, 6);
-        ctx.strokeStyle = 'rgba(43,38,32,0.15)'; ctx.lineWidth = 1;
+        ctx.strokeStyle = bcColor('--color-ink', 0.15); ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(0, plotH(h) / 2); ctx.lineTo(w, plotH(h) / 2); ctx.stroke();
         // one second of a pure rhythm: the number of cycles on screen equals the frequency in Hz
         const tNow = NOW();
         drawSignal(ctx, w, h, tt => Math.sin(2 * Math.PI * frequency * tt), tNow, 1, (plotH(h) / 2 - 14) * amplitude, { width: 2.5 });
         // one second ruler across the strip; its words live in #anatomy-note below the canvas
-        ctx.strokeStyle = 'rgba(43,38,32,0.75)'; ctx.lineWidth = 1.5;
+        ctx.strokeStyle = bcColor('--color-ink', 0.75); ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.moveTo(0, h - 14); ctx.lineTo(w, h - 14); ctx.moveTo(1, h - 22); ctx.lineTo(1, h - 6); ctx.moveTo(w - 1, h - 22); ctx.lineTo(w - 1, h - 6); ctx.stroke();
         const note = document.getElementById('anatomy-note');
         const txt = `Ruler under the wave = 1 second. You see ${frequency % 1 ? frequency.toFixed(1) : frequency} cycles, so this wave runs at ${frequency % 1 ? frequency.toFixed(1) : frequency} Hz.`;
@@ -432,7 +432,7 @@ const waveData = {
     function frame() {
         ctx.clearRect(0, 0, w, h);
         drawGrid(ctx, w, h, 8);
-        ctx.strokeStyle = 'rgba(43,38,32,0.15)'; ctx.lineWidth = 1;
+        ctx.strokeStyle = bcColor('--color-ink', 0.15); ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(0, plotH(h) / 2); ctx.lineTo(w, plotH(h) / 2); ctx.stroke();
         const B = Physio.BANDS[current], win = 2;
         const gain = (plotH(h) * 0.4) / (3 * B.rms);   // each band scaled to fill the panel; the scale bar shows its true size
@@ -477,9 +477,9 @@ const waveData = {
     });
     updateSpeed();
 
-    const COL_LEFT = '#E3CD8E';   // green, left RSG
-    const COL_RIGHT = '#DDA391';  // red, right RSG
-    const COL_THETA = 'rgba(201,168,76, 0.55)';
+    const COL_LEFT = bcColor('--color-gold-soft');   // green, left RSG
+    const COL_RIGHT = bcColor('--color-coral-soft');  // red, right RSG
+    const COL_THETA = bcColor('--color-logo-gold', 0.55);
 
     let t = 0;
     function frame() {
@@ -493,7 +493,7 @@ const waveData = {
         const yTheta = h * 0.92;
 
         // baselines
-        ctx.strokeStyle = 'rgba(43,38,32,0.10)';
+        ctx.strokeStyle = bcColor('--color-ink', 0.10);
         ctx.lineWidth = 1;
         [yLeft, yRight].forEach(yb => {
             ctx.beginPath(); ctx.moveTo(0, yb); ctx.lineTo(w, yb); ctx.stroke();
@@ -535,7 +535,7 @@ const waveData = {
         ctx.stroke();
 
         // small theta label
-        ctx.fillStyle = 'rgba(201,168,76, 0.55)';
+        ctx.fillStyle = bcColor('--color-logo-gold', 0.55);
         ctx.font = '10px "Atkinson Hyperlegible Next", sans-serif';
         ctx.fillText('θ', 6, yTheta - thetaAmp - 4);
 
@@ -576,7 +576,7 @@ const waveData = {
 
         // sweep cursor
         const cursorX = ((t * 30) % (w + 60)) - 30;
-        ctx.strokeStyle = 'rgba(201,168,76, 0.22)';
+        ctx.strokeStyle = bcColor('--color-logo-gold', 0.22);
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(cursorX, 0);
@@ -697,7 +697,7 @@ function startBeyondAnimation(canvas, type, seed, stateEl, figEl) {
         const riding = type === 'spindle' ? (t) => { const tl = ((t % 17) + 17) % 17; return [0.8, 4.6, 8.1, 12.4, 15.9].some(c => Math.abs(tl - c) < 0.6); }
                      : type === 'emg' ? (t) => emg.burst(t) > 0.5 : null;
         if (riding) {
-            ctx.fillStyle = 'rgba(224, 200, 134, 0.55)';   // gold soft, kept just under the light look remap (which turns near white fills to ink)
+            ctx.fillStyle = bcColor('--color-gold-wash', 0.55);   // gold soft, kept just under the light look remap (which turns near white fills to ink)
             let x0 = null; const n = Math.round(w);
             for (let i = 0; i <= n; i++) {
                 const on = i < n && riding(tNow - cfg.win + cfg.win * i / n);
@@ -726,7 +726,7 @@ function startBeyondAnimation(canvas, type, seed, stateEl, figEl) {
    ============================================================ */
 /* Method icons: monoline drawings in rounded tiles (headband on a head, earbud in an ear,
    near-infrared light path dashed in coral). */
-const BC_METHOD_ICON = {"EEG headband": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"2\" y=\"2\" width=\"60\" height=\"60\" rx=\"12\" fill=\"#F7F1E8\" stroke=\"#E6D9C6\" stroke-width=\"1.5\"/><g transform=\"translate(11.0 8.0) rotate(0.0) scale(0.33)\" fill=\"none\" stroke=\"none\" stroke-width=\"3.636\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(60 68) scale(1.28) translate(-107 -96)\"><path d=\"M92 136 C92 150 90 160 88 170 L122 170 C120 160 118 150 118 140 Z\" fill=\"#F0D6C2\"/><path d=\"M58 102 C58 68 84 50 112 52 C138 54 152 74 152 96 L160 108 C161 111 158 112 154 112 C154 118 154 122 152 126 C150 136 138 144 116 146 C84 148 58 132 58 102 Z\" fill=\"#F0D6C2\"/><path d=\"M60 104 C54 70 80 46 112 48 C134 50 148 60 152 76 C130 66 108 70 96 84 C88 96 86 112 86 128 C86 150 90 168 94 180 C84 192 64 192 56 180 C50 158 56 128 60 104 Z\" fill=\"#C9A84C\"/><circle cx=\"134\" cy=\"95\" r=\"3.6\" fill=\"#5A5348\"/><path d=\"M142 124 C145 126 148 126 150 124\" stroke=\"#5A5348\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M64 84 C84 66 120 60 150 70\" stroke=\"#C7CBCF\" stroke-width=\"7\" fill=\"none\"/><rect x=\"138\" y=\"58\" width=\"16\" height=\"16\" rx=\"6\" fill=\"#B87333\"/></g></g></svg>", "Ear EEG": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"2\" y=\"2\" width=\"60\" height=\"60\" rx=\"12\" fill=\"#F7F1E8\" stroke=\"#E6D9C6\" stroke-width=\"1.5\"/><g fill=\"none\" stroke=\"#5A5348\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M24 48 C19 41 17 32 19 23 C21 13 32 8 41 11 C50 14 52 24 48 32 C45 38 39 39 38 45 C37 51 31 54 27 51\" fill=\"#F0D6C2\"/>\n<path d=\"M30 22 C34 18 41 19 43 24\"/><circle cx=\"34\" cy=\"32\" r=\"5.5\" fill=\"#B87333\"/><path d=\"M34 37.5 L34 50\"/></g></svg>", "fNIRS headband": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"2\" y=\"2\" width=\"60\" height=\"60\" rx=\"12\" fill=\"#F7F1E8\" stroke=\"#E6D9C6\" stroke-width=\"1.5\"/><g transform=\"translate(11.0 8.0) rotate(0.0) scale(0.33)\" fill=\"none\" stroke=\"none\" stroke-width=\"3.636\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(60 68) scale(1.28) translate(-107 -96)\"><path d=\"M92 136 C92 150 90 160 88 170 L122 170 C120 160 118 150 118 140 Z\" fill=\"#DDB08F\"/><path d=\"M58 102 C58 68 84 50 112 52 C138 54 152 74 152 96 L160 108 C161 111 158 112 154 112 C154 118 154 122 152 126 C150 136 138 144 116 146 C84 148 58 132 58 102 Z\" fill=\"#DDB08F\"/><path d=\"M94 100 C88 98 86 106 88 112 C90 118 96 118 98 114 Z\" fill=\"#C08E6C\"/><path d=\"M58 104 C56 70 82 46 112 48 C134 50 148 60 152 78 C140 70 126 68 114 72 C104 76 98 84 94 94 C90 104 86 112 80 118 C68 120 58 114 58 104 Z\" fill=\"#6B5A4E\"/><circle cx=\"134\" cy=\"95\" r=\"3.6\" fill=\"#5A5348\"/><path d=\"M142 124 C145 126 148 126 150 124\" stroke=\"#5A5348\" stroke-width=\"2.4\" fill=\"none\"/><circle cx=\"134\" cy=\"112\" r=\"6\" fill=\"#DDA391\" opacity=\"0.6\"/><path d=\"M64 84 C84 66 120 60 150 70\" stroke=\"#C7CBCF\" stroke-width=\"7\" fill=\"none\"/><rect x=\"138\" y=\"58\" width=\"16\" height=\"16\" rx=\"6\" fill=\"#B87333\"/></g></g><path d=\"M40 19 C41 29 46 29 47 19\" fill=\"none\" stroke=\"#9A4D36\" stroke-width=\"2\" stroke-dasharray=\"2.5 3\" stroke-linecap=\"round\"/></svg>"};
+const BC_METHOD_ICON = {"EEG headband": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"2\" y=\"2\" width=\"60\" height=\"60\" rx=\"12\" fill=\"var(--color-pale-amber-3)\" stroke=\"var(--color-border-tan)\" stroke-width=\"1.5\"/><g transform=\"translate(11.0 8.0) rotate(0.0) scale(0.33)\" fill=\"none\" stroke=\"none\" stroke-width=\"3.636\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(60 68) scale(1.28) translate(-107 -96)\"><path d=\"M92 136 C92 150 90 160 88 170 L122 170 C120 160 118 150 118 140 Z\" fill=\"var(--color-light-orange-3)\"/><path d=\"M58 102 C58 68 84 50 112 52 C138 54 152 74 152 96 L160 108 C161 111 158 112 154 112 C154 118 154 122 152 126 C150 136 138 144 116 146 C84 148 58 132 58 102 Z\" fill=\"var(--color-light-orange-3)\"/><path d=\"M60 104 C54 70 80 46 112 48 C134 50 148 60 152 76 C130 66 108 70 96 84 C88 96 86 112 86 128 C86 150 90 168 94 180 C84 192 64 192 56 180 C50 158 56 128 60 104 Z\" fill=\"var(--color-logo-gold)\"/><circle cx=\"134\" cy=\"95\" r=\"3.6\" fill=\"var(--color-ink-soft)\"/><path d=\"M142 124 C145 126 148 126 150 124\" stroke=\"var(--color-ink-soft)\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M64 84 C84 66 120 60 150 70\" stroke=\"var(--color-silver-line)\" stroke-width=\"7\" fill=\"none\"/><rect x=\"138\" y=\"58\" width=\"16\" height=\"16\" rx=\"6\" fill=\"var(--color-mid-orange)\"/></g></g></svg>", "Ear EEG": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"2\" y=\"2\" width=\"60\" height=\"60\" rx=\"12\" fill=\"var(--color-pale-amber-3)\" stroke=\"var(--color-border-tan)\" stroke-width=\"1.5\"/><g fill=\"none\" stroke=\"var(--color-ink-soft)\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M24 48 C19 41 17 32 19 23 C21 13 32 8 41 11 C50 14 52 24 48 32 C45 38 39 39 38 45 C37 51 31 54 27 51\" fill=\"var(--color-light-orange-3)\"/>\n<path d=\"M30 22 C34 18 41 19 43 24\"/><circle cx=\"34\" cy=\"32\" r=\"5.5\" fill=\"var(--color-mid-orange)\"/><path d=\"M34 37.5 L34 50\"/></g></svg>", "fNIRS headband": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"2\" y=\"2\" width=\"60\" height=\"60\" rx=\"12\" fill=\"var(--color-pale-amber-3)\" stroke=\"var(--color-border-tan)\" stroke-width=\"1.5\"/><g transform=\"translate(11.0 8.0) rotate(0.0) scale(0.33)\" fill=\"none\" stroke=\"none\" stroke-width=\"3.636\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(60 68) scale(1.28) translate(-107 -96)\"><path d=\"M92 136 C92 150 90 160 88 170 L122 170 C120 160 118 150 118 140 Z\" fill=\"var(--color-light-orange)\"/><path d=\"M58 102 C58 68 84 50 112 52 C138 54 152 74 152 96 L160 108 C161 111 158 112 154 112 C154 118 154 122 152 126 C150 136 138 144 116 146 C84 148 58 132 58 102 Z\" fill=\"var(--color-light-orange)\"/><path d=\"M94 100 C88 98 86 106 88 112 C90 118 96 118 98 114 Z\" fill=\"var(--color-mid-orange-2)\"/><path d=\"M58 104 C56 70 82 46 112 48 C134 50 148 60 152 78 C140 70 126 68 114 72 C104 76 98 84 94 94 C90 104 86 112 80 118 C68 120 58 114 58 104 Z\" fill=\"var(--color-deep-orange)\"/><circle cx=\"134\" cy=\"95\" r=\"3.6\" fill=\"var(--color-ink-soft)\"/><path d=\"M142 124 C145 126 148 126 150 124\" stroke=\"var(--color-ink-soft)\" stroke-width=\"2.4\" fill=\"none\"/><circle cx=\"134\" cy=\"112\" r=\"6\" fill=\"var(--color-coral-soft)\" opacity=\"0.6\"/><path d=\"M64 84 C84 66 120 60 150 70\" stroke=\"var(--color-silver-line)\" stroke-width=\"7\" fill=\"none\"/><rect x=\"138\" y=\"58\" width=\"16\" height=\"16\" rx=\"6\" fill=\"var(--color-mid-orange)\"/></g></g><path d=\"M40 19 C41 29 46 29 47 19\" fill=\"none\" stroke=\"var(--color-coral-text)\" stroke-width=\"2\" stroke-dasharray=\"2.5 3\" stroke-linecap=\"round\"/></svg>"};
 const methods = [
     {
         name: 'EEG headband', abbrev: 'Scalp electroencephalography',
@@ -765,12 +765,12 @@ const methods = [
 })();
 
 function methodIcon(type) {
-    const stroke = '#9C7C26';        // trace gold, the signal color these icons show
-    const soft = '#5A5348';
+    const stroke = bcColor('--color-gold-trace');        // trace gold, the signal color these icons show
+    const soft = bcColor('--color-ink-soft');
     switch (type) {
         case 'eeg':
             return `<svg aria-hidden="true" focusable="false" viewBox="0 0 120 90" fill="none" stroke="${stroke}" stroke-width="2">
-                <ellipse cx="60" cy="50" rx="38" ry="32" fill="rgba(139,145,153,0.12)"/>
+                <ellipse cx="60" cy="50" rx="38" ry="32" fill=bcColor('--color-logo-silver', 0.12)/>
                 <circle cx="44" cy="40" r="3" fill="${stroke}"/>
                 <circle cx="60" cy="32" r="3" fill="${stroke}"/>
                 <circle cx="76" cy="40" r="3" fill="${stroke}"/>
@@ -789,7 +789,7 @@ function methodIcon(type) {
             </svg>`;
         case 'ecog':
             return `<svg aria-hidden="true" focusable="false" viewBox="0 0 120 90" fill="none" stroke="${stroke}" stroke-width="2">
-                <path d="M20 60 Q60 30 100 60" fill="rgba(139,145,153,0.12)"/>
+                <path d="M20 60 Q60 30 100 60" fill=bcColor('--color-logo-silver', 0.12)/>
                 <path d="M20 60 Q60 30 100 60"/>
                 <g fill="${stroke}">
                     <circle cx="35" cy="52" r="2.5"/><circle cx="48" cy="44" r="2.5"/>
@@ -801,7 +801,7 @@ function methodIcon(type) {
             </svg>`;
         case 'depth':
             return `<svg aria-hidden="true" focusable="false" viewBox="0 0 120 90" fill="none" stroke="${stroke}" stroke-width="2">
-                <ellipse cx="60" cy="50" rx="38" ry="30" fill="rgba(139,145,153,0.12)"/>
+                <ellipse cx="60" cy="50" rx="38" ry="30" fill=bcColor('--color-logo-silver', 0.12)/>
                 <line x1="40" y1="20" x2="50" y2="65" stroke-width="2"/>
                 <line x1="60" y1="14" x2="60" y2="70" stroke-width="2"/>
                 <line x1="80" y1="20" x2="72" y2="68" stroke-width="2"/>
@@ -812,16 +812,16 @@ function methodIcon(type) {
         case 'unit':
             return `<svg aria-hidden="true" focusable="false" viewBox="0 0 120 90" fill="none" stroke="${stroke}" stroke-width="2">
                 <path d="M10 20 L60 50 L70 48" stroke-width="1.5"/>
-                <circle cx="75" cy="50" r="14" fill="rgba(201,168,76,0.1)"/>
+                <circle cx="75" cy="50" r="14" fill=bcColor('--color-logo-gold', 0.1)/>
                 <circle cx="75" cy="50" r="5" fill="${stroke}"/>
                 <path d="M75 50 L88 38 M75 50 L92 60 M75 50 L88 68" stroke="${soft}" opacity="0.6"/>
                 <path d="M30 75 L40 75 L42 65 L46 80 L50 70 L54 78 L58 75 L70 75" stroke-width="1.5"/>
             </svg>`;
         case 'nirs':
             return `<svg aria-hidden="true" focusable="false" viewBox="0 0 120 90" fill="none" stroke="${stroke}" stroke-width="2">
-                <ellipse cx="60" cy="50" rx="36" ry="28" fill="rgba(139,145,153,0.12)"/>
+                <ellipse cx="60" cy="50" rx="36" ry="28" fill=bcColor('--color-logo-silver', 0.12)/>
                 <circle cx="40" cy="32" r="4" fill="${stroke}"/>
-                <circle cx="80" cy="32" r="4" fill="rgba(201,168,76,0.4)"/>
+                <circle cx="80" cy="32" r="4" fill=bcColor('--color-logo-gold', 0.4)/>
                 <path d="M40 32 Q60 60 80 32" stroke-dasharray="2 3" opacity="0.7"/>
                 <path d="M40 32 Q55 50 70 38" opacity="0.5"/>
             </svg>`;
@@ -929,7 +929,7 @@ const dominantText = {
     function frame() {
         ctx.clearRect(0, 0, w, h);
         drawGrid(ctx, w, h, 8);
-        ctx.strokeStyle = 'rgba(43,38,32,0.15)'; ctx.lineWidth = 1;
+        ctx.strokeStyle = bcColor('--color-ink', 0.15); ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(0, plotH(h) / 2); ctx.lineTo(w, plotH(h) / 2); ctx.stroke();
         const on = studioBands.filter(b => power[b.key] > 0);
         const gain = (plotH(h) * 0.45) / 200;   // one fixed scale for every band: 200 µV spans most of the panel
@@ -1054,7 +1054,7 @@ const quizQuestions = [
         card.innerHTML = `
             <div class="quiz-final">
                 <div class="quiz-progress">Final / ${quizQuestions.length}</div>
-                <div style="font-family: 'Atkinson Hyperlegible Next',sans-serif; font-size: 11px; letter-spacing: 3px; color:#776124; text-transform: uppercase;">Your score</div>
+                <div style="font-family: 'Atkinson Hyperlegible Next',sans-serif; font-size: 11px; letter-spacing: 3px; color:var(--color-gold-text); text-transform: uppercase;">Your score</div>
                 <h3>${score} / ${quizQuestions.length}</h3>
                 <p>${messages[score]}</p>
                 <button class="quiz-next" id="quiz-restart">Try again</button>
@@ -1092,7 +1092,7 @@ const quizQuestions = [
         const tNow = NOW();
         chans.forEach((fn, i) => {
             const yMid = h * (0.15 + i * 0.14);
-            drawSignal(ctx, w, h, fn, tNow, 4, 0.55, { yMid, width: 1, step: 2, color: `rgba(240, 195, 24, ${0.16 - i * 0.015})` });
+            drawSignal(ctx, w, h, fn, tNow, 4, 0.55, { yMid, width: 1, step: 2, color: bcColor('--color-bright-gold', 0.16 - i * 0.015) });
         });
         requestAnimationFrame(frame);
     }
