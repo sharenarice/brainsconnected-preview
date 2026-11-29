@@ -1,0 +1,295 @@
+<!-- @meta
+id: home
+bodyClass: home
+headerExtra: 
+footerClass: site-footer
+footerNavClass: footer-nav
+-->
+<!-- @head -->
+<!--
+  BrainsConnected home page
+  Takeaway: consumer neurotech finally has a home, and this is where you find the news and the ways to take part.
+
+  Layout (top to bottom, matching the order of Jim's version of the page):
+    1. Header: logo, menu, signup button (the same header as every page)
+    2. Hero: one promise and one paragraph, full width, matching the live homepage (the device drawing is not on the live page)
+    3. Latest stories (#discover): the newsletter signup button, then eight story cards in Jim's order, each tagged by kind (product news, industry voices, from BrainsConnected)
+    4. Ways to take part (#connect): six feature cards, Here now first, then Taking shape, then On the roadmap;
+       the policy card opens the Brain Data Policy lightbox (#brain-data-policy, after </main>)
+    5. Footer: menu, logo, address and phone, social links, copyright (the same footer as every page)
+
+  Depends on: assets/fonts.css (Literata, Atkinson Hyperlegible Next, IBM Plex Mono, and Fraunces for the logo only),
+  assets/site.css (all styles; the home page block is marked "Home page"), assets/bootstrap/ (Bootstrap 5.3: the menu, grid, buttons, cards, tabs, and pop up window), assets/bc-bootstrap.css (the brand theme for Bootstrap, with the shared header and footer styles), assets/site.js (opens a pop up window from the address),
+  img/story-*.png (story art).
+  Links in: every page's menu and logo (Home), resources.html (#build and #connect, labeled "on Home").
+  Links out: join.html (newsletter signup), welcome.html (founder's letter), and the outside story sources.
+
+  Accuracy ledger:
+    Story links and summaries: carried over from the live site and Jim's version (index-jim2.html).
+    CES 2025 story link: brainsconnected.com/pages/consumer-neurotech-CES25.html, from Jim's version.
+    Feature statuses (Here now, Taking shape, On the roadmap): carried over from the previous home page.
+    [CHECK: the product catalog and the privacy policy need their real page links before launch.]
+    Launch event (December 9, 2026, 6 to 9 PM, Frontier Tower, San Francisco): confirmed public by Sharena, November 27, 2026;
+    RSVP page https://luma.com/brains-connected-launch-event (from Sharena, without the ?pk= key in the link she shared).
+    Story art: img/story-*.png, redrawn November 27, 2026 in the punch colors (source: art/draw.py in the build session);
+    the REMspace, A. K. Pradeep, Enophone, and CES stories use images Sharena supplied (img/story-remspace.jpg,
+    story-pradeep.jpg, story-enophone.jpg, story-ces.jpg).
+-->
+<meta name="author" content="BrainsConnected">
+<title>BrainsConnected: Consumer neurotech finally has a home</title>
+<meta name="description" content="Discover consumer neurotech devices, compare notes with other users, and help invent what these devices become.">
+
+<meta property="og:title" content="BrainsConnected: Consumer neurotech finally has a home">
+<meta property="og:description" content="Discover devices, compare notes with other users, and help invent what comes next in consumer neurotech.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BrainsConnected">
+<meta property="og:image" content="https://brainsconnected.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BrainsConnected: Consumer neurotech finally has a home. You, joined to your headband, earbuds, headphones, and what comes next.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BrainsConnected: Consumer neurotech finally has a home">
+<meta name="twitter:description" content="Discover devices, compare notes with other users, and help invent what comes next in consumer neurotech.">
+<meta name="twitter:image" content="https://brainsconnected.com/og-image.png">
+
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+<!-- @footer-extra -->
+
+<!-- @content -->
+<main id="main">
+
+<!-- ===== Hero: one promise and one paragraph, full width, matching the live homepage ===== -->
+<section class="home-hero">
+  <div class="container">
+  <div class="home-hero-row row g-4 g-md-5 align-items-center">
+    <div class="col-md-12"><div class="home-hero-copy">
+      <h1>Consumer Neurotech Finally Has a <span class="accent">Home.</span></h1>
+      <p class="lede">Headbands that change brain activity. Earbuds that sense sleep. Headphones that help you get into flow. The devices are here, and the people using them will shape what comes next. BrainsConnected is one friendly place to discover products, compare notes with other users, and help invent what these devices become.</p>
+    </div></div>
+  </div>
+  </div>
+</section>
+
+
+<!-- ===== Latest stories (#discover): eight cards in Jim's order, kind shown by color and by word =====
+     Kinds: product news (coral), industry voices (slate), from BrainsConnected (gold). -->
+<section class="home-stories" id="discover">
+  <div class="container">
+    <span class="kicker">LATEST ARTICLES</span>
+    <h2 class="home-h2">Consumer Neurotech News</h2>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-4 story-grid-row">
+
+      <div class="col"><article class="card h-100 story story--news">
+        <img src="img/TRIPPimage.png" alt="A whimsical graphic representing a meditation practiioner using an EEG headset" width="289" height="200" loading="lazy">
+        <div class="story-body">
+          <span class="story-kind">APPLICATIONS</span>
+          <h3>Meditation Practitioners Develop Best Practices for EEG Headsets</h3>
+          <p>Sharena Rice surveys one of the earliest applications of wearable consumer headsets.</p>
+          <a class="story-link" href="sr-meditation.html">Read more<span class="visually-hidden"> meditation practitioners and EEG headsets</span></a>
+        </div>
+      </article></div>
+
+      <div class="col"><article class="card h-100 story story--voices">
+        <img src="img/story-pradeep.jpg" alt="A faceted, low polygon brain over teal and coral shapes" width="300" height="200" loading="lazy">
+        <div class="story-body">
+          <span class="story-kind">INDUSTRY VOICES</span>
+          <h3>A. K. Pradeep Explains How Neurotech and AI Can Drive Branding</h3>
+          <p>In an Advertising Week article, the neuromarketing pioneer describes how neurotech combined with generative AI could change ad campaigns.</p>
+          <a class="story-link" href="https://advertisingweek.com/3-unexpected-ways-brand-innovation-can-take-advantage-of-neuroscience-and-genai/">Read more<span class="visually-hidden"> of A. K. Pradeep's article on Advertising Week</span></a>
+        </div>
+      </article></div>
+
+      <div class="col"><article class="card h-100 story story--voices">
+        <img src="img/Pharia-Ampa.png" alt="Pharia Health CEO Anna Martirosyan demonstrates Ampa One TMS system at Equinox event" width="280" height="200" loading="lazy">
+        <div class="story-body">
+          <span class="story-kind">WELLNESS</span>
+          <h3>Pharia Health Touts TMS Brain Training at NYC Sports Club</h3>
+          <p>A new consumer neurotech firm highlighted the benefits of transcranial magnetic stimulation at the Equinox sports club in New York City.</p>
+          <a class="story-link" href="sr-equinox.html">Read more<span class="visually-hidden"> Pharia Health at the Equinox sports club</span></a>
+        </div>
+      </article></div>
+
+      <div class="col"><article class="card h-100 story story--ours">
+        <img src="img/Asilomar26.png" alt="Five speakers on stage at a Modev panel at CES, seen from the audience" width="300" height="200" loading="lazy">
+        <div class="story-body">
+          <span class="story-kind">NEUROETHICS</span>
+          <h3>Asilomar Conference Explores Role of Ethics in Consumer Neurotech</h3>
+          <p>More than 250 stakeholders assembled to develop policies and standards to guide this emerging industry andprotect end users.</p>
+          <a class="story-link" href="https://static1.squarespace.com/static/67ec3daf3fbc5a7bfb6f9796/t/6a6cb68a379b96223d9c3f9c/1785509514356/Asilomar+for+the+Brain+and+Mind+Meeting+Report.pdf">Read the report<span class="visually-hidden"> the Asilomar conference report</span></a>
+        </div>
+      </article></div>
+
+      <div class="col"><article class="card h-100 story story--voices">
+        <img src="img/story-phantom.png" alt="A speech bubble holding a computer chip, a signal trace, and a gear" loading="lazy">
+        <div class="story-body">
+          <span class="story-kind">FROM BRAINSCONNECTED</span>
+          <h3>Use Our Online  Resources and Museum to Exapnd Neurotech Awareness</h3>
+          <p>BrainsConnected wants to help get you and your colleagues up to speed on key neurotech principles. Visit our Museum section to get started.</p>
+          <a class="story-link" href="museum.html">Discover more<span class="visually-hidden"> the BrainsConnected museum</span></a>
+        </div>
+      </article></div>
+
+      <div class="col"><article class="card h-100 story story--news">
+        <img src="img/story-neurable.png" alt="Headphones reading a brain wave and a focus meter" loading="lazy">
+        <div class="story-body">
+          <span class="story-kind">Product news</span>
+          <h3>Neurable Launches BCI-Enabled Headphones for Consumer Market</h3>
+          <p>The consumer neurotech firm partnered with audio company Master &amp; Dynamic to develop the MW75 headphones.</p>
+          <a class="story-link" href="https://www.businesswire.com/news/home/20240924893354/en/Neurable-Inc.-Launches-First-Smart-Brain-Computer-Interface-Enabled-Headphones-for-Consumer-Market">Read more<span class="visually-hidden"> about Neurable's MW75 headphones on Business Wire</span></a>
+        </div>
+      </article></div>
+
+      <div class="col"><article class="card h-100 story story--news">
+        <img src="img/story-neuroxr.png" alt="An EEG headset wearer with an emotional heat map and readout" loading="lazy">
+        <div class="story-body">
+          <span class="story-kind">Product news</span>
+          <h3>Neuro XR Partners with Emotiv to Develop Human-Centric Wetware</h3>
+          <p>Neuro XR's Emotional Heatmapping software is now available on Emotiv's portable EEG devices.</p>
+          <a class="story-link" href="https://www.neuroxr.io/emotiv">Read more<span class="visually-hidden"> about Neuro XR and Emotiv</span></a>
+        </div>
+      </article></div>
+
+      <div class="col"><article class="card h-100 story story--ours">
+        <img src="img/story-welcome.png" alt="A welcome letter with the BrainsConnected mark" loading="lazy">
+        <div class="story-body">
+          <span class="story-kind">From BrainsConnected</span>
+          <h3>A Welcome Message from Our Founder and Editor</h3>
+          <p>BrainsConnected's founder and editor explains why we launched this site and what is ahead.</p>
+          <a class="story-link" href="welcome.html">Read the letter</a>
+        </div>
+      </article></div>
+
+    </div>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1440 52" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M0 26 C240 52 480 0 720 26 C960 52 1200 0 1440 26 L1440 52 L0 52 Z" fill="var(--color-band-tan)"></path>
+</svg>
+
+<!-- ===== Ways to take part (#connect): six feature cards in Jim's order =====
+     Stage colors: Home (coral), Connect (gold), Build (slate). Status words stay honest. -->
+<section class="home-features" id="connect">
+  <div class="container">
+    <span class="kicker">Get involved</span>
+    <h2 class="home-h2">Six Ways to Take Part, from Reading to Building</h2>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 feature-grid-row">
+
+
+      <div class="col"><article class="card h-100 feature feature--connect">
+        <span class="feature-tile" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="34" height="34"><g fill="none" stroke="var(--color-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="9" width="28" height="25" rx="4"/><path d="M6 16 H34 M13 5 V12 M27 5 V12"/></g><circle cx="26" cy="26" r="3" fill="var(--color-ink)"/></svg>
+        </span>
+        <div class="feature-top"><span class="feature-stage">Connect</span><span class="status live">Here now</span></div>
+        <h3>Upcoming Events</h3>
+        <p>Online and in person gatherings for people who use and build consumer neurotech.</p>
+        <p class="feature-next"><span class="feature-next-label">Next</span> <a class="feature-next-link" href="https://luma.com/brains-connected-launch-event">BrainsConnected Launch<span class="visually-hidden">: RSVP on Luma</span></a>, Frontier Tower, San Francisco <span class="data">Dec 9 · 6 to 9 PM</span></p>
+      </article></div>
+
+
+      <div class="col"><article class="card h-100 feature feature--discover feature--opens">
+        <span class="feature-tile" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="34" height="34"><path d="M20 5 L32 10 V19 C32 27 27 32.5 20 35 C13 32.5 8 27 8 19 V10 Z" fill="none" stroke="var(--color-white)" stroke-width="2.6" stroke-linejoin="round"/><path d="M14.5 20 L18.5 24 L26 16" fill="none" stroke="var(--color-white)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="feature-top"><span class="feature-stage">Home</span><span class="status live">Here now</span></div>
+        <h3><button type="button" class="feature-open" data-bs-toggle="modal" data-bs-target="#brain-data-policy" aria-haspopup="dialog">Read Our Brain Data Policy</button></h3>
+        <p>BrainsConnected never uses data from your headband, earbuds, or any other device without your explicit approval. Our Brain Data Policy spells out how, in plain language.</p>
+      </article></div>
+
+      <div class="col"><article class="card h-100 feature feature--discover">
+        <span class="feature-tile" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="34" height="34"><g fill="none" stroke="var(--color-white)" stroke-width="2.6" stroke-linejoin="round"><rect x="7" y="7" width="11" height="11" rx="3"/><rect x="22" y="7" width="11" height="11" rx="3"/><rect x="7" y="22" width="11" height="11" rx="3"/><rect x="22" y="22" width="11" height="11" rx="3"/></g></svg>
+        </span>
+        <div class="feature-top"><span class="feature-stage">Home</span><span class="status soon">Taking shape</span></div>
+        <h3>Consumer Neurotech Product Catalog</h3>
+        <p>Headbands, earbuds, headphones, sleep wearables, and home stimulators, sorted by category with the details buyers ask about first.</p>
+      </article></div>
+
+      <div class="col"><article class="card h-100 feature feature--connect">
+        <span class="feature-tile" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="34" height="34"><path d="M16 6 H24 M17 6 V16 L8.5 30 A3 3 0 0 0 11 34.5 H29 A3 3 0 0 0 31.5 30 L23 16 V6" fill="none" stroke="var(--color-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="28" r="2" fill="var(--color-ink)"/><circle cx="23" cy="25" r="1.6" fill="var(--color-ink)"/></svg>
+        </span>
+        <div class="feature-top"><span class="feature-stage">Connect</span><span class="status soon">Taking shape</span></div>
+        <h3>Laboratory of Neurotech Exploration</h3>
+        <p>A members' lab where people who use consumer neurotech take part in experiments together. Lab sponsors offer rewards for joining their studies.</p>
+      </article></div>
+
+      <div class="col"><article class="card h-100 feature feature--connect">
+        <span class="feature-tile" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="34" height="34"><g fill="none" stroke="var(--color-ink)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 9 H23 A3 3 0 0 1 26 12 V20 A3 3 0 0 1 23 23 H14 L9 27 V23 H7 A3 3 0 0 1 4 20 V12 A3 3 0 0 1 7 9 Z"/><path d="M29 15 H33 A3 3 0 0 1 36 18 V26 A3 3 0 0 1 33 29 H31 V33 L26 29 H19 A3 3 0 0 1 16 26"/></g></svg>
+        </span>
+        <div class="feature-top"><span class="feature-stage">Connect</span><span class="status soon">Taking shape</span></div>
+        <h3>Member Forums</h3>
+        <p>Ask how other people get the most from their devices, and share what works for you. Sleep, focus, meditation, gaming, dreams, and creativity groups are forming now.</p>
+      </article></div>
+
+      <div class="col"><article class="card h-100 feature feature--build" id="build">
+        <span class="feature-tile" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="34" height="34"><rect x="7" y="7" width="26" height="26" rx="6" fill="none" stroke="var(--color-white)" stroke-width="2.6"/><path d="M20 14 V26 M14 20 H26" fill="none" stroke="var(--color-white)" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </span>
+        <div class="feature-top"><span class="feature-stage">Build</span><span class="status soon">On the roadmap</span></div>
+        <h3>Submit Your Wetware</h3>
+        <p>Have an idea for a new app on a consumer neurotech device? A confidential submission process will help you package and protect it on the way to market.</p>
+      </article></div>
+
+    </div>
+  </div>
+</section>
+
+<svg class="wave wave--flip" viewBox="0 0 1440 52" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M0 26 C240 52 480 0 720 26 C960 52 1200 0 1440 26 L1440 52 L0 52 Z" fill="var(--color-band-tan)"></path>
+</svg>
+
+</main>
+
+<!-- ===== Brain Data Policy (pop up window) =====
+     A Bootstrap modal, opened by the "Read our Brain Data Policy" card in Ways to take part
+     (data-bs-target="#brain-data-policy") and by any link to index.html#brain-data-policy (assets/site.js).
+     Bootstrap keeps keyboard focus inside while it is open; Escape, the close button, or a click outside
+     closes it, and focus returns to the card. Styles: assets/bc-bootstrap.css, section 10, and site.css.
+     Facts it states about the site match api/collect.php and assets/collect.js (what is saved, no IP
+     address, the anonymous visit code). Update both together. -->
+<div class="modal fade policy-dialog" id="brain-data-policy" tabindex="-1" aria-labelledby="policy-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-body policy-inner">
+    <button type="button" class="btn-close policy-close" data-bs-dismiss="modal" aria-label="Close the Brain Data Policy"></button>
+    <span class="kicker">Brain Data Policy</span>
+    <h2 id="policy-title">Your Brain Data Belongs to You.</h2>
+    <p class="policy-date">Effective November 27, 2026</p>
+    <p>This policy explains what BrainsConnected collects, what it never collects, and what you control. We wrote it in plain language because you should not need a lawyer to know where your data goes.</p>
+
+    <h3>What We Mean by Brain Data</h3>
+    <p>Readings from any device that senses or stimulates your nervous system, such as signals from an EEG headband, sleep data from earbuds or a wearable, or the settings of a home stimulator, plus anything worked out from those readings, such as focus scores, sleep stages, or mood estimates.</p>
+
+    <h3>What This Site Collects Today</h3>
+    <ul>
+      <li>This site collects no brain data and does not connect to any device.</li>
+      <li>When you sign up for the newsletter: your email address, your name if you give it, and the topics you choose.</li>
+      <li>When you take a quiz: your answers, saved without your name.</li>
+      <li>An anonymous visit code kept in your browser, so a quiz and a signup from the same visit can be read together. You can clear it by clearing this site's data in your browser.</li>
+      <li>The site keeps no IP addresses and runs no advertising cookies or tracking scripts.</li>
+    </ul>
+    <p>This information is stored on our own server. We do not sell it, and we use it only to run BrainsConnected and to understand what our readers want.</p>
+
+    <h3>Our Promises for Everything We Build Next</h3>
+    <ul>
+      <li>We never collect your brain data without your explicit approval, asked in plain language before anything is collected and separately for each use.</li>
+      <li>We never sell brain data.</li>
+      <li>Sponsors and advertisers never receive anyone&rsquo;s brain data.</li>
+      <li>Any study or experiment asks for your consent first, and you can withdraw at any time.</li>
+    </ul>
+
+    <h3>Your Choices</h3>
+    <p>You can leave the email list at any time. To have your signup or your answers deleted, contact us and we will remove them: BrainsConnected, 461 Second St. var(--color-dark-blue), San Francisco, CA 94107, <a href="tel:+14155461259">415 546 1259</a>.</p>
+
+    <h3>Changes</h3>
+    <p>If this policy changes, we will post the new version here with a new date. We will ask you again before using any information in a new way.</p>
+  </div>
+    </div>
+  </div>
+</div>
+<!-- @after -->
+

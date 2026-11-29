@@ -4,7 +4,7 @@
    a look, find the last rule that sets it (search for the class name from the bottom up) and edit that one.
    It loads after Bootstrap (../assets/bootstrap/bootstrap.min.css) and the brand theme (../assets/bc-bootstrap.css),
    which supply the header, the exhibit bar, the footer, and the buttons; this file styles the exhibit itself.
-   Every number and color has a comment saying what it is: px = screen pixels, rem = multiples of 16px,
+   Every number and color has a comment saying what it is: px = screen pixels, rem = multiples of 1rem,
    em = a share of the text size; colors are named from the palette in bc-bootstrap.css, section 1.
    Kid mode: body.kid shows .t-k text and hides .t-a text. Colors follow the BrainsConnected palette; every
    text color passes WCAG AA contrast on its ground.
@@ -20,14 +20,14 @@
 */
 /* ==================== Layer 1 of 7: PAGE / SECTION SHELL ==================== */
 :root {
-  --white: #FFFFFF;   /* setting white: white */
-  --dark-blue: #5A5348;   /* setting dark blue: ink soft (secondary text) */
-  --purple: #C1694F;   /* setting purple: coral */
-  --black: #000;   /* setting black: black */
-  --muted: #5A5348;   /* setting muted: ink soft (secondary text) */
-  --rule: #E6D9C6;   /* setting rule: light tan line */
-  --faint: #F7F1E8;   /* setting faint: pale tan */
-  --teal: #8B9199;   /* setting teal: silver */
+  --white: var(--color-white);   /* setting white: white */
+  --dark-blue: var(--color-ink-soft);   /* setting dark blue: ink soft (secondary text) */
+  --purple: var(--color-logo-coral);   /* setting purple: coral */
+  --black: var(--color-deep-charcoal);   /* setting black: black */
+  --muted: var(--color-ink-soft);   /* setting muted: ink soft (secondary text) */
+  --rule: var(--color-border-tan);   /* setting rule: light tan line */
+  --faint: var(--color-pale-amber-3);   /* setting faint: pale tan */
+  --teal: var(--color-logo-silver);   /* setting teal: silver */
 }
 * {
   box-sizing: border-box;
@@ -55,83 +55,83 @@ h4 {
   font-weight: 600;   /* semibold weight */
 }
 :focus-visible {
-  outline: 2px solid var(--purple);   /* outline: 2px solid purple */
-  outline-offset: 2px;   /* gap between the line and the element: 2px */
+  outline: 0.125rem solid var(--purple);   /* outline: 0.125rem solid purple */
+  outline-offset: 0.125rem;   /* gap between the line and the element: 0.125rem */
 }
 /* PAGE / SECTION SHELL */
 .page {
-  max-width: 1180px;   /* widest it gets: 1180px */
+  max-width: 73.75rem;   /* widest it gets: 73.75rem */
   margin: 0 auto;   /* space outside the edge: 0 top and bottom, auto left and right */
-  padding: 72px 56px;   /* space inside the edge: 72px top and bottom, 56px left and right */
-  scroll-margin-top: 70px;   /* room left above it when the page scrolls to it: 70px */
+  padding: 4.5rem 3.5rem;   /* space inside the edge: 4.5rem top and bottom, 3.5rem left and right */
+  scroll-margin-top: 4.375rem;   /* room left above it when the page scrolls to it: 4.375rem */
 }
 .page h2.title {
-  font-size: 40px;   /* text size: 40px */
+  font-size: 2.5rem;   /* text size: 2.5rem */
   font-weight: 600;   /* semibold weight */
-  margin-bottom: 8px;   /* space outside, bottom: 8px */
+  margin-bottom: 0.5rem;   /* space outside, bottom: 0.5rem */
   max-width: 26ch;   /* widest it gets: 26ch */
 }
 .kicker {
-  font-size: 11px;   /* text size: 11px */
+  font-size: 0.6875rem;   /* text size: 0.6875rem */
   text-transform: uppercase;
-  margin-bottom: 14px;   /* space outside, bottom: 14px */
+  margin-bottom: 0.875rem;   /* space outside, bottom: 0.875rem */
 }
 /* NAV */
 /* HERO */
 .hero-text {
-  max-width: 1180px;   /* widest it gets: 1180px */
+  max-width: 73.75rem;   /* widest it gets: 73.75rem */
   margin: 0 auto;   /* space outside the edge: 0 top and bottom, auto left and right */
-  padding: 88px 56px 64px;   /* space inside the edge: 88px top, 56px left and right, 64px bottom */
+  padding: 5.5rem 3.5rem 4rem;   /* space inside the edge: 5.5rem top, 3.5rem left and right, 4rem bottom */
 }
 .hero h1 {
-  letter-spacing: .3px;   /* space between letters: .3px */
-  margin-bottom: 20px;   /* space outside, bottom: 20px */
+  letter-spacing: 0.01875rem;   /* space between letters: 0.01875rem */
+  margin-bottom: 1.25rem;   /* space outside, bottom: 1.25rem */
   max-width: 20ch;   /* widest it gets: 20ch */
 }
 .hero .sub {
-  margin-bottom: 14px;   /* space outside, bottom: 14px */
+  margin-bottom: 0.875rem;   /* space outside, bottom: 0.875rem */
   max-width: 58ch;   /* widest it gets: 58ch */
 }
 .hero .byline {
-  font-size: 13px;   /* text size: 13px */
+  font-size: 0.8125rem;   /* text size: 0.8125rem */
 }
 .hero-cta {
   display: flex;
-  gap: 14px;   /* space between items: 14px */
+  gap: 0.875rem;   /* space between items: 0.875rem */
   flex-wrap: wrap;
   align-items: center;
 }
 .adv-note {
-  margin-top: 22px;   /* space outside, top: 22px */
+  margin-top: 1.375rem;   /* space outside, top: 1.375rem */
 }
 /* GRID / CARDS */
 .grid {
   display: grid;
-  gap: 22px;   /* space between items: 22px */
+  gap: 1.375rem;   /* space between items: 1.375rem */
 }
 .card {
-  padding: 24px 22px;   /* space inside the edge: 24px top and bottom, 22px left and right */
+  padding: 1.5rem 1.375rem;   /* space inside the edge: 1.5rem top and bottom, 1.375rem left and right */
   transition: border-color .15s,box-shadow .15s;   /* motion timing: .15s, .15s (s = seconds, ms = thousandths of a second) */
 }
 .card:hover {
-  border-color: #E6D9C6;   /* border color: light tan line */
+  border-color: var(--color-border-tan);   /* border color: light tan line */
 }
 .card h3 {
-  font-size: 21px;   /* text size: 21px */
+  font-size: 1.3125rem;   /* text size: 1.3125rem */
   font-weight: 600;   /* semibold weight */
-  margin-bottom: 9px;   /* space outside, bottom: 9px */
+  margin-bottom: 0.5625rem;   /* space outside, bottom: 0.5625rem */
   color: var(--charcoal);   /* text color: charcoal */
 }
 .card h4 {
-  font-size: 18.5px;   /* text size: 18.5px */
+  font-size: 1.15625rem;   /* text size: 1.15625rem */
   font-weight: 600;   /* semibold weight */
-  margin-bottom: 8px;   /* space outside, bottom: 8px */
+  margin-bottom: 0.5rem;   /* space outside, bottom: 0.5rem */
   color: var(--charcoal);   /* text color: charcoal */
 }
 .card p {
-  font-size: 14.5px;   /* text size: 14.5px */
+  font-size: 0.90625rem;   /* text size: 0.90625rem */
   color: var(--muted);   /* text color: muted */
-  margin-bottom: 12px;   /* space outside, bottom: 12px */
+  margin-bottom: 0.75rem;   /* space outside, bottom: 0.75rem */
   line-height: 1.6;   /* line spacing: 1.6 times the text size */
 }
 .card p:last-child {
@@ -150,13 +150,13 @@ body.kid .t-a {
 .kswitch {
   display: inline-flex;
   align-items: center;
-  gap: 9px;   /* space between items: 9px */
-  border: 1.5px solid var(--charcoal);   /* line around the edge: 1.5px solid charcoal */
-  padding: 7px 14px;   /* space inside the edge: 7px top and bottom, 14px left and right */
+  gap: 0.5625rem;   /* space between items: 0.5625rem */
+  border: 0.09375rem solid var(--charcoal);   /* line around the edge: 0.09375rem solid charcoal */
+  padding: 0.4375rem 0.875rem;   /* space inside the edge: 0.4375rem top and bottom, 0.875rem left and right */
   background: var(--white);   /* background: white */
   cursor: pointer;
-  font-size: 11px;   /* text size: 11px */
-  letter-spacing: 2px;   /* space between letters: 2px */
+  font-size: 0.6875rem;   /* text size: 0.6875rem */
+  letter-spacing: 0.125rem;   /* space between letters: 0.125rem */
   transition: background .15s;   /* motion timing: .15s (s = seconds, ms = thousandths of a second) */
   flex-shrink: 0;   /* flex shrink: 0 */
 }
@@ -164,11 +164,11 @@ body.kid .t-a {
   background: var(--faint);   /* background: faint */
 }
 .kd {
-  width: 32px;   /* width: 32px */
-  height: 17px;   /* height: 17px */
-  border-radius: 12px;   /* corner rounding: 12px */
+  width: 2rem;   /* width: 2rem */
+  height: 1.0625rem;   /* height: 1.0625rem */
+  border-radius: 0.75rem;   /* corner rounding: 0.75rem */
   background: var(--faint);   /* background: faint */
-  border: 1px solid var(--rule);   /* line around the edge: 1px solid rule */
+  border: 0.0625rem solid var(--rule);   /* line around the edge: 0.0625rem solid rule */
   position: relative;
   transition: background .15s,border-color .15s;   /* motion timing: .15s, .15s (s = seconds, ms = thousandths of a second) */
   flex: none;
@@ -176,21 +176,21 @@ body.kid .t-a {
 .kd::after {
   content: "";
   position: absolute;
-  top: 1.5px;   /* position: 1.5px from the top */
-  left: 2px;   /* position: 2px from the left */
-  width: 12px;   /* width: 12px */
-  height: 12px;   /* height: 12px */
+  top: 0.09375rem;   /* position: 0.09375rem from the top */
+  left: 0.125rem;   /* position: 0.125rem from the left */
+  width: 0.75rem;   /* width: 0.75rem */
+  height: 0.75rem;   /* height: 0.75rem */
   border-radius: 50%;   /* corner rounding: a circle */
-  background: #FFFFFF;   /* background: white */
-  box-shadow: inset 0 0 0 1px #E6D9C6;   /* inner shadow 0 across, 0 down, 0 blur, 1px spread, light tan line */
+  background: var(--color-white);   /* background: white */
+  box-shadow: inset 0 0 0 0.0625rem var(--color-border-tan);   /* inner shadow 0 across, 0 down, 0 blur, 0.0625rem spread, light tan line */
   transition: transform .18s,background .18s;   /* motion timing: .18s, .18s (s = seconds, ms = thousandths of a second) */
 }
 .kswitch[aria-checked="true"] .kd::after {
-  transform: translateX(14px);   /* moves 14px right */
+  transform: translateX(0.875rem);   /* moves 0.875rem right */
 }
 .kswitch-hero {
-  padding: 11px 18px;   /* space inside the edge: 11px top and bottom, 18px left and right */
-  font-size: 12px;   /* text size: 12px */
+  padding: 0.6875rem 1.125rem;   /* space inside the edge: 0.6875rem top and bottom, 1.125rem left and right */
+  font-size: 0.75rem;   /* text size: 0.75rem */
 }
 /* INTERACTIVE STAGE */
 /* PULL QUOTE */
@@ -198,18 +198,18 @@ body.kid .t-a {
 /* CHIPS AND STATUS */
 /* FOOTER */
 .license {
-  max-width: 1180px;   /* widest it gets: 1180px */
-  margin: 36px auto 0;   /* space outside the edge: 36px top, auto left and right, 0 bottom */
-  padding-top: 22px;   /* space inside, top: 22px */
-  border-top: 1px solid #E6D9C6;   /* top edge line: 1px solid light tan line */
-  font-size: 12.5px;   /* text size: 12.5px */
-  color: #5A5348;   /* text color: ink soft (secondary text) */
+  max-width: 73.75rem;   /* widest it gets: 73.75rem */
+  margin: 2.25rem auto 0;   /* space outside the edge: 2.25rem top, auto left and right, 0 bottom */
+  padding-top: 1.375rem;   /* space inside, top: 1.375rem */
+  border-top: 0.0625rem solid var(--color-border-tan);   /* top edge line: 0.0625rem solid light tan line */
+  font-size: 0.78125rem;   /* text size: 0.78125rem */
+  color: var(--color-ink-soft);   /* text color: ink soft (secondary text) */
   line-height: 1.7;   /* line spacing: 1.7 times the text size */
 }
 /* REVEAL */
 .reveal {
   opacity: 0;   /* 0% opaque */
-  transform: translateY(24px);   /* moves 24px down */
+  transform: translateY(1.5rem);   /* moves 1.5rem down */
   transition: opacity .6s ease,transform .6s ease;   /* motion timing: .6s, .6s (s = seconds, ms = thousandths of a second) */
 }
 .reveal.in {
@@ -224,20 +224,20 @@ body.kid .t-a {
   }
 }
 /* TWO COL */
-@media (max-width:900px) {   /* applies to windows 900px wide and narrower */
+@media (max-width:56.25rem) {   /* applies to windows 56.25rem wide and narrower */
   .hero-text {
-    padding: 56px 24px 40px;   /* space inside the edge: 56px top, 24px left and right, 40px bottom */
+    padding: 3.5rem 1.5rem 2.5rem;   /* space inside the edge: 3.5rem top, 1.5rem left and right, 2.5rem bottom */
   }
   .page {
-    padding: 48px 24px;   /* space inside the edge: 48px top and bottom, 24px left and right */
+    padding: 3rem 1.5rem;   /* space inside the edge: 3rem top and bottom, 1.5rem left and right */
   }
   .page h2.title {
-    font-size: 32px;   /* text size: 32px */
+    font-size: 2rem;   /* text size: 2rem */
   }
 }
 /* ===== clarity layer: calm type, generous space, fewer micro labels ===== */
 body {
-  font-size: 17px;   /* text size: 17px */
+  font-size: 1.0625rem;   /* text size: 1.0625rem */
   line-height: 1.7;   /* line spacing: 1.7 times the text size */
 }
 p {
@@ -247,29 +247,29 @@ p {
   font-family: "Atkinson Hyperlegible Next",sans-serif;
   text-transform: none;
   letter-spacing: 0;   /* space between letters: 0 */
-  font-size: 15px;   /* text size: 15px */
+  font-size: 0.9375rem;   /* text size: 0.9375rem */
   color: var(--ink-soft);   /* text color: ink soft */
   max-width: 60ch;   /* widest it gets: 60ch */
 }
 .hero .byline {
-  margin-bottom: 26px;   /* space outside, bottom: 26px */
+  margin-bottom: 1.625rem;   /* space outside, bottom: 1.625rem */
 }
 /* ===== BrainsConnected brand layer ===== */
 :root {
-  --tan: #F5EDE1;   /* setting tan: tan (page background) */
-  --tan-deep: #EDE1D0;   /* setting tan deep: tan deep (alternate bands) */
-  --coral: #C1694F;   /* setting coral: coral */
-  --coral-soft: #DDA391;   /* setting coral soft: coral soft */
-  --silver: #8B9199;   /* setting silver: silver */
-  --silver-light: #C7CBCF;   /* setting silver light: silver light */
-  --gold: #C9A84C;   /* setting gold: gold */
-  --gold-soft: #E3CD8E;   /* setting gold soft: gold soft */
-  --ink: #2B2620;   /* setting ink: ink (main text) */
-  --ink-soft: #5A5348;   /* setting ink soft: ink soft (secondary text) */
-  --charcoal: #2E2E2E;   /* setting charcoal: charcoal */
-  --charcoal-hi: #3D3D3D;   /* setting charcoal hi: charcoal highlight */
-  --radius: 22px;   /* setting radius: 22px */
-  --shadow: 0 6px 24px rgba(43,38,32,.08);   /* setting shadow: 0 6px 24px rgba(43,38,32,.08) */
+  --tan: var(--color-page-tan);   /* setting tan: tan (page background) */
+  --tan-deep: var(--color-band-tan);   /* setting tan deep: tan deep (alternate bands) */
+  --coral: var(--color-logo-coral);   /* setting coral: coral */
+  --coral-soft: var(--color-coral-soft);   /* setting coral soft: coral soft */
+  --silver: var(--color-logo-silver);   /* setting silver: silver */
+  --silver-light: var(--color-silver-line);   /* setting silver light: silver light */
+  --gold: var(--color-logo-gold);   /* setting gold: gold */
+  --gold-soft: var(--color-gold-soft);   /* setting gold soft: gold soft */
+  --ink: var(--color-ink);   /* setting ink: ink (main text) */
+  --ink-soft: var(--color-ink-soft);   /* setting ink soft: ink soft (secondary text) */
+  --charcoal: var(--color-charcoal);   /* setting charcoal: charcoal */
+  --charcoal-hi: var(--color-animal-charcoal);   /* setting charcoal hi: charcoal highlight */
+  --radius: 1.375rem;   /* setting radius: 1.375rem */
+  --shadow: 0 0.375rem 1.5rem color-mix(in srgb, var(--color-ink) 8%, transparent);   /* setting shadow: 0 0.375rem 1.5rem color-mix(in srgb, var(--color-ink) 8%, transparent) */
 }
 body {
   background: var(--tan);   /* background: tan */
@@ -285,7 +285,7 @@ h1 {
   font-weight: 600;   /* semibold weight */
 }
 .hero h1 {
-  font-size: clamp(40px,6vw,60px);   /* text size: clamp(40px,6vw,60px) */
+  font-size: clamp(2.5rem,6vw,3.75rem);   /* text size: clamp(2.5rem,6vw,3.75rem) */
   color: var(--ink);   /* text color: ink */
 }
 .page h2.title {
@@ -295,23 +295,23 @@ h1 {
   font-family: "Literata",Georgia,serif;
   font-style: italic;
   font-weight: 400;   /* regular weight */
-  font-size: 21px;   /* text size: 21px */
+  font-size: 1.3125rem;   /* text size: 1.3125rem */
   color: var(--ink-soft);   /* text color: ink soft */
 }
 .kicker {
   font-family: "Atkinson Hyperlegible Next",sans-serif;
   font-weight: 700;   /* bold weight */
-  color: #776124;   /* text color: gold text */
+  color: var(--color-gold-text);   /* text color: gold text */
   letter-spacing: .16em;   /* space between letters: .16em (em: a share of the text size) */
 }
 :root {
-  --coral-text: #9A4D36;   /* setting coral text: coral text */
-  --gold-text: #776124;   /* setting gold text: gold text */
-  --silver-text: #5F646C;   /* setting silver text: silver text */
+  --coral-text: var(--color-coral-text);   /* setting coral text: coral text */
+  --gold-text: var(--color-gold-text);   /* setting gold text: gold text */
+  --silver-text: var(--color-silver-text);   /* setting silver text: silver text */
   /* Slate (Nov 15, 2026): the cool second side of any contrast. Fills/nodes, words, tiles, on charcoal and pupils. */
-  --slate: #4F6FA0;   /* setting slate: slate */
-  --slate-soft: #A9BAD6;   /* setting slate soft: slate soft */
-  --slate-light: #9DB2D4;   /* setting slate light: slate light */
+  --slate: var(--color-slate);   /* setting slate: slate */
+  --slate-soft: var(--color-slate-soft);   /* setting slate soft: slate soft */
+  --slate-light: var(--color-light-blue);   /* setting slate light: slate light */
 }
 .hero .byline {
   font-family: "Atkinson Hyperlegible Next",sans-serif;
@@ -326,21 +326,21 @@ a {
   background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20 Q150 2 300 20 T600 20 T900 20 T1200 20' fill='none' stroke='%23C7CBCF' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");   /* background */
   background-repeat: no-repeat;
   background-position: center bottom;
-  background-size: min(1068px,92%) 26px;   /* background size: min(1068px,92%) 26px */
+  background-size: min(66.75rem,92%) 1.625rem;   /* background size: min(66.75rem,92%) 1.625rem */
 }
 .hero {
   border-bottom: none;
 }
 .card {
   border: none;
-  background: #fff;   /* background: white */
+  background: var(--color-white);   /* background: white */
 }
 .kswitch {
   border-color: var(--coral-soft);   /* border color: coral soft */
   color: var(--ink);   /* text color: ink */
   font-family: "Atkinson Hyperlegible Next",sans-serif;
   font-weight: 700;   /* bold weight */
-  border-radius: 999px;   /* corner rounding: fully round ends */
+  border-radius: 62.4375rem;   /* corner rounding: fully round ends */
 }
 .kswitch[aria-checked="true"] .kd {
   background: var(--coral);   /* background: coral */
@@ -357,36 +357,36 @@ a {
   color: var(--gold-soft);   /* text color: gold soft */
 }
 .bc-share {
-  max-width: 1180px;   /* widest it gets: 1180px */
+  max-width: 73.75rem;   /* widest it gets: 73.75rem */
   margin: 0 auto;   /* space outside the edge: 0 top and bottom, auto left and right */
 }
 .bc-share h2 {
-  margin-bottom: 8px;   /* space outside, bottom: 8px */
+  margin-bottom: 0.5rem;   /* space outside, bottom: 0.5rem */
 }
 .bc-share p {
   color: var(--ink-soft);   /* text color: ink soft */
-  margin: 0 auto 22px;   /* space outside the edge: 0 top, auto left and right, 22px bottom */
+  margin: 0 auto 1.375rem;   /* space outside the edge: 0 top, auto left and right, 1.375rem bottom */
   max-width: 60ch;   /* widest it gets: 60ch */
 }
 .bc-share > img {
-  width: min(540px,100%);   /* width: min(540px,100%) */
-  border-radius: var(--radius);   /* corner rounding: 22px (the shared --radius) */
+  width: min(33.75rem,100%);   /* width: min(33.75rem,100%) */
+  border-radius: var(--radius);   /* corner rounding: 1.375rem (the shared --radius) */
   box-shadow: var(--shadow);   /* shadow , shadow */
   display: block;
-  margin: 0 auto 18px;   /* space outside the edge: 0 top, auto left and right, 18px bottom */
+  margin: 0 auto 1.125rem;   /* space outside the edge: 0 top, auto left and right, 1.125rem bottom */
 }
-@media (max-width:760px) {   /* applies to windows 760px wide and narrower */
+@media (max-width:47.5rem) {   /* applies to windows 47.5rem wide and narrower */
   .page,
   .hero-text,
   .bc-share {
-    padding-left: 16px;   /* space inside, left: 16px */
-    padding-right: 16px;   /* space inside, right: 16px */
+    padding-left: 1rem;   /* space inside, left: 1rem */
+    padding-right: 1rem;   /* space inside, right: 1rem */
   }
 }
 /* BrainsConnected look for Waves */
 .section-num {
-  color: #776124 !important;   /* text color: gold text */
-  letter-spacing: 1.2px !important;   /* space between letters: 1.2px */
+  color: var(--color-gold-text) !important;   /* text color: gold text */
+  letter-spacing: 0.075rem !important;   /* space between letters: 0.075rem */
   font-weight: 700 !important;   /* bold weight */
 }
 .hero .sub,
@@ -403,14 +403,14 @@ a {
   font-style: normal !important;
 }
 .beyond-card .fun {
-  color: #5A5348 !important;   /* text color: ink soft (secondary text) */
+  color: var(--color-ink-soft) !important;   /* text color: ink soft (secondary text) */
   font-family: "Atkinson Hyperlegible Next",sans-serif !important;
-  font-size: 16px !important;   /* text size: 16px */
-  border-top: 1px solid #E6D9C6 !important;   /* top edge line: 1px solid light tan line */
+  font-size: 1rem !important;   /* text size: 1rem */
+  border-top: 0.0625rem solid var(--color-border-tan) !important;   /* top edge line: 0.0625rem solid light tan line */
 }
 .studio-readout {
   font-family: "Atkinson Hyperlegible Next",sans-serif !important;
-  font-size: 18px !important;   /* text size: 18px */
+  font-size: 1.125rem !important;   /* text size: 1.125rem */
 }
 button.toggle {
   border: 0;   /* line around the edge: solid */
@@ -419,57 +419,57 @@ button.toggle {
   cursor: pointer;
 }
 button.toggle:focus-visible {
-  outline: 3px solid #C9A84C;   /* outline: 3px solid gold */
-  outline-offset: 3px;   /* gap between the line and the element: 3px */
+  outline: 0.1875rem solid var(--color-logo-gold);   /* outline: 0.1875rem solid gold */
+  outline-offset: 0.1875rem;   /* gap between the line and the element: 0.1875rem */
 }
 /* Share it: compact grid with watch and share for every item */
 .bc-share {
-  padding: 72px 24px 80px;   /* space inside the edge: 72px top, 24px left and right, 80px bottom */
-  background: #F5EDE1;   /* background: tan (page background) */
+  padding: 4.5rem 1.5rem 5rem;   /* space inside the edge: 4.5rem top, 1.5rem left and right, 5rem bottom */
+  background: var(--color-page-tan);   /* background: tan (page background) */
   text-align: left;
 }
 .bc-share-in {
-  max-width: 1100px;   /* widest it gets: 1100px */
+  max-width: 68.75rem;   /* widest it gets: 68.75rem */
   margin: 0 auto;   /* space outside the edge: 0 top and bottom, auto left and right */
 }
 .bc-share h2 {
   font-family: "Literata",Georgia,serif;
-  font-size: clamp(28px,4vw,40px);   /* text size: clamp(28px,4vw,40px) */
+  font-size: clamp(1.75rem,4vw,2.5rem);   /* text size: clamp(1.75rem,4vw,2.5rem) */
   line-height: 1.15;   /* line spacing: 1.15 times the text size */
-  color: #2B2620;   /* text color: ink (main text) */
-  margin: 6px 0 10px;   /* space outside the edge: 6px top, 0 left and right, 10px bottom */
+  color: var(--color-ink);   /* text color: ink (main text) */
+  margin: 0.375rem 0 0.625rem;   /* space outside the edge: 0.375rem top, 0 left and right, 0.625rem bottom */
 }
 .bc-share .share-lede {
-  font-size: 17px;   /* text size: 17px */
+  font-size: 1.0625rem;   /* text size: 1.0625rem */
   line-height: 1.6;   /* line spacing: 1.6 times the text size */
-  color: #5A5348;   /* text color: ink soft (secondary text) */
-  max-width: 640px;   /* widest it gets: 640px */
-  margin: 0 0 28px;   /* space outside the edge: 0 top, 0 left and right, 28px bottom */
+  color: var(--color-ink-soft);   /* text color: ink soft (secondary text) */
+  max-width: 40rem;   /* widest it gets: 40rem */
+  margin: 0 0 1.75rem;   /* space outside the edge: 0 top, 0 left and right, 1.75rem bottom */
 }
 .share-grid {
   list-style: none;
   margin: 0;   /* space outside the edge: 0 on every side */
   padding: 0;   /* space inside the edge: 0 on every side */
   display: grid;
-  grid-template-columns: repeat(auto-fill,minmax(200px,1fr));   /* columns: repeat(auto-fill,minmax(200px,1fr)) (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
-  gap: 18px;   /* space between items: 18px */
+  grid-template-columns: repeat(auto-fill,minmax(12.5rem,1fr));   /* columns: repeat(auto-fill,minmax(12.5rem,1fr)) (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
+  gap: 1.125rem;   /* space between items: 1.125rem */
 }
 .share-item {
-  background: #FFFFFF;   /* background: white */
-  border-radius: 18px;   /* corner rounding: 18px */
-  box-shadow: 0 6px 24px rgba(43,38,32,.08);   /* shadow 0 across, 6px down, 24px blur, ink at 8% opacity */
-  padding: 12px 12px 14px;   /* space inside the edge: 12px top, 12px left and right, 14px bottom */
+  background: var(--color-white);   /* background: white */
+  border-radius: 1.125rem;   /* corner rounding: 1.125rem */
+  box-shadow: 0 0.375rem 1.5rem color-mix(in srgb, var(--color-ink) 8%, transparent);   /* shadow 0 across, 0.375rem down, 1.5rem blur, ink at 8% opacity */
+  padding: 0.75rem 0.75rem 0.875rem;   /* space inside the edge: 0.75rem top, 0.75rem left and right, 0.875rem bottom */
   display: flex;
   flex-direction: column;
-  gap: 10px;   /* space between items: 10px */
+  gap: 0.625rem;   /* space between items: 0.625rem */
 }
 .share-item img {
   width: 100%;   /* width: 100% of the box around it */
   aspect-ratio: 16/10;   /* shape: 16/10 (width to height) */
   object-fit: cover;
   object-position: top;
-  border-radius: 12px;   /* corner rounding: 12px */
-  background: #F5EDE1;   /* background: tan (page background) */
+  border-radius: 0.75rem;   /* corner rounding: 0.75rem */
+  background: var(--color-page-tan);   /* background: tan (page background) */
   display: block;
 }
 .share-item img.thumb-art {
@@ -480,23 +480,23 @@ button.toggle:focus-visible {
 }
 .share-item h3 {
   font-family: "Atkinson Hyperlegible Next",sans-serif;
-  font-size: 16px;   /* text size: 16px */
+  font-size: 1rem;   /* text size: 1rem */
   font-weight: 700;   /* bold weight */
   line-height: 1.35;   /* line spacing: 1.35 times the text size */
-  color: #2B2620;   /* text color: ink (main text) */
+  color: var(--color-ink);   /* text color: ink (main text) */
   margin: 0;   /* space outside the edge: 0 on every side */
   flex: 1;   /* how it grows and shrinks in its row: 1 */
 }
 .share-item .share-kind {
-  font-size: 13px;   /* text size: 13px */
+  font-size: 0.8125rem;   /* text size: 0.8125rem */
   font-weight: 700;   /* bold weight */
   letter-spacing: .05em;   /* space between letters: .05em (em: a share of the text size) */
   text-transform: uppercase;
-  color: #776124;   /* text color: gold text */
+  color: var(--color-gold-text);   /* text color: gold text */
 }
 .share-actions {
   display: flex;
-  gap: 8px;   /* space between items: 8px */
+  gap: 0.5rem;   /* space between items: 0.5rem */
   flex-wrap: wrap;
 }
 .share-actions .share-btn {
@@ -506,17 +506,17 @@ button.toggle:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;   /* space between items: 6px */
-  min-height: 44px;   /* shortest it gets: 44px */
-  padding: 0 14px;   /* space inside the edge: 0 top and bottom, 14px left and right */
-  border-radius: 999px;   /* corner rounding: fully round ends */
-  font: 600 15px "Atkinson Hyperlegible Next",sans-serif;   /* font: 600 15px "Atkinson Hyperlegible Next",sans-serif */
+  gap: 0.375rem;   /* space between items: 0.375rem */
+  min-height: 2.75rem;   /* shortest it gets: 2.75rem */
+  padding: 0 0.875rem;   /* space inside the edge: 0 top and bottom, 0.875rem left and right */
+  border-radius: 62.4375rem;   /* corner rounding: fully round ends */
+  font: 600 0.9375rem "Atkinson Hyperlegible Next",sans-serif;   /* font: 600 0.9375rem "Atkinson Hyperlegible Next",sans-serif */
   cursor: pointer;
   text-decoration: none;
-  border: 2px solid #9A4D36;   /* line around the edge: 2px solid coral text */
+  border: 0.125rem solid var(--color-coral-text);   /* line around the edge: 0.125rem solid coral text */
 }
 .share-btn.ghost {
-  background: #FFFFFF;   /* background: white */
+  background: var(--color-white);   /* background: white */
 }
 .share-btn:hover {
   filter: brightness(.95);   /* filter: brightness(.95) */
@@ -524,89 +524,89 @@ button.toggle:focus-visible {
 .share-btn:focus-visible,
 .share-dialog a:focus-visible,
 .share-dialog button:focus-visible {
-  outline: 3px solid #2B2620;   /* outline: 3px solid ink (main text) */
-  outline-offset: 3px;   /* gap between the line and the element: 3px */
+  outline: 0.1875rem solid var(--color-ink);   /* outline: 0.1875rem solid ink (main text) */
+  outline-offset: 0.1875rem;   /* gap between the line and the element: 0.1875rem */
 }
 .share-dialog {
   border: 0;   /* line around the edge: solid */
-  border-radius: 20px;   /* corner rounding: 20px */
-  padding: 26px 26px 22px;   /* space inside the edge: 26px top, 26px left and right, 22px bottom */
-  max-width: 440px;   /* widest it gets: 440px */
-  width: calc(100% - 32px);   /* width: calc(100% - 32px) */
-  background: #FFFFFF;   /* background: white */
-  color: #2B2620;   /* text color: ink (main text) */
-  box-shadow: 0 20px 60px rgba(43,38,32,.25);   /* shadow 0 across, 20px down, 60px blur, ink at 25% opacity */
+  border-radius: 1.25rem;   /* corner rounding: 1.25rem */
+  padding: 1.625rem 1.625rem 1.375rem;   /* space inside the edge: 1.625rem top, 1.625rem left and right, 1.375rem bottom */
+  max-width: 27.5rem;   /* widest it gets: 27.5rem */
+  width: calc(100% - 2rem);   /* width: calc(100% - 2rem) */
+  background: var(--color-white);   /* background: white */
+  color: var(--color-ink);   /* text color: ink (main text) */
+  box-shadow: 0 1.25rem 3.75rem color-mix(in srgb, var(--color-ink) 25%, transparent);   /* shadow 0 across, 1.25rem down, 3.75rem blur, ink at 25% opacity */
 }
 .share-dialog::backdrop {
-  background: rgba(43,38,32,.45);   /* background: ink at 45% opacity */
+  background: color-mix(in srgb, var(--color-ink) 45%, transparent);   /* background: ink at 45% opacity */
 }
 .share-dialog h2 {
   font-family: "Literata",Georgia,serif;
-  font-size: 24px;   /* text size: 24px */
+  font-size: 1.5rem;   /* text size: 1.5rem */
   line-height: 1.2;   /* line spacing: 1.2 times the text size */
-  margin: 0 40px 6px 0;   /* space outside the edge: 0 top, 40px right, 6px bottom, 0 left */
+  margin: 0 2.5rem 0.375rem 0;   /* space outside the edge: 0 top, 2.5rem right, 0.375rem bottom, 0 left */
 }
 .share-dialog p {
-  font-size: 15px;   /* text size: 15px */
+  font-size: 0.9375rem;   /* text size: 0.9375rem */
   line-height: 1.55;   /* line spacing: 1.55 times the text size */
-  color: #5A5348;   /* text color: ink soft (secondary text) */
-  margin: 0 0 16px;   /* space outside the edge: 0 top, 0 left and right, 16px bottom */
+  color: var(--color-ink-soft);   /* text color: ink soft (secondary text) */
+  margin: 0 0 1rem;   /* space outside the edge: 0 top, 0 left and right, 1rem bottom */
 }
 .share-dialog ul {
   list-style: none;
-  margin: 0 0 14px;   /* space outside the edge: 0 top, 0 left and right, 14px bottom */
+  margin: 0 0 0.875rem;   /* space outside the edge: 0 top, 0 left and right, 0.875rem bottom */
   padding: 0;   /* space inside the edge: 0 on every side */
   display: grid;
   grid-template-columns: 1fr 1fr;   /* columns: 1fr 1fr (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
-  gap: 10px;   /* space between items: 10px */
+  gap: 0.625rem;   /* space between items: 0.625rem */
 }
 .share-dialog li a,
 .share-dialog li button {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;   /* shortest it gets: 48px */
-  border-radius: 14px;   /* corner rounding: 14px */
-  border: 2px solid #E6D9C6;   /* line around the edge: 2px solid light tan line */
-  background: #F5EDE1;   /* background: tan (page background) */
-  color: #2B2620;   /* text color: ink (main text) */
-  font: 600 16px "Atkinson Hyperlegible Next",sans-serif;   /* font: 600 16px "Atkinson Hyperlegible Next",sans-serif */
+  min-height: 3rem;   /* shortest it gets: 3rem */
+  border-radius: 0.875rem;   /* corner rounding: 0.875rem */
+  border: 0.125rem solid var(--color-border-tan);   /* line around the edge: 0.125rem solid light tan line */
+  background: var(--color-page-tan);   /* background: tan (page background) */
+  color: var(--color-ink);   /* text color: ink (main text) */
+  font: 600 1rem "Atkinson Hyperlegible Next",sans-serif;   /* font: 600 1rem "Atkinson Hyperlegible Next",sans-serif */
   text-decoration: none;
   cursor: pointer;
   width: 100%;   /* width: 100% of the box around it */
 }
 .share-dialog li a:hover,
 .share-dialog li button:hover {
-  border-color: #9A4D36;   /* border color: coral text */
+  border-color: var(--color-coral-text);   /* border color: coral text */
 }
 .share-dialog li.wide {
   grid-column: 1/-1;   /* grid column: 1/-1 */
 }
 .share-dialog .share-close {
   position: absolute;
-  top: 14px;   /* position: 14px from the top */
-  right: 14px;   /* position: 14px from the right */
-  width: 44px;   /* width: 44px */
-  height: 44px;   /* height: 44px */
+  top: 0.875rem;   /* position: 0.875rem from the top */
+  right: 0.875rem;   /* position: 0.875rem from the right */
+  width: 2.75rem;   /* width: 2.75rem */
+  height: 2.75rem;   /* height: 2.75rem */
   border-radius: 50%;   /* corner rounding: a circle */
   border: 0;   /* line around the edge: solid */
-  background: #F5EDE1;   /* background: tan (page background) */
-  color: #2B2620;   /* text color: ink (main text) */
-  font-size: 24px;   /* text size: 24px */
+  background: var(--color-page-tan);   /* background: tan (page background) */
+  color: var(--color-ink);   /* text color: ink (main text) */
+  font-size: 1.5rem;   /* text size: 1.5rem */
   line-height: 1;   /* line spacing: 1 times the text size */
   cursor: pointer;
 }
 .share-dialog .share-status {
-  min-height: 22px;   /* shortest it gets: 22px */
+  min-height: 1.375rem;   /* shortest it gets: 1.375rem */
   font-weight: 600;   /* semibold weight */
-  color: #2B2620;   /* text color: ink (main text) */
+  color: var(--color-ink);   /* text color: ink (main text) */
   margin: 0;   /* space outside the edge: 0 on every side */
 }
 .share-dialog .share-tip {
-  font-size: 14px;   /* text size: 14px */
-  margin: 8px 0 0;   /* space outside the edge: 8px top, 0 left and right, 0 bottom */
+  font-size: 0.875rem;   /* text size: 0.875rem */
+  margin: 0.5rem 0 0;   /* space outside the edge: 0.5rem top, 0 left and right, 0 bottom */
 }
-@media (max-width:420px) {   /* applies to windows 420px wide and narrower */
+@media (max-width:26.25rem) {   /* applies to windows 26.25rem wide and narrower */
   .share-dialog ul {
     grid-template-columns: 1fr;   /* columns: 1fr (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
   }
@@ -619,89 +619,89 @@ button.toggle:focus-visible {
   border: 0;   /* line around the edge: solid */
   background: none;
   cursor: pointer;
-  border-radius: 12px;   /* corner rounding: 12px */
+  border-radius: 0.75rem;   /* corner rounding: 0.75rem */
 }
 .share-watch:focus-visible {
-  outline: 3px solid #2B2620;   /* outline: 3px solid ink (main text) */
-  outline-offset: 3px;   /* gap between the line and the element: 3px */
+  outline: 0.1875rem solid var(--color-ink);   /* outline: 0.1875rem solid ink (main text) */
+  outline-offset: 0.1875rem;   /* gap between the line and the element: 0.1875rem */
 }
 .play-badge {
   position: absolute;
   left: 50%;   /* position: 50% from the left */
   top: 50%;   /* position: 50% from the top */
   transform: translate(-50%,-50%);   /* translate(-50%,-50%) */
-  width: 52px;   /* width: 52px */
-  height: 52px;   /* height: 52px */
+  width: 3.25rem;   /* width: 3.25rem */
+  height: 3.25rem;   /* height: 3.25rem */
   border-radius: 50%;   /* corner rounding: a circle */
-  color: #FFFFFF;   /* text color: white */
+  color: var(--color-white);   /* text color: white */
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;   /* text size: 20px */
-  padding-left: 3px;   /* space inside, left: 3px */
-  box-shadow: 0 4px 14px rgba(43,38,32,.25);   /* shadow 0 across, 4px down, 14px blur, ink at 25% opacity */
+  font-size: 1.25rem;   /* text size: 1.25rem */
+  padding-left: 0.1875rem;   /* space inside, left: 0.1875rem */
+  box-shadow: 0 0.25rem 0.875rem color-mix(in srgb, var(--color-ink) 25%, transparent);   /* shadow 0 across, 0.25rem down, 0.875rem blur, ink at 25% opacity */
 }
 .share-watch:hover .play-badge {
-  background: #9A4D36;   /* background: coral text */
+  background: var(--color-coral-text);   /* background: coral text */
   transform: translate(-50%,-50%) scale(1.06);   /* translate(-50%,-50%), scales to 106% */
 }
 .share-actions .share-btn {
-  padding: 0 10px;   /* space inside the edge: 0 top and bottom, 10px left and right */
-  font-size: 14.5px;   /* text size: 14.5px */
+  padding: 0 0.625rem;   /* space inside the edge: 0 top and bottom, 0.625rem left and right */
+  font-size: 0.90625rem;   /* text size: 0.90625rem */
 }
 .media-dialog {
   border: 0;   /* line around the edge: solid */
-  border-radius: 20px;   /* corner rounding: 20px */
-  padding: 22px 22px 18px;   /* space inside the edge: 22px top, 22px left and right, 18px bottom */
-  width: min(520px,calc(100% - 24px));   /* width: min(520px,calc(100% - 24px)) */
-  max-height: calc(100vh - 24px);   /* tallest it gets: calc(100vh - 24px) of the window */
+  border-radius: 1.25rem;   /* corner rounding: 1.25rem */
+  padding: 1.375rem 1.375rem 1.125rem;   /* space inside the edge: 1.375rem top, 1.375rem left and right, 1.125rem bottom */
+  width: min(32.5rem,calc(100% - 1.5rem));   /* width: min(32.5rem,calc(100% - 1.5rem)) */
+  max-height: calc(100vh - 1.5rem);   /* tallest it gets: calc(100vh - 1.5rem) of the window */
   overflow: auto;
-  background: #FFFFFF;   /* background: white */
-  color: #2B2620;   /* text color: ink (main text) */
-  box-shadow: 0 20px 60px rgba(43,38,32,.3);   /* shadow 0 across, 20px down, 60px blur, ink at 30% opacity */
+  background: var(--color-white);   /* background: white */
+  color: var(--color-ink);   /* text color: ink (main text) */
+  box-shadow: 0 1.25rem 3.75rem color-mix(in srgb, var(--color-ink) 30%, transparent);   /* shadow 0 across, 1.25rem down, 3.75rem blur, ink at 30% opacity */
 }
 .media-dialog::backdrop {
-  background: rgba(43,38,32,.6);   /* background: ink at 60% opacity */
+  background: color-mix(in srgb, var(--color-ink) 60%, transparent);   /* background: ink at 60% opacity */
 }
 .media-dialog h2 {
   font-family: "Literata",Georgia,serif;
-  font-size: 22px;   /* text size: 22px */
+  font-size: 1.375rem;   /* text size: 1.375rem */
   line-height: 1.25;   /* line spacing: 1.25 times the text size */
-  margin: 0 52px 12px 0;   /* space outside the edge: 0 top, 52px right, 12px bottom, 0 left */
+  margin: 0 3.25rem 0.75rem 0;   /* space outside the edge: 0 top, 3.25rem right, 0.75rem bottom, 0 left */
 }
 .media-frame video,
 .media-frame img {
   display: block;
   width: 100%;   /* width: 100% of the box around it */
-  max-height: calc(100vh - 170px);   /* tallest it gets: calc(100vh - 170px) of the window */
+  max-height: calc(100vh - 10.625rem);   /* tallest it gets: calc(100vh - 10.625rem) of the window */
   object-fit: contain;
-  border-radius: 12px;   /* corner rounding: 12px */
-  background: #F5EDE1;   /* background: tan (page background) */
+  border-radius: 0.75rem;   /* corner rounding: 0.75rem */
+  background: var(--color-page-tan);   /* background: tan (page background) */
 }
 .media-note {
-  font-size: 14px;   /* text size: 14px */
-  color: #5A5348;   /* text color: ink soft (secondary text) */
-  margin: 10px 0 0;   /* space outside the edge: 10px top, 0 left and right, 0 bottom */
+  font-size: 0.875rem;   /* text size: 0.875rem */
+  color: var(--color-ink-soft);   /* text color: ink soft (secondary text) */
+  margin: 0.625rem 0 0;   /* space outside the edge: 0.625rem top, 0 left and right, 0 bottom */
 }
 .media-dialog .share-close {
   position: absolute;
-  top: 12px;   /* position: 12px from the top */
-  right: 12px;   /* position: 12px from the right */
-  width: 44px;   /* width: 44px */
-  height: 44px;   /* height: 44px */
+  top: 0.75rem;   /* position: 0.75rem from the top */
+  right: 0.75rem;   /* position: 0.75rem from the right */
+  width: 2.75rem;   /* width: 2.75rem */
+  height: 2.75rem;   /* height: 2.75rem */
   border-radius: 50%;   /* corner rounding: a circle */
   border: 0;   /* line around the edge: solid */
-  background: #F5EDE1;   /* background: tan (page background) */
-  color: #2B2620;   /* text color: ink (main text) */
-  font-size: 24px;   /* text size: 24px */
+  background: var(--color-page-tan);   /* background: tan (page background) */
+  color: var(--color-ink);   /* text color: ink (main text) */
+  font-size: 1.5rem;   /* text size: 1.5rem */
   cursor: pointer;
 }
 /* ==================== Layer 2 of 7: Waves-specific classes to keep the interactive JS working with new aesthetic ==================== */
 /* Waves-specific classes to keep the interactive JS working with new aesthetic */
 .container {
-  max-width: 1180px;   /* widest it gets: 1180px */
+  max-width: 73.75rem;   /* widest it gets: 73.75rem */
   margin: 0 auto;   /* space outside the edge: 0 top and bottom, auto left and right */
-  padding: 0 56px;   /* space inside the edge: 0 top and bottom, 56px left and right */
+  padding: 0 3.5rem;   /* space inside the edge: 0 top and bottom, 3.5rem left and right */
 }
 section.anatomy,
 section#big-five,
@@ -710,9 +710,9 @@ section#beyond,
 section.listening,
 section#studio,
 section.quiz {
-  padding: 80px 0;   /* space inside the edge: 80px top and bottom, 0 left and right */
-  border-bottom: 1px solid var(--rule);   /* bottom edge line: 1px solid rule */
-  scroll-margin-top: 70px;   /* room left above it when the page scrolls to it: 70px */
+  padding: 5rem 0;   /* space inside the edge: 5rem top and bottom, 0 left and right */
+  border-bottom: 0.0625rem solid var(--rule);   /* bottom edge line: 0.0625rem solid rule */
+  scroll-margin-top: 4.375rem;   /* room left above it when the page scrolls to it: 4.375rem */
 }
 section.anatomy {
   background: var(--faint);   /* background: faint */
@@ -734,9 +734,9 @@ section.quiz {
   background: var(--tan-deep);   /* background: tan deep */
 }
 section.closing {
-  background: #EDE1D0;   /* background: tan deep (alternate bands) */
-  color: #2B2620;   /* text color: ink (main text) */
-  padding: 110px 32px;   /* space inside the edge: 110px top and bottom, 32px left and right */
+  background: var(--color-band-tan);   /* background: tan deep (alternate bands) */
+  color: var(--color-ink);   /* text color: ink (main text) */
+  padding: 6.875rem 2rem;   /* space inside the edge: 6.875rem top and bottom, 2rem left and right */
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -744,22 +744,22 @@ section.closing {
 section.closing canvas {
   display: block;
   width: 100%;   /* width: 100% of the box around it */
-  max-width: 720px;   /* widest it gets: 720px */
-  height: 90px;   /* height: 90px */
-  margin: 0 auto 28px;   /* space outside the edge: 0 top, auto left and right, 28px bottom */
+  max-width: 45rem;   /* widest it gets: 45rem */
+  height: 5.625rem;   /* height: 5.625rem */
+  margin: 0 auto 1.75rem;   /* space outside the edge: 0 top, auto left and right, 1.75rem bottom */
   opacity: .6;   /* 60% opaque */
   pointer-events: none;
 }
 .closing-inner {
   position: relative;
   z-index: 2;   /* stacking order 2 (higher numbers sit on top) */
-  max-width: 720px;   /* widest it gets: 720px */
+  max-width: 45rem;   /* widest it gets: 45rem */
   margin: 0 auto;   /* space outside the edge: 0 top and bottom, auto left and right */
 }
 section.closing h2 {
-  color: #2B2620;   /* text color: ink (main text) */
-  font-size: clamp(34px,5vw,52px);   /* text size: clamp(34px,5vw,52px) */
-  margin-bottom: 24px;   /* space outside, bottom: 24px */
+  color: var(--color-ink);   /* text color: ink (main text) */
+  font-size: clamp(2.125rem,5vw,3.25rem);   /* text size: clamp(2.125rem,5vw,3.25rem) */
+  margin-bottom: 1.5rem;   /* space outside, bottom: 1.5rem */
   font-weight: 600;   /* semibold weight */
   line-height: 1.15;   /* line spacing: 1.15 times the text size */
 }
@@ -768,22 +768,22 @@ section.closing h2 em {
   font-weight: 500;   /* medium weight */
 }
 section.closing p {
-  font-size: 17px;   /* text size: 17px */
-  color: #2B2620;   /* text color: ink (main text) */
-  margin-bottom: 12px;   /* space outside, bottom: 12px */
-  max-width: 600px;   /* widest it gets: 600px */
+  font-size: 1.0625rem;   /* text size: 1.0625rem */
+  color: var(--color-ink);   /* text color: ink (main text) */
+  margin-bottom: 0.75rem;   /* space outside, bottom: 0.75rem */
+  max-width: 37.5rem;   /* widest it gets: 37.5rem */
   margin-left: auto;
   margin-right: auto;
 }
 .section-head {
-  margin-bottom: 44px;   /* space outside, bottom: 44px */
-  max-width: 820px;   /* widest it gets: 820px */
+  margin-bottom: 2.75rem;   /* space outside, bottom: 2.75rem */
+  max-width: 51.25rem;   /* widest it gets: 51.25rem */
 }
 .section-num {
   font-family: "Atkinson Hyperlegible Next",sans-serif;
-  letter-spacing: 3px;   /* space between letters: 3px */
+  letter-spacing: 0.1875rem;   /* space between letters: 0.1875rem */
   color: var(--purple);   /* text color: purple */
-  margin-bottom: 14px;   /* space outside, bottom: 14px */
+  margin-bottom: 0.875rem;   /* space outside, bottom: 0.875rem */
   text-transform: uppercase;
 }
 section#splines .section-num {
@@ -791,7 +791,7 @@ section#splines .section-num {
 }
 .section-head h2 {
   font-family: "Literata",serif;
-  font-size: clamp(32px,4vw,48px);   /* text size: clamp(32px,4vw,48px) */
+  font-size: clamp(2rem,4vw,3rem);   /* text size: clamp(2rem,4vw,3rem) */
   line-height: 1.08;   /* line spacing: 1.08 times the text size */
   color: var(--charcoal);   /* text color: charcoal */
   font-weight: 600;   /* semibold weight */
@@ -807,54 +807,54 @@ section#splines .section-head h2 em {
   font-style: italic;
 }
 section.closing h2 em {
-  color: #776124;   /* text color: gold text */
+  color: var(--color-gold-text);   /* text color: gold text */
 }
 .section-head .deck {
-  margin-top: 16px;   /* space outside, top: 16px */
-  font-size: 16.5px;   /* text size: 16.5px */
-  max-width: 660px;   /* widest it gets: 660px */
+  margin-top: 1rem;   /* space outside, top: 1rem */
+  font-size: 1.03125rem;   /* text size: 1.03125rem */
+  max-width: 41.25rem;   /* widest it gets: 41.25rem */
   color: var(--muted);   /* text color: muted */
   line-height: 1.65;   /* line spacing: 1.65 times the text size */
 }
 section.closing .deck {
-  color: #5A5348;   /* text color: ink soft (secondary text) */
+  color: var(--color-ink-soft);   /* text color: ink soft (secondary text) */
 }
 /* Anatomy grid */
 .anatomy-grid {
   display: grid;
   grid-template-columns: 1fr 1.1fr;   /* columns: 1fr 1.1fr (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
-  gap: 48px;   /* space between items: 48px */
+  gap: 3rem;   /* space between items: 3rem */
   align-items: center;
 }
 .anatomy-canvas-wrap {
-  background: #FFFFFF;   /* background: white */
-  box-shadow: inset 0 0 0 1px #E6D9C6;   /* inner shadow 0 across, 0 down, 0 blur, 1px spread, light tan line */
-  border-radius: 8px;   /* corner rounding: 8px */
-  padding: 28px;   /* space inside the edge: 28px on every side */
-  border: 1px solid #E6D9C6;   /* line around the edge: 1px solid light tan line */
+  background: var(--color-white);   /* background: white */
+  box-shadow: inset 0 0 0 0.0625rem var(--color-border-tan);   /* inner shadow 0 across, 0 down, 0 blur, 0.0625rem spread, light tan line */
+  border-radius: 0.5rem;   /* corner rounding: 0.5rem */
+  padding: 1.75rem;   /* space inside the edge: 1.75rem on every side */
+  border: 0.0625rem solid var(--color-border-tan);   /* line around the edge: 0.0625rem solid light tan line */
   position: relative;
 }
 .anatomy-canvas-wrap::before {
   content: "LIVE";
   position: absolute;
-  top: 14px;   /* position: 14px from the top */
-  right: 14px;   /* position: 14px from the right */
+  top: 0.875rem;   /* position: 0.875rem from the top */
+  right: 0.875rem;   /* position: 0.875rem from the right */
   font-family: "Atkinson Hyperlegible Next",sans-serif;
-  font-size: 9px;   /* text size: 9px */
-  letter-spacing: 2px;   /* space between letters: 2px */
-  color: #776124;   /* text color: gold text */
-  background: rgba(201,168,76,.12);   /* background: gold at 12% opacity */
-  padding: 3px 8px;   /* space inside the edge: 3px top and bottom, 8px left and right */
-  border: 1px solid var(--gold);   /* line around the edge: 1px solid gold */
-  border-radius: 2px;   /* corner rounding: 2px */
+  font-size: 0.5625rem;   /* text size: 0.5625rem */
+  letter-spacing: 0.125rem;   /* space between letters: 0.125rem */
+  color: var(--color-gold-text);   /* text color: gold text */
+  background: color-mix(in srgb, var(--color-logo-gold) 12%, transparent);   /* background: gold at 12% opacity */
+  padding: 0.1875rem 0.5rem;   /* space inside the edge: 0.1875rem top and bottom, 0.5rem left and right */
+  border: 0.0625rem solid var(--gold);   /* line around the edge: 0.0625rem solid gold */
+  border-radius: 0.125rem;   /* corner rounding: 0.125rem */
 }
 .anatomy-canvas-wrap::after {
   content: "";
   position: absolute;
-  top: 19px;   /* position: 19px from the top */
-  right: 56px;   /* position: 56px from the right */
-  width: 6px;   /* width: 6px */
-  height: 6px;   /* height: 6px */
+  top: 1.1875rem;   /* position: 1.1875rem from the top */
+  right: 3.5rem;   /* position: 3.5rem from the right */
+  width: 0.375rem;   /* width: 0.375rem */
+  height: 0.375rem;   /* height: 0.375rem */
   border-radius: 50%;   /* corner rounding: a circle */
   background: var(--gold);   /* background: gold */
   animation: pulse 1.5s infinite;   /* motion timing: 1.5s (s = seconds, ms = thousandths of a second) */
@@ -862,37 +862,37 @@ section.closing .deck {
 @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
 #anatomy-canvas {
   width: 100%;   /* width: 100% of the box around it */
-  height: 260px;   /* height: 260px */
+  height: 16.25rem;   /* height: 16.25rem */
   display: block;
 }
 .controls {
   display: flex;
   flex-direction: column;
-  gap: 16px;   /* space between items: 16px */
-  margin-top: 20px;   /* space outside, top: 20px */
+  gap: 1rem;   /* space between items: 1rem */
+  margin-top: 1.25rem;   /* space outside, top: 1.25rem */
 }
 .control-row {
   display: flex;
   flex-direction: column;
-  gap: 8px;   /* space between items: 8px */
+  gap: 0.5rem;   /* space between items: 0.5rem */
 }
 .control-row .label-row {
   display: flex;
   justify-content: space-between;
   font-family: "Atkinson Hyperlegible Next",sans-serif;
-  font-size: 11px;   /* text size: 11px */
-  letter-spacing: 1.5px;   /* space between letters: 1.5px */
+  font-size: 0.6875rem;   /* text size: 0.6875rem */
+  letter-spacing: 0.09375rem;   /* space between letters: 0.09375rem */
   text-transform: uppercase;
-  color: #5A5348;   /* text color: ink soft (secondary text) */
+  color: var(--color-ink-soft);   /* text color: ink soft (secondary text) */
 }
 .control-row .value {
-  color: #776124;   /* text color: gold text */
+  color: var(--color-gold-text);   /* text color: gold text */
 }
 .anatomy-canvas-wrap input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;   /* width: 100% of the box around it */
-  border-radius: 2px;   /* corner rounding: 2px */
+  border-radius: 0.125rem;   /* corner rounding: 0.125rem */
   outline: none;
   cursor: pointer;
 }
@@ -908,15 +908,15 @@ section.closing .deck {
 }
 .anatomy-text h3 {
   font-family: "Literata",serif;
-  font-size: 26px;   /* text size: 26px */
+  font-size: 1.625rem;   /* text size: 1.625rem */
   color: var(--charcoal);   /* text color: charcoal */
-  margin-bottom: 14px;   /* space outside, bottom: 14px */
+  margin-bottom: 0.875rem;   /* space outside, bottom: 0.875rem */
   font-weight: 600;   /* semibold weight */
   font-style: italic;
 }
 .anatomy-text p {
-  margin-bottom: 14px;   /* space outside, bottom: 14px */
-  font-size: 15.5px;   /* text size: 15.5px */
+  margin-bottom: 0.875rem;   /* space outside, bottom: 0.875rem */
+  font-size: 0.96875rem;   /* text size: 0.96875rem */
   color: var(--ink);   /* text color: ink */
   line-height: 1.65;   /* line spacing: 1.65 times the text size */
 }
@@ -924,8 +924,8 @@ section.closing .deck {
   color: var(--purple);   /* text color: purple */
   font-weight: 600;   /* semibold weight */
   font-family: "Atkinson Hyperlegible Next",sans-serif;
-  font-size: 13px;   /* text size: 13px */
-  letter-spacing: 0.5px;   /* space between letters: 0.5px */
+  font-size: 0.8125rem;   /* text size: 0.8125rem */
+  letter-spacing: 0.03125rem;   /* space between letters: 0.03125rem */
 }
 /* Big five tabs */
 .big-five-tabs {
@@ -939,14 +939,14 @@ section.closing .deck {
 .tab {
   background: none;
   border: none;
-  padding: 20px 28px;   /* space inside the edge: 20px top and bottom, 28px left and right */
+  padding: 1.25rem 1.75rem;   /* space inside the edge: 1.25rem top and bottom, 1.75rem left and right */
   color: var(--muted);   /* text color: muted */
   font-family: "Literata",serif;
-  font-size: 20px;   /* text size: 20px */
+  font-size: 1.25rem;   /* text size: 1.25rem */
   cursor: pointer;
   transition: all .2s;   /* motion timing: .2s (s = seconds, ms = thousandths of a second) */
-  border-bottom: 2px solid transparent;   /* bottom edge line: 2px solid */
-  margin-bottom: -1px;   /* space outside, bottom: -1px */
+  border-bottom: 0.125rem solid transparent;   /* bottom edge line: 0.125rem solid */
+  margin-bottom: -0.0625rem;   /* space outside, bottom: -0.0625rem */
   white-space: nowrap;
   flex-shrink: 0;   /* flex shrink: 0 */
 }
@@ -962,94 +962,94 @@ section.closing .deck {
 .tab .freq {
   display: block;
   font-family: "Atkinson Hyperlegible Next",sans-serif;
-  font-size: 10px;   /* text size: 10px */
-  letter-spacing: 1.5px;   /* space between letters: 1.5px */
-  margin-top: 4px;   /* space outside, top: 4px */
+  font-size: 0.625rem;   /* text size: 0.625rem */
+  letter-spacing: 0.09375rem;   /* space between letters: 0.09375rem */
+  margin-top: 0.25rem;   /* space outside, top: 0.25rem */
   text-transform: uppercase;
   font-style: normal;
 }
 .wave-display {
-  background: #FFFFFF;   /* background: white */
-  box-shadow: inset 0 0 0 1px #E6D9C6;   /* inner shadow 0 across, 0 down, 0 blur, 1px spread, light tan line */
-  border: 1px solid #E6D9C6;   /* line around the edge: 1px solid light tan line */
+  background: var(--color-white);   /* background: white */
+  box-shadow: inset 0 0 0 0.0625rem var(--color-border-tan);   /* inner shadow 0 across, 0 down, 0 blur, 0.0625rem spread, light tan line */
+  border: 0.0625rem solid var(--color-border-tan);   /* line around the edge: 0.0625rem solid light tan line */
   border-top: none;
-  padding: 36px;   /* space inside the edge: 36px on every side */
+  padding: 2.25rem;   /* space inside the edge: 2.25rem on every side */
   display: grid;
   grid-template-columns: 1.3fr 1fr;   /* columns: 1.3fr 1fr (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
-  gap: 40px;   /* space between items: 40px */
-  min-height: 440px;   /* shortest it gets: 440px */
+  gap: 2.5rem;   /* space between items: 2.5rem */
+  min-height: 27.5rem;   /* shortest it gets: 27.5rem */
   position: relative;
-  border-radius: 0 0 8px 8px;   /* corner rounding: 0 0 8px 8px */
-  color: #2B2620;   /* text color: ink (main text) */
+  border-radius: 0 0 0.5rem 0.5rem;   /* corner rounding: 0 0 0.5rem 0.5rem */
+  color: var(--color-ink);   /* text color: ink (main text) */
 }
 .wave-canvas-area {
   position: relative;
 }
 .wave-canvas-area canvas {
   width: 100%;   /* width: 100% of the box around it */
-  height: 300px;   /* height: 300px */
+  height: 18.75rem;   /* height: 18.75rem */
   display: block;
-  background: #FFFFFF;   /* background: white */
-  box-shadow: inset 0 0 0 1px #E6D9C6;   /* inner shadow 0 across, 0 down, 0 blur, 1px spread, light tan line */
-  border-radius: 4px;   /* corner rounding: 4px */
+  background: var(--color-white);   /* background: white */
+  box-shadow: inset 0 0 0 0.0625rem var(--color-border-tan);   /* inner shadow 0 across, 0 down, 0 blur, 0.0625rem spread, light tan line */
+  border-radius: 0.25rem;   /* corner rounding: 0.25rem */
 }
 .wave-canvas-area .corner {
   position: absolute;
-  top: 12px;   /* position: 12px from the top */
-  left: 16px;   /* position: 16px from the left */
+  top: 0.75rem;   /* position: 0.75rem from the top */
+  left: 1rem;   /* position: 1rem from the left */
   font-family: "Atkinson Hyperlegible Next",sans-serif;
-  font-size: 10px;   /* text size: 10px */
-  letter-spacing: 2px;   /* space between letters: 2px */
+  font-size: 0.625rem;   /* text size: 0.625rem */
+  letter-spacing: 0.125rem;   /* space between letters: 0.125rem */
 }
 .wave-canvas-area .freq-marker {
   position: absolute;
-  top: 12px;   /* position: 12px from the top */
-  right: 16px;   /* position: 16px from the right */
+  top: 0.75rem;   /* position: 0.75rem from the top */
+  right: 1rem;   /* position: 1rem from the right */
   font-family: "Atkinson Hyperlegible Next",sans-serif;
-  font-size: 10px;   /* text size: 10px */
-  letter-spacing: 2px;   /* space between letters: 2px */
+  font-size: 0.625rem;   /* text size: 0.625rem */
+  letter-spacing: 0.125rem;   /* space between letters: 0.125rem */
 }
 .wave-info h3 {
   font-family: "Literata",serif;
-  font-size: 52px;   /* text size: 52px */
+  font-size: 3.25rem;   /* text size: 3.25rem */
   line-height: 1;   /* line spacing: 1 times the text size */
-  color: #776124;   /* text color: gold text */
-  margin-bottom: 8px;   /* space outside, bottom: 8px */
+  color: var(--color-gold-text);   /* text color: gold text */
+  margin-bottom: 0.5rem;   /* space outside, bottom: 0.5rem */
   font-weight: 600;   /* semibold weight */
   font-style: italic;
 }
 .wave-info .greek {
   font-family: "Literata",serif;
-  font-size: 80px;   /* text size: 80px */
+  font-size: 5rem;   /* text size: 5rem */
   line-height: 1;   /* line spacing: 1 times the text size */
-  color: #5A5348;   /* text color: ink soft (secondary text) */
+  color: var(--color-ink-soft);   /* text color: ink soft (secondary text) */
   position: absolute;
-  top: 20px;   /* position: 20px from the top */
-  right: 20px;   /* position: 20px from the right */
+  top: 1.25rem;   /* position: 1.25rem from the top */
+  right: 1.25rem;   /* position: 1.25rem from the right */
   pointer-events: none;
 }
 .wave-info .tagline {
   font-family: "Literata",serif;
   font-style: italic;
-  font-size: 20px;   /* text size: 20px */
-  color: #2B2620;   /* text color: ink (main text) */
-  margin-bottom: 24px;   /* space outside, bottom: 24px */
+  font-size: 1.25rem;   /* text size: 1.25rem */
+  color: var(--color-ink);   /* text color: ink (main text) */
+  margin-bottom: 1.5rem;   /* space outside, bottom: 1.5rem */
   line-height: 1.3;   /* line spacing: 1.3 times the text size */
 }
 .wave-info .row {
-  margin-bottom: 16px;   /* space outside, bottom: 16px */
+  margin-bottom: 1rem;   /* space outside, bottom: 1rem */
 }
 .wave-info .row dt {
   font-family: "Atkinson Hyperlegible Next",sans-serif;
-  font-size: 10px;   /* text size: 10px */
-  letter-spacing: 2px;   /* space between letters: 2px */
-  color: #776124;   /* text color: gold text */
+  font-size: 0.625rem;   /* text size: 0.625rem */
+  letter-spacing: 0.125rem;   /* space between letters: 0.125rem */
+  color: var(--color-gold-text);   /* text color: gold text */
   text-transform: uppercase;
-  margin-bottom: 4px;   /* space outside, bottom: 4px */
+  margin-bottom: 0.25rem;   /* space outside, bottom: 0.25rem */
 }
 .wave-info .row dd {
-  font-size: 14.5px;   /* text size: 14.5px */
-  color: #2B2620;   /* text color: ink (main text) */
+  font-size: 0.90625rem;   /* text size: 0.90625rem */
+  color: var(--color-ink);   /* text color: ink (main text) */
   line-height: 1.55;   /* line spacing: 1.55 times the text size */
 }
 /* Splines section (light green bg) */
@@ -1057,78 +1057,78 @@ section#splines .wave-info .row dt {
   color: var(--charcoal);   /* text color: charcoal */
 }
 section#splines .wave-info .row dd {
-  color: #4A443B;   /* text color: #4A443B, close to charcoal highlight */
+  color: var(--color-deep-charcoal-3);   /* text color: var(--color-deep-charcoal-3), close to charcoal highlight */
 }
 /* Beyond cards */
 .beyond-grid {
   display: grid;
-  gap: 22px;   /* space between items: 22px */
+  gap: 1.375rem;   /* space between items: 1.375rem */
 }
 .beyond-card {
   background: var(--white);   /* background: white */
-  border: 1px solid var(--rule);   /* line around the edge: 1px solid rule */
-  border-radius: 8px;   /* corner rounding: 8px */
-  padding: 26px;   /* space inside the edge: 26px on every side */
+  border: 0.0625rem solid var(--rule);   /* line around the edge: 0.0625rem solid rule */
+  border-radius: 0.5rem;   /* corner rounding: 0.5rem */
+  padding: 1.625rem;   /* space inside the edge: 1.625rem on every side */
   transition: all .25s;   /* motion timing: .25s (s = seconds, ms = thousandths of a second) */
   position: relative;
   overflow: hidden;
 }
 .beyond-card:hover {
-  border-color: #E6D9C6;   /* border color: light tan line */
-  transform: translateY(-3px);   /* moves 3px up */
-  box-shadow: 0 12px 28px rgba(43,38,32,.08);   /* shadow 0 across, 12px down, 28px blur, ink at 8% opacity */
+  border-color: var(--color-border-tan);   /* border color: light tan line */
+  transform: translateY(-0.1875rem);   /* moves 0.1875rem up */
+  box-shadow: 0 0.75rem 1.75rem color-mix(in srgb, var(--color-ink) 8%, transparent);   /* shadow 0 across, 0.75rem down, 1.75rem blur, ink at 8% opacity */
 }
 .beyond-card canvas {
   width: 100%;   /* width: 100% of the box around it */
   display: block;
-  background: #FFFFFF;   /* background: white */
-  box-shadow: inset 0 0 0 1px #E6D9C6;   /* inner shadow 0 across, 0 down, 0 blur, 1px spread, light tan line */
-  border-radius: 4px;   /* corner rounding: 4px */
+  background: var(--color-white);   /* background: white */
+  box-shadow: inset 0 0 0 0.0625rem var(--color-border-tan);   /* inner shadow 0 across, 0 down, 0 blur, 0.0625rem spread, light tan line */
+  border-radius: 0.25rem;   /* corner rounding: 0.25rem */
 }
 .beyond-card h3 {
   font-family: "Literata",serif;
-  font-size: 26px;   /* text size: 26px */
+  font-size: 1.625rem;   /* text size: 1.625rem */
   color: var(--charcoal);   /* text color: charcoal */
-  margin-bottom: 8px;   /* space outside, bottom: 8px */
+  margin-bottom: 0.5rem;   /* space outside, bottom: 0.5rem */
   font-weight: 600;   /* semibold weight */
   font-style: italic;
 }
 .beyond-card .meta {
   font-family: "Atkinson Hyperlegible Next",sans-serif;
-  font-size: 10px;   /* text size: 10px */
-  letter-spacing: 1.8px;   /* space between letters: 1.8px */
+  font-size: 0.625rem;   /* text size: 0.625rem */
+  letter-spacing: 0.1125rem;   /* space between letters: 0.1125rem */
   color: var(--muted);   /* text color: muted */
-  margin-bottom: 12px;   /* space outside, bottom: 12px */
+  margin-bottom: 0.75rem;   /* space outside, bottom: 0.75rem */
   text-transform: uppercase;
 }
 .beyond-card p {
-  font-size: 14px;   /* text size: 14px */
+  font-size: 0.875rem;   /* text size: 0.875rem */
   line-height: 1.55;   /* line spacing: 1.55 times the text size */
   color: var(--ink);   /* text color: ink */
 }
 .beyond-card .fun {
-  margin-top: 14px;   /* space outside, top: 14px */
-  padding-top: 14px;   /* space inside, top: 14px */
-  border-top: 1px dashed var(--rule);   /* top edge line: 1px dashed rule */
+  margin-top: 0.875rem;   /* space outside, top: 0.875rem */
+  padding-top: 0.875rem;   /* space inside, top: 0.875rem */
+  border-top: 0.0625rem dashed var(--rule);   /* top edge line: 0.0625rem dashed rule */
   font-style: italic;
   color: var(--purple);   /* text color: purple */
   font-family: "Literata",serif;
-  font-size: 15px;   /* text size: 15px */
+  font-size: 0.9375rem;   /* text size: 0.9375rem */
 }
 /* Method grid */
 .method-grid {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;   /* columns: 1fr 1fr 1fr (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
   gap: 0;   /* space between items: 0 */
-  border: 1px solid var(--rule);   /* line around the edge: 1px solid rule */
-  border-radius: 8px;   /* corner rounding: 8px */
+  border: 0.0625rem solid var(--rule);   /* line around the edge: 0.0625rem solid rule */
+  border-radius: 0.5rem;   /* corner rounding: 0.5rem */
   overflow: hidden;
   background: var(--white);   /* background: white */
 }
 .method {
-  padding: 28px 26px;   /* space inside the edge: 28px top and bottom, 26px left and right */
-  border-right: 1px solid var(--rule);   /* right edge line: 1px solid rule */
-  border-bottom: 1px solid var(--rule);   /* bottom edge line: 1px solid rule */
+  padding: 1.75rem 1.625rem;   /* space inside the edge: 1.75rem top and bottom, 1.625rem left and right */
+  border-right: 0.0625rem solid var(--rule);   /* right edge line: 0.0625rem solid rule */
+  border-bottom: 0.0625rem solid var(--rule);   /* bottom edge line: 0.0625rem solid rule */
   transition: background .2s;   /* motion timing: .2s (s = seconds, ms = thousandths of a second) */
 }
 .method:hover {
@@ -1141,11 +1141,11 @@ section#splines .wave-info .row dd {
   border-bottom: none;
 }
 .method .icon-area {
-  height: 80px;   /* height: 80px */
+  height: 5rem;   /* height: 5rem */
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 14px;   /* space outside, bottom: 14px */
+  margin-bottom: 0.875rem;   /* space outside, bottom: 0.875rem */
   color: var(--purple);   /* text color: purple */
 }
 .method svg {
@@ -1154,70 +1154,70 @@ section#splines .wave-info .row dd {
 }
 .method h3 {
   font-family: "Literata",serif;
-  font-size: 24px;   /* text size: 24px */
+  font-size: 1.5rem;   /* text size: 1.5rem */
   color: var(--charcoal);   /* text color: charcoal */
-  margin-bottom: 4px;   /* space outside, bottom: 4px */
+  margin-bottom: 0.25rem;   /* space outside, bottom: 0.25rem */
   font-weight: 600;   /* semibold weight */
   font-style: italic;
 }
 .method .abbrev {
   font-family: "Atkinson Hyperlegible Next",sans-serif;
-  font-size: 10px;   /* text size: 10px */
-  letter-spacing: 1.8px;   /* space between letters: 1.8px */
+  font-size: 0.625rem;   /* text size: 0.625rem */
+  letter-spacing: 0.1125rem;   /* space between letters: 0.1125rem */
   color: var(--purple);   /* text color: purple */
-  margin-bottom: 14px;   /* space outside, bottom: 14px */
+  margin-bottom: 0.875rem;   /* space outside, bottom: 0.875rem */
   text-transform: uppercase;
 }
 .method p {
-  font-size: 14px;   /* text size: 14px */
+  font-size: 0.875rem;   /* text size: 0.875rem */
   line-height: 1.55;   /* line spacing: 1.55 times the text size */
   color: var(--muted);   /* text color: muted */
 }
 .method .specs {
-  margin-top: 14px;   /* space outside, top: 14px */
+  margin-top: 0.875rem;   /* space outside, top: 0.875rem */
   display: flex;
-  gap: 10px;   /* space between items: 10px */
+  gap: 0.625rem;   /* space between items: 0.625rem */
   flex-wrap: wrap;
 }
 .spec {
   font-family: "Atkinson Hyperlegible Next",sans-serif;
-  font-size: 9px;   /* text size: 9px */
-  letter-spacing: 1.4px;   /* space between letters: 1.4px */
+  font-size: 0.5625rem;   /* text size: 0.5625rem */
+  letter-spacing: 0.0875rem;   /* space between letters: 0.0875rem */
   text-transform: uppercase;
-  padding: 3px 8px;   /* space inside the edge: 3px top and bottom, 8px left and right */
-  border: 1px solid var(--rule);   /* line around the edge: 1px solid rule */
-  border-radius: 2px;   /* corner rounding: 2px */
+  padding: 0.1875rem 0.5rem;   /* space inside the edge: 0.1875rem top and bottom, 0.5rem left and right */
+  border: 0.0625rem solid var(--rule);   /* line around the edge: 0.0625rem solid rule */
+  border-radius: 0.125rem;   /* corner rounding: 0.125rem */
   color: var(--muted);   /* text color: muted */
 }
 /* Studio */
 .studio-grid {
   display: grid;
   grid-template-columns: 1fr 1.3fr;   /* columns: 1fr 1.3fr (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
-  gap: 40px;   /* space between items: 40px */
+  gap: 2.5rem;   /* space between items: 2.5rem */
   align-items: start;
 }
 .mixer {
   background: var(--white);   /* background: white */
-  border: 1px solid var(--rule);   /* line around the edge: 1px solid rule */
-  border-radius: 8px;   /* corner rounding: 8px */
-  padding: 28px;   /* space inside the edge: 28px on every side */
+  border: 0.0625rem solid var(--rule);   /* line around the edge: 0.0625rem solid rule */
+  border-radius: 0.5rem;   /* corner rounding: 0.5rem */
+  padding: 1.75rem;   /* space inside the edge: 1.75rem on every side */
 }
 .mixer h3 {
   font-family: "Literata",serif;
   font-style: italic;
-  font-size: 24px;   /* text size: 24px */
+  font-size: 1.5rem;   /* text size: 1.5rem */
   color: var(--charcoal);   /* text color: charcoal */
-  margin-bottom: 8px;   /* space outside, bottom: 8px */
+  margin-bottom: 0.5rem;   /* space outside, bottom: 0.5rem */
   font-weight: 600;   /* semibold weight */
 }
 .mixer .helper {
-  font-size: 14px;   /* text size: 14px */
+  font-size: 0.875rem;   /* text size: 0.875rem */
   color: var(--muted);   /* text color: muted */
-  margin-bottom: 22px;   /* space outside, bottom: 22px */
+  margin-bottom: 1.375rem;   /* space outside, bottom: 1.375rem */
 }
 .channel {
-  grid-template-columns: 80px 56px 1fr 60px;   /* columns: 80px 56px 1fr 60px (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
-  gap: 14px;   /* space between items: 14px */
+  grid-template-columns: 5rem 3.5rem 1fr 3.75rem;   /* columns: 5rem 3.5rem 1fr 3.75rem (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
+  gap: 0.875rem;   /* space between items: 0.875rem */
   align-items: center;
 }
 .channel:last-child {
@@ -1230,23 +1230,23 @@ section#splines .wave-info .row dd {
 }
 .toggle {
   position: relative;
-  width: 42px;   /* width: 42px */
-  height: 22px;   /* height: 22px */
+  width: 2.625rem;   /* width: 2.625rem */
+  height: 1.375rem;   /* height: 1.375rem */
   background: var(--faint);   /* background: faint */
-  border: 1px solid var(--rule);   /* line around the edge: 1px solid rule */
-  border-radius: 12px;   /* corner rounding: 12px */
+  border: 0.0625rem solid var(--rule);   /* line around the edge: 0.0625rem solid rule */
+  border-radius: 0.75rem;   /* corner rounding: 0.75rem */
   cursor: pointer;
   transition: background .2s;   /* motion timing: .2s (s = seconds, ms = thousandths of a second) */
 }
 .toggle::after {
   content: "";
   position: absolute;
-  top: 2px;   /* position: 2px from the top */
-  left: 2px;   /* position: 2px from the left */
-  width: 16px;   /* width: 16px */
-  height: 16px;   /* height: 16px */
-  background: #FFFFFF;   /* background: white */
-  box-shadow: inset 0 0 0 1px #E6D9C6;   /* inner shadow 0 across, 0 down, 0 blur, 1px spread, light tan line */
+  top: 0.125rem;   /* position: 0.125rem from the top */
+  left: 0.125rem;   /* position: 0.125rem from the left */
+  width: 1rem;   /* width: 1rem */
+  height: 1rem;   /* height: 1rem */
+  background: var(--color-white);   /* background: white */
+  box-shadow: inset 0 0 0 0.0625rem var(--color-border-tan);   /* inner shadow 0 across, 0 down, 0 blur, 0.0625rem spread, light tan line */
   border-radius: 50%;   /* corner rounding: a circle */
   transition: all .2s;   /* motion timing: .2s (s = seconds, ms = thousandths of a second) */
 }
@@ -1255,52 +1255,52 @@ section#splines .wave-info .row dd {
   border-color: var(--gold);   /* border color: gold */
 }
 .toggle.on::after {
-  left: 22px;   /* position: 22px from the left */
-  background: #FFFFFF;   /* background: white */
-  box-shadow: inset 0 0 0 1px #E6D9C6;   /* inner shadow 0 across, 0 down, 0 blur, 1px spread, light tan line */
+  left: 1.375rem;   /* position: 1.375rem from the left */
+  background: var(--color-white);   /* background: white */
+  box-shadow: inset 0 0 0 0.0625rem var(--color-border-tan);   /* inner shadow 0 across, 0 down, 0 blur, 0.0625rem spread, light tan line */
 }
 .studio-display {
-  background: #FFFFFF;   /* background: white */
-  box-shadow: inset 0 0 0 1px #E6D9C6;   /* inner shadow 0 across, 0 down, 0 blur, 1px spread, light tan line */
-  border: 1px solid #E6D9C6;   /* line around the edge: 1px solid light tan line */
-  border-radius: 8px;   /* corner rounding: 8px */
-  padding: 22px;   /* space inside the edge: 22px on every side */
+  background: var(--color-white);   /* background: white */
+  box-shadow: inset 0 0 0 0.0625rem var(--color-border-tan);   /* inner shadow 0 across, 0 down, 0 blur, 0.0625rem spread, light tan line */
+  border: 0.0625rem solid var(--color-border-tan);   /* line around the edge: 0.0625rem solid light tan line */
+  border-radius: 0.5rem;   /* corner rounding: 0.5rem */
+  padding: 1.375rem;   /* space inside the edge: 1.375rem on every side */
 }
 .studio-display .label {
   font-family: "Atkinson Hyperlegible Next",sans-serif;
-  font-size: 10px;   /* text size: 10px */
-  letter-spacing: 2px;   /* space between letters: 2px */
-  color: #776124;   /* text color: gold text */
-  margin-bottom: 12px;   /* space outside, bottom: 12px */
+  font-size: 0.625rem;   /* text size: 0.625rem */
+  letter-spacing: 0.125rem;   /* space between letters: 0.125rem */
+  color: var(--color-gold-text);   /* text color: gold text */
+  margin-bottom: 0.75rem;   /* space outside, bottom: 0.75rem */
   text-transform: uppercase;
 }
 #studio-canvas {
   width: 100%;   /* width: 100% of the box around it */
-  height: 340px;   /* height: 340px */
+  height: 21.25rem;   /* height: 21.25rem */
   display: block;
-  background: #FFFFFF;   /* background: white */
-  box-shadow: inset 0 0 0 1px #E6D9C6;   /* inner shadow 0 across, 0 down, 0 blur, 1px spread, light tan line */
-  border-radius: 4px;   /* corner rounding: 4px */
+  background: var(--color-white);   /* background: white */
+  box-shadow: inset 0 0 0 0.0625rem var(--color-border-tan);   /* inner shadow 0 across, 0 down, 0 blur, 0.0625rem spread, light tan line */
+  border-radius: 0.25rem;   /* corner rounding: 0.25rem */
 }
 .studio-readout {
-  margin-top: 16px;   /* space outside, top: 16px */
+  margin-top: 1rem;   /* space outside, top: 1rem */
   font-family: "Literata",serif;
   font-style: italic;
-  font-size: 17px;   /* text size: 17px */
-  color: #2B2620;   /* text color: ink (main text) */
-  min-height: 50px;   /* shortest it gets: 50px */
+  font-size: 1.0625rem;   /* text size: 1.0625rem */
+  color: var(--color-ink);   /* text color: ink (main text) */
+  min-height: 3.125rem;   /* shortest it gets: 3.125rem */
 }
 /* Quiz */
 .quiz-card {
   background: var(--white);   /* background: white */
-  border: 1px solid var(--rule);   /* line around the edge: 1px solid rule */
-  border-radius: 10px;   /* corner rounding: 10px */
-  padding: 44px;   /* space inside the edge: 44px on every side */
-  max-width: 820px;   /* widest it gets: 820px */
+  border: 0.0625rem solid var(--rule);   /* line around the edge: 0.0625rem solid rule */
+  border-radius: 0.625rem;   /* corner rounding: 0.625rem */
+  padding: 2.75rem;   /* space inside the edge: 2.75rem on every side */
+  max-width: 51.25rem;   /* widest it gets: 51.25rem */
   margin: 0 auto;   /* space outside the edge: 0 top and bottom, auto left and right */
   text-align: center;
   position: relative;
-  min-height: 440px;   /* shortest it gets: 440px */
+  min-height: 27.5rem;   /* shortest it gets: 27.5rem */
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1308,122 +1308,122 @@ section#splines .wave-info .row dd {
 }
 .quiz-progress {
   position: absolute;
-  top: 22px;   /* position: 22px from the top */
-  left: 26px;   /* position: 26px from the left */
+  top: 1.375rem;   /* position: 1.375rem from the top */
+  left: 1.625rem;   /* position: 1.625rem from the left */
   font-family: "Atkinson Hyperlegible Next",sans-serif;
-  font-size: 10px;   /* text size: 10px */
-  letter-spacing: 2px;   /* space between letters: 2px */
+  font-size: 0.625rem;   /* text size: 0.625rem */
+  letter-spacing: 0.125rem;   /* space between letters: 0.125rem */
   color: var(--purple);   /* text color: purple */
   text-transform: uppercase;
 }
 .quiz-score {
   position: absolute;
-  top: 22px;   /* position: 22px from the top */
-  right: 26px;   /* position: 26px from the right */
+  top: 1.375rem;   /* position: 1.375rem from the top */
+  right: 1.625rem;   /* position: 1.625rem from the right */
   font-family: "Atkinson Hyperlegible Next",sans-serif;
-  font-size: 10px;   /* text size: 10px */
-  letter-spacing: 2px;   /* space between letters: 2px */
+  font-size: 0.625rem;   /* text size: 0.625rem */
+  letter-spacing: 0.125rem;   /* space between letters: 0.125rem */
   color: var(--muted);   /* text color: muted */
   text-transform: uppercase;
 }
 .quiz-question {
   font-family: "Literata",serif;
-  font-size: 30px;   /* text size: 30px */
+  font-size: 1.875rem;   /* text size: 1.875rem */
   color: var(--charcoal);   /* text color: charcoal */
-  margin: 28px auto 16px;   /* space outside the edge: 28px top, auto left and right, 16px bottom */
-  max-width: 600px;   /* widest it gets: 600px */
+  margin: 1.75rem auto 1rem;   /* space outside the edge: 1.75rem top, auto left and right, 1rem bottom */
+  max-width: 37.5rem;   /* widest it gets: 37.5rem */
   font-weight: 600;   /* semibold weight */
   line-height: 1.25;   /* line spacing: 1.25 times the text size */
 }
 .quiz-scenario {
   font-family: "Literata",serif;
   font-style: italic;
-  font-size: 20px;   /* text size: 20px */
+  font-size: 1.25rem;   /* text size: 1.25rem */
   color: var(--purple);   /* text color: purple */
-  margin-bottom: 32px;   /* space outside, bottom: 32px */
-  max-width: 560px;   /* widest it gets: 560px */
+  margin-bottom: 2rem;   /* space outside, bottom: 2rem */
+  max-width: 35rem;   /* widest it gets: 35rem */
 }
 .quiz-options {
   display: grid;
   grid-template-columns: 1fr 1fr;   /* columns: 1fr 1fr (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
-  gap: 12px;   /* space between items: 12px */
+  gap: 0.75rem;   /* space between items: 0.75rem */
   width: 100%;   /* width: 100% of the box around it */
-  max-width: 560px;   /* widest it gets: 560px */
+  max-width: 35rem;   /* widest it gets: 35rem */
 }
 .quiz-option {
   background: var(--white);   /* background: white */
-  border: 1px solid var(--rule);   /* line around the edge: 1px solid rule */
+  border: 0.0625rem solid var(--rule);   /* line around the edge: 0.0625rem solid rule */
   color: var(--charcoal);   /* text color: charcoal */
-  padding: 16px 22px;   /* space inside the edge: 16px top and bottom, 22px left and right */
+  padding: 1rem 1.375rem;   /* space inside the edge: 1rem top and bottom, 1.375rem left and right */
   cursor: pointer;
   font-family: "Literata",serif;
-  font-size: 20px;   /* text size: 20px */
-  border-radius: 4px;   /* corner rounding: 4px */
+  font-size: 1.25rem;   /* text size: 1.25rem */
+  border-radius: 0.25rem;   /* corner rounding: 0.25rem */
   transition: all .2s;   /* motion timing: .2s (s = seconds, ms = thousandths of a second) */
   font-style: italic;
   font-weight: 500;   /* medium weight */
 }
 .quiz-option:hover {
-  border-color: #E6D9C6;   /* border color: light tan line */
+  border-color: var(--color-border-tan);   /* border color: light tan line */
   background: var(--faint);   /* background: faint */
-  transform: translateY(-2px);   /* moves 2px up */
+  transform: translateY(-0.125rem);   /* moves 0.125rem up */
 }
 .quiz-option.correct {
-  background: rgba(201,168,76,.15);   /* background: gold at 15% opacity */
+  background: color-mix(in srgb, var(--color-logo-gold) 15%, transparent);   /* background: gold at 15% opacity */
   border-color: var(--gold);   /* border color: gold */
   color: var(--charcoal);   /* text color: charcoal */
   font-weight: 600;   /* semibold weight */
 }
 .quiz-option.wrong {
-  background: rgba(193,105,79,.08);   /* background: coral at 8% opacity */
+  background: color-mix(in srgb, var(--color-logo-coral) 8%, transparent);   /* background: coral at 8% opacity */
   border-color: var(--purple);   /* border color: purple */
   color: var(--purple);   /* text color: purple */
 }
 .quiz-feedback {
-  margin-top: 22px;   /* space outside, top: 22px */
+  margin-top: 1.375rem;   /* space outside, top: 1.375rem */
   font-family: "Literata",serif;
-  font-size: 17px;   /* text size: 17px */
+  font-size: 1.0625rem;   /* text size: 1.0625rem */
   color: var(--muted);   /* text color: muted */
-  min-height: 60px;   /* shortest it gets: 60px */
-  max-width: 560px;   /* widest it gets: 560px */
+  min-height: 3.75rem;   /* shortest it gets: 3.75rem */
+  max-width: 35rem;   /* widest it gets: 35rem */
   line-height: 1.45;   /* line spacing: 1.45 times the text size */
   font-style: italic;
 }
 .quiz-next {
-  margin-top: 20px;   /* space outside, top: 20px */
+  margin-top: 1.25rem;   /* space outside, top: 1.25rem */
   background: var(--gold);   /* background: gold */
   color: var(--charcoal);   /* text color: charcoal */
   border: none;
-  padding: 12px 28px;   /* space inside the edge: 12px top and bottom, 28px left and right */
+  padding: 0.75rem 1.75rem;   /* space inside the edge: 0.75rem top and bottom, 1.75rem left and right */
   font-family: "Atkinson Hyperlegible Next",sans-serif;
-  font-size: 11px;   /* text size: 11px */
-  letter-spacing: 2px;   /* space between letters: 2px */
+  font-size: 0.6875rem;   /* text size: 0.6875rem */
+  letter-spacing: 0.125rem;   /* space between letters: 0.125rem */
   text-transform: uppercase;
   cursor: pointer;
-  border-radius: 4px;   /* corner rounding: 4px */
+  border-radius: 0.25rem;   /* corner rounding: 0.25rem */
   font-weight: 600;   /* semibold weight */
   transition: transform .2s;   /* motion timing: .2s (s = seconds, ms = thousandths of a second) */
 }
 .quiz-next:hover {
-  transform: translateY(-2px);   /* moves 2px up */
+  transform: translateY(-0.125rem);   /* moves 0.125rem up */
 }
 .quiz-final h3 {
   font-family: "Literata",serif;
-  font-size: 60px;   /* text size: 60px */
+  font-size: 3.75rem;   /* text size: 3.75rem */
   color: var(--charcoal);   /* text color: charcoal */
-  margin: 14px 0;   /* space outside the edge: 14px top and bottom, 0 left and right */
+  margin: 0.875rem 0;   /* space outside the edge: 0.875rem top and bottom, 0 left and right */
   font-weight: 600;   /* semibold weight */
   font-style: italic;
 }
 .quiz-final p {
-  font-size: 17px;   /* text size: 17px */
-  max-width: 460px;   /* widest it gets: 460px */
-  margin: 0 auto 22px;   /* space outside the edge: 0 top, auto left and right, 22px bottom */
+  font-size: 1.0625rem;   /* text size: 1.0625rem */
+  max-width: 28.75rem;   /* widest it gets: 28.75rem */
+  margin: 0 auto 1.375rem;   /* space outside the edge: 0 top, auto left and right, 1.375rem bottom */
   color: var(--muted);   /* text color: muted */
 }
-@media (max-width:900px) {   /* applies to windows 900px wide and narrower */
+@media (max-width:56.25rem) {   /* applies to windows 56.25rem wide and narrower */
   .container {
-    padding: 0 24px;   /* space inside the edge: 0 top and bottom, 24px left and right */
+    padding: 0 1.5rem;   /* space inside the edge: 0 top and bottom, 1.5rem left and right */
   }
   section.anatomy,
   section#big-five,
@@ -1432,21 +1432,21 @@ section#splines .wave-info .row dd {
   section.listening,
   section#studio,
   section.quiz {
-    padding: 56px 0;   /* space inside the edge: 56px top and bottom, 0 left and right */
+    padding: 3.5rem 0;   /* space inside the edge: 3.5rem top and bottom, 0 left and right */
   }
   .anatomy-grid,
   .studio-grid {
     grid-template-columns: 1fr;   /* columns: 1fr (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
-    gap: 28px;   /* space between items: 28px */
+    gap: 1.75rem;   /* space between items: 1.75rem */
   }
   .wave-display {
     grid-template-columns: 1fr;   /* columns: 1fr (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
-    padding: 24px;   /* space inside the edge: 24px on every side */
+    padding: 1.5rem;   /* space inside the edge: 1.5rem on every side */
   }
   .wave-info .greek {
-    font-size: 56px;   /* text size: 56px */
-    top: 8px;   /* position: 8px from the top */
-    right: 12px;   /* position: 12px from the right */
+    font-size: 3.5rem;   /* text size: 3.5rem */
+    top: 0.5rem;   /* position: 0.5rem from the top */
+    right: 0.75rem;   /* position: 0.75rem from the right */
   }
   .method-grid {
     grid-template-columns: 1fr;   /* columns: 1fr (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
@@ -1455,7 +1455,7 @@ section#splines .wave-info .row dd {
     border-right: none;
   }
   .method:nth-last-child(-n/**/+3) {
-    border-bottom: 1px solid var(--rule);   /* bottom edge line: 1px solid rule */
+    border-bottom: 0.0625rem solid var(--rule);   /* bottom edge line: 0.0625rem solid rule */
   }
   .method:last-child {
     border-bottom: none;
@@ -1464,17 +1464,17 @@ section#splines .wave-info .row dd {
     grid-template-columns: 1fr;   /* columns: 1fr (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
   }
   .quiz-card {
-    padding: 28px 20px;   /* space inside the edge: 28px top and bottom, 20px left and right */
+    padding: 1.75rem 1.25rem;   /* space inside the edge: 1.75rem top and bottom, 1.25rem left and right */
   }
   section#splines>.container>div:last-child {
     grid-template-columns: 1fr !important;   /* columns: 1fr (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
   }
 }
 .quiz-card {
-  padding-top: 72px !important;   /* space inside, top: 72px */
+  padding-top: 4.5rem !important;   /* space inside, top: 4.5rem */
 }
 .quiz-question {
-  margin-top: 12px;   /* space outside, top: 12px */
+  margin-top: 0.75rem;   /* space outside, top: 0.75rem */
 }
 /* ==================== Layer 3 of 7: long headings wrap; rhythm chips wrap on phones ==================== */
 /* Long headings wrap instead of running off narrow screens; the rhythm chips wrap on phones */
@@ -1484,7 +1484,7 @@ h2.title,
   overflow-wrap: break-word;
   hyphens: auto;
 }
-@media (max-width:560px) {   /* applies to windows 560px wide and narrower */
+@media (max-width:35rem) {   /* applies to windows 35rem wide and narrower */
   .big-five-tabs .tab {
     flex: 1 0 30%;   /* how it grows and shrinks in its row: 1 0 30% */
   }
@@ -1502,8 +1502,8 @@ a:focus-visible,
 button:focus-visible,
 [tabindex]:focus-visible,
 summary:focus-visible {
-  outline: 3px solid #C9A84C;   /* outline: 3px solid gold */
-  outline-offset: 3px;   /* gap between the line and the element: 3px */
+  outline: 0.1875rem solid var(--color-logo-gold);   /* outline: 0.1875rem solid gold */
+  outline-offset: 0.1875rem;   /* gap between the line and the element: 0.1875rem */
 }
 .license a {
   text-decoration: underline;
@@ -1530,25 +1530,25 @@ svg {
 .freq,
 .fun,
 .abbrev {
-  color: #9A4D36 !important;   /* text color: coral text */
+  color: var(--color-coral-text) !important;   /* text color: coral text */
 }
 input[type="range"]:focus-visible {
-  outline: 3px solid #C9A84C !important;   /* outline: 3px solid gold */
-  outline-offset: 4px;   /* gap between the line and the element: 4px */
+  outline: 0.1875rem solid var(--color-logo-gold) !important;   /* outline: 0.1875rem solid gold */
+  outline-offset: 0.25rem;   /* gap between the line and the element: 0.25rem */
 }
 /* motion control (WCAG 2.2.2) */
 .motion-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 8px;   /* space between items: 8px */
-  min-height: 36px;   /* shortest it gets: 36px */
-  border: 1.5px solid currentColor;   /* line around the edge: 1.5px solid */
-  border-radius: 30px;   /* corner rounding: 30px */
-  padding: 7px 14px;   /* space inside the edge: 7px top and bottom, 14px left and right */
+  gap: 0.5rem;   /* space between items: 0.5rem */
+  min-height: 2.25rem;   /* shortest it gets: 2.25rem */
+  border: 0.09375rem solid currentColor;   /* line around the edge: 0.09375rem solid */
+  border-radius: 1.875rem;   /* corner rounding: 1.875rem */
+  padding: 0.4375rem 0.875rem;   /* space inside the edge: 0.4375rem top and bottom, 0.875rem left and right */
   background: transparent;
   cursor: pointer;
-  font: 600 12px "Atkinson Hyperlegible Next", sans-serif;   /* font: 600 12px "Atkinson Hyperlegible Next", sans-serif */
-  letter-spacing: 1.5px;   /* space between letters: 1.5px */
+  font: 600 0.75rem "Atkinson Hyperlegible Next", sans-serif;   /* font: 600 0.75rem "Atkinson Hyperlegible Next", sans-serif */
+  letter-spacing: 0.09375rem;   /* space between letters: 0.09375rem */
   text-transform: uppercase;
   color: inherit;
 }
@@ -1558,15 +1558,15 @@ input[type="range"]:focus-visible {
   animation-play-state: paused !important;
 }
 /* exhibit nav on tablets and phones: links stay reachable, nothing spills sideways */
-@media (max-width: 480px) {   /* applies to windows 480px wide and narrower */
+@media (max-width: 30rem) {   /* applies to windows 30rem wide and narrower */
   .kswitch,
   .motion-toggle {
-    padding: 6px 10px !important;   /* space inside the edge: 6px top and bottom, 10px left and right */
-    letter-spacing: 1px !important;   /* space between letters: 1px */
+    padding: 0.375rem 0.625rem !important;   /* space inside the edge: 0.375rem top and bottom, 0.625rem left and right */
+    letter-spacing: 0.0625rem !important;   /* space between letters: 0.0625rem */
   }
 }
 .card > p {
-  color: #5F646C;   /* text color: silver text */
+  color: var(--color-silver-text);   /* text color: silver text */
 }
 .mixer,
 .studio-display {
@@ -1583,10 +1583,10 @@ input[type="range"]:focus-visible {
 }
 .sr-only {
   position: absolute !important;
-  width: 1px;   /* width: 1px */
-  height: 1px;   /* height: 1px */
+  width: 0.0625rem;   /* width: 0.0625rem */
+  height: 0.0625rem;   /* height: 0.0625rem */
   padding: 0;   /* space inside the edge: 0 on every side */
-  margin: -1px;   /* space outside the edge: -1px on every side */
+  margin: -0.0625rem;   /* space outside the edge: -0.0625rem on every side */
   overflow: hidden;
   clip: rect(0 0 0 0);   /* clip: rect(0 0 0 0) */
   white-space: nowrap;
@@ -1595,39 +1595,39 @@ input[type="range"]:focus-visible {
 .byline {
   white-space: nowrap !important;
   letter-spacing: 0 !important;   /* space between letters: 0 */
-  font-size: clamp(10px, 2.9vw, 14px) !important;   /* text size: clamp(10px, 2.9vw, 14px) */
+  font-size: clamp(0.625rem, 2.9vw, 0.875rem) !important;   /* text size: clamp(0.625rem, 2.9vw, 0.875rem) */
 }
 /* Site footer on exhibit pages (matches the rest of BrainsConnected) */
 footer.bc-foot {
-  background: #EDE1D0;   /* background: tan deep (alternate bands) */
-  color: #2B2620;   /* text color: ink (main text) */
-  padding: 44px 24px 40px;   /* space inside the edge: 44px top, 24px left and right, 40px bottom */
-  border-top: 1px solid #E0D2BE;   /* top edge line: 1px solid #E0D2BE, close to tan line */
+  background: var(--color-band-tan);   /* background: tan deep (alternate bands) */
+  color: var(--color-ink);   /* text color: ink (main text) */
+  padding: 2.75rem 1.5rem 2.5rem;   /* space inside the edge: 2.75rem top, 1.5rem left and right, 2.5rem bottom */
+  border-top: 0.0625rem solid var(--color-light-amber-4);   /* top edge line: 0.0625rem solid var(--color-light-amber-4), close to tan line */
   font-family: "Atkinson Hyperlegible Next",sans-serif;
   text-align: center;
 }
 .bc-foot p {
-  margin: 0 0 10px;   /* space outside the edge: 0 top, 0 left and right, 10px bottom */
-  font-size: 16px;   /* text size: 16px */
+  margin: 0 0 0.625rem;   /* space outside the edge: 0 top, 0 left and right, 0.625rem bottom */
+  font-size: 1rem;   /* text size: 1rem */
   line-height: 1.6;   /* line spacing: 1.6 times the text size */
-  color: #2B2620;   /* text color: ink (main text) */
+  color: var(--color-ink);   /* text color: ink (main text) */
 }
 .bc-foot a {
-  color: #9A4D36;   /* text color: coral text */
+  color: var(--color-coral-text);   /* text color: coral text */
 }
 .bc-foot nav {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px 22px;   /* space between items: 6px between rows, 22px between columns */
-  margin: 0 0 20px;   /* space outside the edge: 0 top, 0 left and right, 20px bottom */
+  gap: 0.375rem 1.375rem;   /* space between items: 0.375rem between rows, 1.375rem between columns */
+  margin: 0 0 1.25rem;   /* space outside the edge: 0 top, 0 left and right, 1.25rem bottom */
 }
 .bc-foot nav a {
-  color: #2B2620;   /* text color: ink (main text) */
+  color: var(--color-ink);   /* text color: ink (main text) */
   font-weight: 600;   /* semibold weight */
-  font-size: 16px;   /* text size: 16px */
+  font-size: 1rem;   /* text size: 1rem */
   text-decoration: none;
-  padding: 6px 2px;   /* space inside the edge: 6px top and bottom, 2px left and right */
+  padding: 0.375rem 0.125rem;   /* space inside the edge: 0.375rem top and bottom, 0.125rem left and right */
 }
 .bc-foot nav a:hover,
 .bc-foot nav a:focus-visible {
@@ -1635,13 +1635,13 @@ footer.bc-foot {
 }
 .bc-foot nav a[aria-current="page"] {
   text-decoration: underline;
-  text-underline-offset: 4px;   /* gap between the line and the element: 4px */
-  color: #9A4D36;   /* text color: coral text */
+  text-underline-offset: 0.25rem;   /* gap between the line and the element: 0.25rem */
+  color: var(--color-coral-text);   /* text color: coral text */
 }
 .bc-foot .bc-foot-nav {
-  margin: 22px 0 14px;   /* space outside the edge: 22px top, 0 left and right, 14px bottom */
-  padding-top: 20px;   /* space inside, top: 20px */
-  border-top: 1px solid #DCCDB8;   /* top edge line: 1px solid #DCCDB8, close to tan line */
+  margin: 1.375rem 0 0.875rem;   /* space outside the edge: 1.375rem top, 0 left and right, 0.875rem bottom */
+  padding-top: 1.25rem;   /* space inside, top: 1.25rem */
+  border-top: 0.0625rem solid var(--color-light-amber-3);   /* top edge line: 0.0625rem solid var(--color-light-amber-3), close to tan line */
 }
 .bc-foot p {
   max-width: none !important;
@@ -1650,10 +1650,10 @@ footer.bc-foot {
   text-align: center !important;
 }
 .method .icon-area svg {
-  width: 72px;   /* width: 72px */
-  height: 72px;   /* height: 72px */
+  width: 4.5rem;   /* width: 4.5rem */
+  height: 4.5rem;   /* height: 4.5rem */
 }
-/* Readability: small labels at 13px or more with light letter spacing */
+/* Readability: small labels at 0.8125rem or more with light letter spacing */
 .kicker,
 .section-num,
 .label,
@@ -1670,19 +1670,19 @@ label,
 .motion-toggle,
 .kswitch span,
 .label-row span {
-  font-size: 13px !important;   /* text size: 13px */
+  font-size: 0.8125rem !important;   /* text size: 0.8125rem */
   letter-spacing: .05em !important;   /* space between letters: .05em (em: a share of the text size) */
 }
 .section-num {
-  font-size: 14px !important;   /* text size: 14px */
+  font-size: 0.875rem !important;   /* text size: 0.875rem */
 }
 span:has(> .swatch) {
-  font-size: 13px !important;   /* text size: 13px */
+  font-size: 0.8125rem !important;   /* text size: 0.8125rem */
   letter-spacing: .05em !important;   /* space between letters: .05em (em: a share of the text size) */
 }
 .bc-foot p a {
   text-decoration: underline;
-  text-underline-offset: 2px;   /* gap between the line and the element: 2px */
+  text-underline-offset: 0.125rem;   /* gap between the line and the element: 0.125rem */
 }
 /* Logo in the footer */
 /* BrainsConnected home page look: upright headings, no colored italic flourishes, gold-text kickers */
@@ -1698,7 +1698,7 @@ h3 em,
 }
 .kicker,
 .section-num {
-  color: #776124 !important;   /* text color: gold text */
+  color: var(--color-gold-text) !important;   /* text color: gold text */
 }
 .hero .sub,
 .hero p.sub {
@@ -1709,17 +1709,17 @@ h3 em,
 /* ===== Trace panels: words sit beside the art, never on it ===== */
 /* ===== Behavior panel: person above the signal it explains ===== */
 .behavior {
-  margin: 0 0 14px;   /* space outside the edge: 0 top, 0 left and right, 14px bottom */
-  padding: 14px 16px 12px;   /* space inside the edge: 14px top, 16px left and right, 12px bottom */
-  background: #FFFFFF;   /* background: white */
-  border: 1px solid #E6D9C6;   /* line around the edge: 1px solid light tan line */
-  border-radius: 14px;   /* corner rounding: 14px */
+  margin: 0 0 0.875rem;   /* space outside the edge: 0 top, 0 left and right, 0.875rem bottom */
+  padding: 0.875rem 1rem 0.75rem;   /* space inside the edge: 0.875rem top, 1rem left and right, 0.75rem bottom */
+  background: var(--color-white);   /* background: white */
+  border: 0.0625rem solid var(--color-border-tan);   /* line around the edge: 0.0625rem solid light tan line */
+  border-radius: 0.875rem;   /* corner rounding: 0.875rem */
 }
 .behavior-art {
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  height: 150px;   /* height: 150px */
+  height: 9.375rem;   /* height: 9.375rem */
 }
 .behavior-art svg {
   height: 100%;   /* height: 100% of the box around it */
@@ -1727,59 +1727,59 @@ h3 em,
   max-width: 100%;   /* widest it gets: 100% of the box around it */
 }
 .behavior--card .behavior-art {
-  height: 110px;   /* height: 110px */
+  height: 6.875rem;   /* height: 6.875rem */
 }
 .behavior-label {
   display: flex;
   align-items: center;
-  gap: 8px;   /* space between items: 8px */
-  margin-top: 10px;   /* space outside, top: 10px */
-  font: 600 15px/1.4 "Atkinson Hyperlegible Next",sans-serif;   /* font: 600 15px/1.4 "Atkinson Hyperlegible Next",sans-serif */
+  gap: 0.5rem;   /* space between items: 0.5rem */
+  margin-top: 0.625rem;   /* space outside, top: 0.625rem */
+  font: 600 0.9375rem/1.4 "Atkinson Hyperlegible Next",sans-serif;   /* font: 600 0.9375rem/1.4 "Atkinson Hyperlegible Next",sans-serif */
   color: var(--ink);   /* text color: ink */
 }
 .key-dot {
   flex: 0 0 auto;   /* how it grows and shrinks in its row: 0 0 auto */
-  width: 12px;   /* width: 12px */
-  height: 12px;   /* height: 12px */
+  width: 0.75rem;   /* width: 0.75rem */
+  height: 0.75rem;   /* height: 0.75rem */
   border-radius: 50%;   /* corner rounding: a circle */
   background: var(--slate);   /* background: slate */
-  box-shadow: 0 0 0 1.5px var(--ink-soft);   /* shadow 0 across, 0 down, 0 blur, 1.5px spread, ink soft */
+  box-shadow: 0 0 0 0.09375rem var(--ink-soft);   /* shadow 0 across, 0 down, 0 blur, 0.09375rem spread, ink soft */
 }
 .key-dot--signal {
-  background: #9C7C26;   /* background: deep gold (lines) */
+  background: var(--color-gold-trace);   /* background: deep gold (lines) */
 }
 .wave-kind {
   display: flex;
   align-items: center;
-  gap: 8px;   /* space between items: 8px */
-  margin: 0 0 10px;   /* space outside the edge: 0 top, 0 left and right, 10px bottom */
-  font: 600 15px/1.4 "Atkinson Hyperlegible Next",sans-serif;   /* font: 600 15px/1.4 "Atkinson Hyperlegible Next",sans-serif */
+  gap: 0.5rem;   /* space between items: 0.5rem */
+  margin: 0 0 0.625rem;   /* space outside the edge: 0 top, 0 left and right, 0.625rem bottom */
+  font: 600 0.9375rem/1.4 "Atkinson Hyperlegible Next",sans-serif;   /* font: 600 0.9375rem/1.4 "Atkinson Hyperlegible Next",sans-serif */
   color: var(--ink-soft);   /* text color: ink soft */
 }
 .state-scale {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 14px;   /* space between items: 6px between rows, 14px between columns */
+  gap: 0.375rem 0.875rem;   /* space between items: 0.375rem between rows, 0.875rem between columns */
   list-style: none;
-  margin: 10px 0 0;   /* space outside the edge: 10px top, 0 left and right, 0 bottom */
-  padding: 10px 0 0;   /* space inside the edge: 10px top, 0 left and right, 0 bottom */
-  border-top: 1px solid #EFE6D8;   /* top edge line: 1px solid #EFE6D8, close to tan deep */
-  font: 400 14px/1.4 "Atkinson Hyperlegible Next",sans-serif;   /* font: 400 14px/1.4 "Atkinson Hyperlegible Next",sans-serif */
+  margin: 0.625rem 0 0;   /* space outside the edge: 0.625rem top, 0 left and right, 0 bottom */
+  padding: 0.625rem 0 0;   /* space inside the edge: 0.625rem top, 0 left and right, 0 bottom */
+  border-top: 0.0625rem solid var(--color-pale-amber);   /* top edge line: 0.0625rem solid var(--color-pale-amber), close to tan deep */
+  font: 400 0.875rem/1.4 "Atkinson Hyperlegible Next",sans-serif;   /* font: 400 0.875rem/1.4 "Atkinson Hyperlegible Next",sans-serif */
   color: var(--ink-soft);   /* text color: ink soft */
 }
 .state-scale li {
   position: relative;
-  padding-left: 14px;   /* space inside, left: 14px */
+  padding-left: 0.875rem;   /* space inside, left: 0.875rem */
 }
 .state-scale li::before {
   content: "";
   position: absolute;
   left: 0;   /* position: 0 from the left */
   top: .5em;   /* position: .5em from the top */
-  width: 8px;   /* width: 8px */
-  height: 8px;   /* height: 8px */
+  width: 0.5rem;   /* width: 0.5rem */
+  height: 0.5rem;   /* height: 0.5rem */
   border-radius: 50%;   /* corner rounding: a circle */
-  border: 1.5px solid var(--ink-soft);   /* line around the edge: 1.5px solid ink soft */
+  border: 0.09375rem solid var(--ink-soft);   /* line around the edge: 0.09375rem solid ink soft */
 }
 .state-scale li.is-current {
   color: var(--ink);   /* text color: ink */
@@ -1792,41 +1792,41 @@ h3 em,
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 6px 16px;   /* space between items: 6px between rows, 16px between columns */
-  margin-bottom: 10px;   /* space outside, bottom: 10px */
+  gap: 0.375rem 1rem;   /* space between items: 0.375rem between rows, 1rem between columns */
+  margin-bottom: 0.625rem;   /* space outside, bottom: 0.625rem */
 }
 .wave-canvas-area .corner,
 .wave-canvas-area .freq-marker {
   position: static;
-  font-size: 15px;   /* text size: 15px */
+  font-size: 0.9375rem;   /* text size: 0.9375rem */
   letter-spacing: 0;   /* space between letters: 0 */
   text-transform: none;
   font-weight: 600;   /* semibold weight */
 }
 .wave-canvas-area .corner {
-  color: #776124;   /* text color: gold text */
+  color: var(--color-gold-text);   /* text color: gold text */
 }
 .wave-canvas-area .freq-marker {
-  color: #5A5348;   /* text color: ink soft (secondary text) */
+  color: var(--color-ink-soft);   /* text color: ink soft (secondary text) */
 }
 .trace-note {
   font-family: "Atkinson Hyperlegible Next",sans-serif;
-  font-size: 15px;   /* text size: 15px */
+  font-size: 0.9375rem;   /* text size: 0.9375rem */
   line-height: 1.45;   /* line spacing: 1.45 times the text size */
-  color: #5A5348;   /* text color: ink soft (secondary text) */
-  margin: 10px 0 0;   /* space outside the edge: 10px top, 0 left and right, 0 bottom */
+  color: var(--color-ink-soft);   /* text color: ink soft (secondary text) */
+  margin: 0.625rem 0 0;   /* space outside the edge: 0.625rem top, 0 left and right, 0 bottom */
   min-height: 1.45em;   /* shortest it gets: 1.45em */
 }
 .beyond-card canvas {
-  height: 170px;   /* height: 170px */
-  margin-bottom: 6px;   /* space outside, bottom: 6px */
+  height: 10.625rem;   /* height: 10.625rem */
+  margin-bottom: 0.375rem;   /* space outside, bottom: 0.375rem */
 }
 .beyond-card .trace-note {
-  margin-bottom: 16px;   /* space outside, bottom: 16px */
+  margin-bottom: 1rem;   /* space outside, bottom: 1rem */
 }
 .greek-inline {
   font-weight: 400;   /* regular weight */
-  color: #5A5348;   /* text color: ink soft (secondary text) */
+  color: var(--color-ink-soft);   /* text color: ink soft (secondary text) */
   margin-left: .15em;   /* space outside, left: .15em */
 }
 .wave-info .greek {
@@ -1834,7 +1834,7 @@ h3 em,
 }
 /* Other signals grid: cards shrink to the window on the narrowest phones */
 .beyond-grid {
-  grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)) !important;   /* columns: repeat(auto-fit,minmax(min(100%,260px),1fr)) (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,16.25rem),1fr)) !important;   /* columns: repeat(auto-fit,minmax(min(100%,16.25rem),1fr)) (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
 }
 .beyond-card {
   min-width: 0;   /* narrowest it gets: 0 */
@@ -1842,95 +1842,95 @@ h3 em,
 /* ===== Rhythm mixer: one row per band, with power and frequency sliders ===== */
 .channel {
   display: block;
-  padding: 16px 0;   /* space inside the edge: 16px top and bottom, 0 left and right */
-  border-bottom: 1px solid var(--rule);   /* bottom edge line: 1px solid rule */
+  padding: 1rem 0;   /* space inside the edge: 1rem top and bottom, 0 left and right */
+  border-bottom: 0.0625rem solid var(--rule);   /* bottom edge line: 0.0625rem solid rule */
 }
 .channel-top {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 4px 12px;   /* space between items: 4px between rows, 12px between columns */
-  margin-bottom: 8px;   /* space outside, bottom: 8px */
+  gap: 0.25rem 0.75rem;   /* space between items: 0.25rem between rows, 0.75rem between columns */
+  margin-bottom: 0.5rem;   /* space outside, bottom: 0.5rem */
 }
 .channel .name {
-  font-size: 21px;   /* text size: 21px */
+  font-size: 1.3125rem;   /* text size: 1.3125rem */
 }
 .channel .use {
   font-family: "Atkinson Hyperlegible Next",sans-serif;
-  font-size: 15px;   /* text size: 15px */
-  color: #5A5348;   /* text color: ink soft (secondary text) */
+  font-size: 0.9375rem;   /* text size: 0.9375rem */
+  color: var(--color-ink-soft);   /* text color: ink soft (secondary text) */
 }
 .slider-row {
   display: grid;
-  grid-template-columns: minmax(84px,auto) 1fr minmax(76px,auto);   /* columns: minmax(84px,auto) 1fr minmax(76px,auto) (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
-  gap: 10px;   /* space between items: 10px */
+  grid-template-columns: minmax(5.25rem,auto) 1fr minmax(4.75rem,auto);   /* columns: minmax(5.25rem,auto) 1fr minmax(4.75rem,auto) (fr = a share of the free space; minmax(a, b) = no smaller than a, no larger than b) */
+  gap: 0.625rem;   /* space between items: 0.625rem */
   align-items: center;
-  margin-top: 6px;   /* space outside, top: 6px */
+  margin-top: 0.375rem;   /* space outside, top: 0.375rem */
 }
 .slider-row label {
   font-family: "Atkinson Hyperlegible Next",sans-serif;
-  font-size: 15px;   /* text size: 15px */
+  font-size: 0.9375rem;   /* text size: 0.9375rem */
   font-weight: 600;   /* semibold weight */
-  color: #2B2620;   /* text color: ink (main text) */
+  color: var(--color-ink);   /* text color: ink (main text) */
   letter-spacing: 0;   /* space between letters: 0 */
   text-transform: none;
 }
 .slider-row output {
   font-family: "Atkinson Hyperlegible Next",sans-serif;
-  font-size: 15px;   /* text size: 15px */
-  color: #9A4D36;   /* text color: coral text */
+  font-size: 0.9375rem;   /* text size: 0.9375rem */
+  color: var(--color-coral-text);   /* text color: coral text */
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 .slider-row input[type=range] {
   width: 100%;   /* width: 100% of the box around it */
-  min-height: 44px;   /* shortest it gets: 44px */
-  accent-color: #9A4D36;   /* accent color: coral text */
+  min-height: 2.75rem;   /* shortest it gets: 2.75rem */
+  accent-color: var(--color-coral-text);   /* accent color: coral text */
   cursor: pointer;
 }
 .slider-row input[type=range]:focus-visible {
-  outline: 3px solid #776124;   /* outline: 3px solid gold text */
-  outline-offset: 2px;   /* gap between the line and the element: 2px */
+  outline: 0.1875rem solid var(--color-gold-text);   /* outline: 0.1875rem solid gold text */
+  outline-offset: 0.125rem;   /* gap between the line and the element: 0.125rem */
 }
 .channel.is-on .name {
-  color: #9A4D36;   /* text color: coral text */
+  color: var(--color-coral-text);   /* text color: coral text */
 }
 .mixer-presets {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;   /* space between items: 8px */
-  margin: 0 0 6px;   /* space outside the edge: 0 top, 0 left and right, 6px bottom */
+  gap: 0.5rem;   /* space between items: 0.5rem */
+  margin: 0 0 0.375rem;   /* space outside the edge: 0 top, 0 left and right, 0.375rem bottom */
 }
 .mixer-presets button {
   font-family: "Atkinson Hyperlegible Next",sans-serif;
-  font-size: 15px;   /* text size: 15px */
+  font-size: 0.9375rem;   /* text size: 0.9375rem */
   font-weight: 600;   /* semibold weight */
-  min-height: 44px;   /* shortest it gets: 44px */
-  padding: 8px 14px;   /* space inside the edge: 8px top and bottom, 14px left and right */
-  border-radius: 22px;   /* corner rounding: 22px */
-  border: 1.5px solid #9A4D36;   /* line around the edge: 1.5px solid coral text */
-  background: #FFFFFF;   /* background: white */
-  color: #9A4D36;   /* text color: coral text */
+  min-height: 2.75rem;   /* shortest it gets: 2.75rem */
+  padding: 0.5rem 0.875rem;   /* space inside the edge: 0.5rem top and bottom, 0.875rem left and right */
+  border-radius: 1.375rem;   /* corner rounding: 1.375rem */
+  border: 0.09375rem solid var(--color-coral-text);   /* line around the edge: 0.09375rem solid coral text */
+  background: var(--color-white);   /* background: white */
+  color: var(--color-coral-text);   /* text color: coral text */
   cursor: pointer;
 }
 .mixer-presets button:hover,
 .mixer-presets button:focus-visible {
-  background: #9A4D36;   /* background: coral text */
-  color: #FFFFFF;   /* text color: white */
-  outline: 3px solid #776124;   /* outline: 3px solid gold text */
-  outline-offset: 2px;   /* gap between the line and the element: 2px */
+  background: var(--color-coral-text);   /* background: coral text */
+  color: var(--color-white);   /* text color: white */
+  outline: 0.1875rem solid var(--color-gold-text);   /* outline: 0.1875rem solid gold text */
+  outline-offset: 0.125rem;   /* gap between the line and the element: 0.125rem */
 }
 /* ==================== Layer 6 of 7: Home page look (November 27, 2026) ==================== */
 /* ===== Home page look (November 27, 2026) =====
    Last style block on the page, so it wins. Carries the home page's punch colors, rounded cards,
    buttons, and footer onto the exhibit. Science colors inside figures are untouched. */
 :root {
-  --coral-punch: #E0603F;   /* setting coral punch: coral punch */
-  --coral-punch-text: #B8452A;   /* setting coral punch text: coral punch text */
-  --gold-punch: #F2B33D;   /* setting gold punch: gold punch */
-  --slate-punch: #3E6FC2;   /* setting slate punch: slate punch */
-  --slate-text: #44608C;   /* setting slate text: slate text */
+  --coral-punch: var(--color-coral-punch);   /* setting coral punch: coral punch */
+  --coral-punch-text: var(--color-coral-punch-text);   /* setting coral punch text: coral punch text */
+  --gold-punch: var(--color-gold-punch);   /* setting gold punch: gold punch */
+  --slate-punch: var(--color-slate-punch);   /* setting slate punch: slate punch */
+  --slate-text: var(--color-slate-text);   /* setting slate text: slate text */
 }
 body {
   font-family: "Atkinson Hyperlegible Next", Verdana, sans-serif;
@@ -1958,33 +1958,33 @@ h2.title,
   letter-spacing: .02em;   /* space between letters: .02em (em: a share of the text size) */
 }
 .byline-meta {
-  font-size: 14px;   /* text size: 14px */
-  color: #5A5348;   /* text color: ink soft (secondary text) */
-  margin: -18px 0 26px;   /* space outside the edge: -18px top, 0 left and right, 26px bottom */
+  font-size: 0.875rem;   /* text size: 0.875rem */
+  color: var(--color-ink-soft);   /* text color: ink soft (secondary text) */
+  margin: -1.125rem 0 1.625rem;   /* space outside the edge: -1.125rem top, 0 left and right, 1.625rem bottom */
 }
 /* Buttons in the brighter coral */
 /* Cards: rounder, with the home page's soft shadow */
 .card {
-  border-radius: 18px;   /* corner rounding: 18px */
-  box-shadow: 0 2px 10px rgba(43,38,32,.05);   /* shadow 0 across, 2px down, 10px blur, ink at 5% opacity */
+  border-radius: 1.125rem;   /* corner rounding: 1.125rem */
+  box-shadow: 0 0.125rem 0.625rem color-mix(in srgb, var(--color-ink) 5%, transparent);   /* shadow 0 across, 0.125rem down, 0.625rem blur, ink at 5% opacity */
 }
 .card:hover {
-  box-shadow: 0 12px 24px rgba(43,38,32,.10);   /* shadow 0 across, 12px down, 24px blur, ink at 10% opacity */
+  box-shadow: 0 0.75rem 1.5rem color-mix(in srgb, var(--color-ink) 10%, transparent);   /* shadow 0 across, 0.75rem down, 1.5rem blur, ink at 10% opacity */
 }
 /* Footer: the home page footer, with the exhibit list above it */
 .bc-foot .foot-address {
-  color: #5A5348;   /* text color: ink soft (secondary text) */
-  font-size: 15px;   /* text size: 15px */
-  margin: 6px auto;   /* space outside the edge: 6px top and bottom, auto left and right */
+  color: var(--color-ink-soft);   /* text color: ink soft (secondary text) */
+  font-size: 0.9375rem;   /* text size: 0.9375rem */
+  margin: 0.375rem auto;   /* space outside the edge: 0.375rem top and bottom, auto left and right */
 }
 .bc-foot .foot-address a {
-  color: #9A4D36;   /* text color: coral text */
+  color: var(--color-coral-text);   /* text color: coral text */
 }
 /* Links inside the byline: coral text with an underline, so they read as links at small size */
 .hero .byline a {
-  color: #9A4D36 !important;   /* text color: coral text */
+  color: var(--color-coral-text) !important;   /* text color: coral text */
   text-decoration: underline;
-  text-underline-offset: 2px;   /* gap between the line and the element: 2px */
+  text-underline-offset: 0.125rem;   /* gap between the line and the element: 0.125rem */
 }
 /* Header between 901 and 1000 px: tighter side padding so the signup button never runs off the edge */
 /* Numbers with units (frequencies, timings, slider values) in IBM Plex Mono, small and warm */
@@ -2003,7 +2003,7 @@ output {
 }
 .share-btn.solid {
   background: var(--coral-punch-text) !important;   /* background: coral punch text */
-  color: #fff !important;   /* text color: white */
+  color: var(--color-white) !important;   /* text color: white */
 }
 .share-btn.ghost {
   color: var(--coral-punch-text) !important;   /* text color: coral punch text */
@@ -2013,125 +2013,125 @@ output {
 }
 /* ==================== Layer 7 of 7: Waves fixes, November 27, 2026 ==================== */
 /* ===== Waves fixes, November 27, 2026 =====
-   Sliders: a track that stands out on white (silver #8B9199, 3.2:1 on white) with a coral thumb ringed in white and ink,
+   Sliders: a track that stands out on white (silver var(--color-logo-silver), 3.2:1 on white) with a coral thumb ringed in white and ink,
    so every slider on this page reads as a slider. Rhythm chooser: chips that look pressable, with a hint above. */
 input[type="range"] {
   -webkit-appearance: none !important;
   appearance: none !important;
   background: transparent !important;
-  height: 44px;   /* height: 44px */
+  height: 2.75rem;   /* height: 2.75rem */
   cursor: pointer;
   accent-color: auto;
 }
 input[type="range"]::-webkit-slider-runnable-track {
-  height: 6px;   /* height: 6px */
-  border-radius: 3px;   /* corner rounding: 3px */
-  background: #8B9199;   /* background: silver */
+  height: 0.375rem;   /* height: 0.375rem */
+  border-radius: 0.1875rem;   /* corner rounding: 0.1875rem */
+  background: var(--color-logo-silver);   /* background: silver */
 }
 input[type="range"]::-moz-range-track {
-  height: 6px;   /* height: 6px */
-  border-radius: 3px;   /* corner rounding: 3px */
-  background: #8B9199;   /* background: silver */
+  height: 0.375rem;   /* height: 0.375rem */
+  border-radius: 0.1875rem;   /* corner rounding: 0.1875rem */
+  background: var(--color-logo-silver);   /* background: silver */
 }
 input[type="range"]::-moz-range-progress {
-  height: 6px;   /* height: 6px */
-  border-radius: 3px;   /* corner rounding: 3px */
-  background: #B8452A;   /* background: coral punch text */
+  height: 0.375rem;   /* height: 0.375rem */
+  border-radius: 0.1875rem;   /* corner rounding: 0.1875rem */
+  background: var(--color-coral-punch-text);   /* background: coral punch text */
 }
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 24px;   /* width: 24px */
-  height: 24px;   /* height: 24px */
-  margin-top: -9px;   /* space outside, top: -9px */
+  width: 1.5rem;   /* width: 1.5rem */
+  height: 1.5rem;   /* height: 1.5rem */
+  margin-top: -0.5625rem;   /* space outside, top: -0.5625rem */
   border-radius: 50%;   /* corner rounding: a circle */
-  background: #B8452A;   /* background: coral punch text */
-  border: 3px solid #fff;   /* line around the edge: 3px solid white */
-  box-shadow: 0 0 0 1.5px #2B2620;   /* shadow 0 across, 0 down, 0 blur, 1.5px spread, ink (main text) */
+  background: var(--color-coral-punch-text);   /* background: coral punch text */
+  border: 0.1875rem solid var(--color-white);   /* line around the edge: 0.1875rem solid white */
+  box-shadow: 0 0 0 0.09375rem var(--color-ink);   /* shadow 0 across, 0 down, 0 blur, 0.09375rem spread, ink (main text) */
 }
 input[type="range"]::-moz-range-thumb {
-  width: 20px;   /* width: 20px */
-  height: 20px;   /* height: 20px */
+  width: 1.25rem;   /* width: 1.25rem */
+  height: 1.25rem;   /* height: 1.25rem */
   border-radius: 50%;   /* corner rounding: a circle */
-  background: #B8452A;   /* background: coral punch text */
-  border: 3px solid #fff;   /* line around the edge: 3px solid white */
-  box-shadow: 0 0 0 1.5px #2B2620;   /* shadow 0 across, 0 down, 0 blur, 1.5px spread, ink (main text) */
+  background: var(--color-coral-punch-text);   /* background: coral punch text */
+  border: 0.1875rem solid var(--color-white);   /* line around the edge: 0.1875rem solid white */
+  box-shadow: 0 0 0 0.09375rem var(--color-ink);   /* shadow 0 across, 0 down, 0 blur, 0.09375rem spread, ink (main text) */
 }
 .anatomy-canvas-wrap input[type="range"] {
-  height: 44px !important;   /* height: 44px */
+  height: 2.75rem !important;   /* height: 2.75rem */
   background: transparent !important;
 }
 .anatomy-canvas-wrap input[type="range"]::-webkit-slider-thumb {
-  width: 24px !important;   /* width: 24px */
-  height: 24px !important;   /* height: 24px */
-  margin-top: -9px !important;   /* space outside, top: -9px */
-  background: #B8452A !important;   /* background: coral punch text */
-  border: 3px solid #fff !important;   /* line around the edge: 3px solid white */
-  box-shadow: 0 0 0 1.5px #2B2620 !important;   /* shadow 0 across, 0 down, 0 blur, 1.5px spread, ink (main text) */
+  width: 1.5rem !important;   /* width: 1.5rem */
+  height: 1.5rem !important;   /* height: 1.5rem */
+  margin-top: -0.5625rem !important;   /* space outside, top: -0.5625rem */
+  background: var(--color-coral-punch-text) !important;   /* background: coral punch text */
+  border: 0.1875rem solid var(--color-white) !important;   /* line around the edge: 0.1875rem solid white */
+  box-shadow: 0 0 0 0.09375rem var(--color-ink) !important;   /* shadow 0 across, 0 down, 0 blur, 0.09375rem spread, ink (main text) */
 }
 .anatomy-canvas-wrap input[type="range"]::-moz-range-thumb {
-  width: 20px !important;   /* width: 20px */
-  height: 20px !important;   /* height: 20px */
-  background: #B8452A !important;   /* background: coral punch text */
-  border: 3px solid #fff !important;   /* line around the edge: 3px solid white */
-  box-shadow: 0 0 0 1.5px #2B2620 !important;   /* shadow 0 across, 0 down, 0 blur, 1.5px spread, ink (main text) */
+  width: 1.25rem !important;   /* width: 1.25rem */
+  height: 1.25rem !important;   /* height: 1.25rem */
+  background: var(--color-coral-punch-text) !important;   /* background: coral punch text */
+  border: 0.1875rem solid var(--color-white) !important;   /* line around the edge: 0.1875rem solid white */
+  box-shadow: 0 0 0 0.09375rem var(--color-ink) !important;   /* shadow 0 across, 0 down, 0 blur, 0.09375rem spread, ink (main text) */
 }
 .bf-hint {
   display: flex;
   align-items: center;
-  gap: 8px;   /* space between items: 8px */
-  margin: 0 0 14px;   /* space outside the edge: 0 top, 0 left and right, 14px bottom */
-  font-size: 16px;   /* text size: 16px */
+  gap: 0.5rem;   /* space between items: 0.5rem */
+  margin: 0 0 0.875rem;   /* space outside the edge: 0 top, 0 left and right, 0.875rem bottom */
+  font-size: 1rem;   /* text size: 1rem */
   font-weight: 600;   /* semibold weight */
-  color: #2B2620;   /* text color: ink (main text) */
+  color: var(--color-ink);   /* text color: ink (main text) */
 }
 .bf-hint__icon {
   display: inline-flex;
 }
 .big-five-tabs {
-  gap: 10px !important;   /* space between items: 10px */
+  gap: 0.625rem !important;   /* space between items: 0.625rem */
   border-bottom: none !important;
   flex-wrap: wrap;
   overflow: visible !important;
-  padding: 2px;   /* space inside the edge: 2px on every side */
-  margin-bottom: 22px !important;   /* space outside, bottom: 22px */
+  padding: 0.125rem;   /* space inside the edge: 0.125rem on every side */
+  margin-bottom: 1.375rem !important;   /* space outside, bottom: 1.375rem */
 }
 .big-five-tabs .tab {
-  background: #fff !important;   /* background: white */
-  border: 1.5px solid #C7B9A4 !important;   /* line around the edge: 1.5px solid tan border */
-  border-radius: 16px !important;   /* corner rounding: 16px */
-  padding: 12px 20px !important;   /* space inside the edge: 12px top and bottom, 20px left and right */
+  background: var(--color-white) !important;   /* background: white */
+  border: 0.09375rem solid var(--color-light-amber) !important;   /* line around the edge: 0.09375rem solid tan border */
+  border-radius: 1rem !important;   /* corner rounding: 1rem */
+  padding: 0.75rem 1.25rem !important;   /* space inside the edge: 0.75rem top and bottom, 1.25rem left and right */
   margin: 0 !important;   /* space outside the edge: 0 on every side */
-  color: #2B2620 !important;   /* text color: ink (main text) */
+  color: var(--color-ink) !important;   /* text color: ink (main text) */
   font-style: normal !important;
   font-weight: 600;   /* semibold weight */
-  font-size: 19px !important;   /* text size: 19px */
-  box-shadow: 0 2px 6px rgba(43,38,32,.06);   /* shadow 0 across, 2px down, 6px blur, ink at 6% opacity */
-  min-height: 44px;   /* shortest it gets: 44px */
+  font-size: 1.1875rem !important;   /* text size: 1.1875rem */
+  box-shadow: 0 0.125rem 0.375rem color-mix(in srgb, var(--color-ink) 6%, transparent);   /* shadow 0 across, 0.125rem down, 0.375rem blur, ink at 6% opacity */
+  min-height: 2.75rem;   /* shortest it gets: 2.75rem */
   transition: transform .15s,border-color .15s,background .15s;   /* motion timing: .15s, .15s, .15s (s = seconds, ms = thousandths of a second) */
 }
 .big-five-tabs .tab:hover {
-  border-color: #B8452A !important;   /* border color: coral punch text */
-  transform: translateY(-2px);   /* moves 2px up */
+  border-color: var(--color-coral-punch-text) !important;   /* border color: coral punch text */
+  transform: translateY(-0.125rem);   /* moves 0.125rem up */
 }
 .big-five-tabs .tab:focus-visible {
-  outline: 3px solid #776124;   /* outline: 3px solid gold text */
-  outline-offset: 3px;   /* gap between the line and the element: 3px */
+  outline: 0.1875rem solid var(--color-gold-text);   /* outline: 0.1875rem solid gold text */
+  outline-offset: 0.1875rem;   /* gap between the line and the element: 0.1875rem */
 }
 .big-five-tabs .tab.active {
-  background: #B8452A !important;   /* background: coral punch text */
-  border-color: #B8452A !important;   /* border color: coral punch text */
-  color: #fff !important;   /* text color: white */
+  background: var(--color-coral-punch-text) !important;   /* background: coral punch text */
+  border-color: var(--color-coral-punch-text) !important;   /* border color: coral punch text */
+  color: var(--color-white) !important;   /* text color: white */
   font-style: normal !important;
 }
 .big-five-tabs .tab .freq {
-  color: #5A5348 !important;   /* text color: ink soft (secondary text) */
-  font-size: 13px !important;   /* text size: 13px */
+  color: var(--color-ink-soft) !important;   /* text color: ink soft (secondary text) */
+  font-size: 0.8125rem !important;   /* text size: 0.8125rem */
   letter-spacing: 0 !important;   /* space between letters: 0 */
   text-transform: none;
 }
 .big-five-tabs .tab.active .freq {
-  color: #fff !important;   /* text color: white */
+  color: var(--color-white) !important;   /* text color: white */
 }
 @media (prefers-reduced-motion: reduce) {   /* applies to visitors who asked their device for less motion */
   .big-five-tabs .tab {

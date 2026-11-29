@@ -1,4 +1,10 @@
-START HERE: HOW THE SITE IS ORGANIZED (read this first if you have never worked on these files)
+The pages are no longer edited as copies of the header and footer.
+Read README.md first. Shared header, menu, and footer live in src/_includes/.
+Page sources live in src/pages/. Run npm run build before uploading a preview.
+Do not upload this folder over the live site.
+
+START HERE: HOW THE SITE IS ORGANIZED (historical notes below; the build in README.md replaces the "no build step" instructions)
+
 ==============================================================================================
 
 The site is built on Bootstrap 5.3. Every page is a plain HTML file using Bootstrap's classes; there is no

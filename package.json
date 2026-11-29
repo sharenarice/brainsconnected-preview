@@ -1,0 +1,16 @@
+{
+  "name": "brainsconnected-preview",
+  "private": true,
+  "description": "Static build for the BrainsConnected preview site.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "serve . --listen 4173 --no-clipboard",
+    "check:colors": "node scripts/check-colors.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "check": "npm run build && npm run check:colors && npm run check:links"
+  },
+  "devDependencies": {
+    "linkinator": "6.1.2",
+    "serve": "14.2.4"
+  }
+}

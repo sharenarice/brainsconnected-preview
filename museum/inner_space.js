@@ -64,7 +64,7 @@
     el('rect', { x: -26, y: -26, width: 52, height: 26, rx: 4, fill: C.gold, stroke: C.inkSoft, 'stroke-width': 1.6 }, feeder);
     el('path', { d: 'M-13 -26 L-13 0 M0 -26 L0 0 M13 -26 L13 0 M-26 -13 L26 -13', stroke: C.inkSoft, 'stroke-width': 1.2 }, feeder);
     const nest = el('g', { transform: `translate(${ANT.nestX} ${ANT.groundY})` }, svg);
-    el('path', { d: 'M-46 0 C-34 -26 -14 -34 0 -34 C14 -34 34 -26 46 0 Z', fill: '#DDA391', stroke: C.inkSoft, 'stroke-width': 1.6 }, nest);
+    el('path', { d: 'M-46 0 C-34 -26 -14 -34 0 -34 C14 -34 34 -26 46 0 Z', fill: bcColor('--color-coral-soft'), stroke: C.inkSoft, 'stroke-width': 1.6 }, nest);
     el('ellipse', { cx: 0, cy: -10, rx: 8, ry: 6, fill: C.ink }, nest);
     P.label(svg, ANT.feederX, 272, 'Feeder: where it found food', C.ink, { anchor: 'start' }).setAttribute('x', ANT.feederX - 26);
     P.label(svg, ANT.nestX, 272, 'Nest: home', C.ink, { anchor: 'middle' });
@@ -372,7 +372,7 @@
     const deg = a => a * Math.PI / 180;
     const rate = a => Math.exp(HD.kappa * (Math.cos(deg(a - HD.pref)) - 1));   // half the peak about 45 degrees away
     P.room(svg, 14, 14, 312, 312);
-    el('rect', { x: 120, y: 8, width: 100, height: 12, rx: 3, fill: '#E2EBF5', stroke: C.inkSoft, 'stroke-width': 2 }, svg);   // window in the wall
+    el('rect', { x: 120, y: 8, width: 100, height: 12, rx: 3, fill: bcColor('--color-pale-blue-3'), stroke: C.inkSoft, 'stroke-width': 2 }, svg);   // window in the wall
     el('path', { d: 'M170 8 L170 20', stroke: C.inkSoft, 'stroke-width': 1.6 }, svg);
     const ringG = el('g', {}, svg), wedgeG = el('g', {}, svg), arrowG = el('g', {}, svg), personG = el('g', {}, svg);
     const personInner = P.personTop(el('g', { transform: 'scale(1.55)' }, personG), 'woman');

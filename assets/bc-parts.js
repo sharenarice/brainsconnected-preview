@@ -17,8 +17,7 @@
      units, set by its viewBox (for example viewBox="0 0 800 420" is 800 units wide and 420 tall, with 0, 0 at
      the top left and y growing downward). The drawing scales to the window, so these are not screen pixels.
    - Times are in seconds unless the name ends in Ms or says ms (thousandths of a second).
-   - Colors are written as #RRGGBB (red, green, blue) or named from the palette (C.coral, C.slate, and so on;
-     see the palette at the top of assets/bc-parts.js and assets/bc-bootstrap.css, section 1).
+   - Colors are named in assets/colors.css. Drawings read them with bcColor.
    - Science numbers (Hz, mV, ms, m/s, cm a second) are real quantities and keep their units in the name or
      in the comment beside them. */
 
@@ -27,11 +26,11 @@ window.BCParts = (function () {
 
   /* ===== Colors (the brand tokens, as the videos use them) ===== */
   const C = {
-    ink: '#2B2620', inkSoft: '#5A5348', coral: '#C1694F', coralText: '#9A4D36', gold: '#C9A84C',
-    goldText: '#776124', silver: '#8B9199', silverLight: '#C7CBCF', slate: '#4F6FA0', slateText: '#44608C',
-    slateSoft: '#A9BAD6', signal: '#C0392B', floor: '#FBF6EE', white: '#FFFFFF', tan: '#F5EDE1',
-    goldTrace: '#9C7C26',                          // recorded signals, as the videos draw them
-    animal: '#3D3D3D'                              // rat fur: charcoal highlight tone, never brown
+    ink: bcColor('--color-ink'), inkSoft: bcColor('--color-ink-soft'), coral: bcColor('--color-logo-coral'), coralText: bcColor('--color-coral-text'), gold: bcColor('--color-logo-gold'),
+    goldText: bcColor('--color-gold-text'), silver: bcColor('--color-logo-silver'), silverLight: bcColor('--color-silver-line'), slate: bcColor('--color-slate'), slateText: bcColor('--color-slate-text'),
+    slateSoft: bcColor('--color-slate-soft'), signal: bcColor('--color-signal-red'), floor: bcColor('--color-floor-cream'), white: bcColor('--color-white'), tan: bcColor('--color-page-tan'),
+    goldTrace: bcColor('--color-gold-trace'),                          // recorded signals, as the videos draw them
+    animal: bcColor('--color-animal-charcoal')                              // rat fur: charcoal highlight tone, never brown
   };
   // Guard: every color the drawings use must be defined, so a typo fails loudly instead of painting black.
   ['ink', 'inkSoft', 'coral', 'coralText', 'gold', 'silver', 'silverLight', 'slate', 'signal', 'floor', 'white', 'tan', 'goldTrace', 'animal']
@@ -47,15 +46,20 @@ window.BCParts = (function () {
   }
 
   /* ===== Heat map ramp: how often a cell fires, 0 (rarely) to 1 (often) ===== */
-  const HEAT = [[0, [241, 235, 226]], [0.3, [235, 203, 134]], [0.62, [217, 128, 92]], [1, [168, 50, 31]]];
-  /* heat(v): the ramp color for v in 0..1, as an rgb() string. */
+  const HEAT_STOPS = [[0, "--color-heat-pale"], [0.3, "--color-heat-gold"], [0.62, "--color-heat-coral"], [1, "--color-heat-deep"]];
+  function heatChannels(name) {
+    const hex = bcColor(name).replace("#", "");
+    return [parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16), parseInt(hex.slice(4, 6), 16)];
+  }
+  const HEAT = HEAT_STOPS.map(([stop, name]) => [stop, heatChannels(name)]);
+  /* heat(v): the ramp color for v in 0..1. Stops are named in assets/colors.css. */
   function heat(v) {
     v = Math.max(0, Math.min(1, v));
     for (let i = 1; i < HEAT.length; i++) if (v <= HEAT[i][0]) {
       const a = HEAT[i - 1], b = HEAT[i], u = (v - a[0]) / (b[0] - a[0]);
-      return 'rgb(' + a[1].map((c, j) => Math.round(c + (b[1][j] - c) * u)).join(',') + ')';
+      return "rgb(" + a[1].map((c, j) => Math.round(c + (b[1][j] - c) * u)).join(",") + ")";
     }
-    return 'rgb(168,50,31)';
+    return bcColor("--color-heat-deep");
   }
   /* heatBar(g, x, y, w, h): the color bar under a heat map key, outlined in ink soft. */
   function heatBar(g, x, y, w, h) {
@@ -80,7 +84,7 @@ window.BCParts = (function () {
      her back), and a small skin nose showing which way they face. No outlines (node people). */
   function personTop(g, who) {
     const w = who === 'woman';
-    const hair = w ? C.gold : '#6B5A4E', shirt = w ? C.coral : C.slate, skin = w ? '#F0D6C2' : '#DDB08F';
+    const hair = w ? C.gold : bcColor('--color-deep-orange'), shirt = w ? C.coral : C.slate, skin = w ? bcColor('--color-light-orange-3') : bcColor('--color-light-orange');
     el('path', { d: 'M-6 -28 C2 -30 8 -24 8 -16 L8 16 C8 24 2 30 -6 28 C-14 26 -16 18 -15 0 C-16 -18 -14 -26 -6 -28 Z', fill: shirt }, g);
     if (w) el('path', { d: 'M-4 -12 C-14 -12 -22 -6 -22 0 C-22 6 -14 12 -4 12 Z', fill: hair }, g);
     el('path', { d: 'M8 -5 C18 -4 18 4 8 5', fill: skin }, g);
@@ -101,7 +105,7 @@ window.BCParts = (function () {
     const halo = el('g', { fill: C.white, stroke: C.white, 'stroke-width': 6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, g);
     shapes.forEach(([t, a]) => el(t, Object.assign({}, a, { 'stroke-width': (a['stroke-width'] || 0) + 6, fill: a.fill === 'none' ? 'none' : C.white }), halo));
     shapes.forEach(([t, a, part]) => {
-      const fill = part === 'ear' || part === 'nose' ? '#DDA391' : part === 'tail' ? 'none' : C.animal;
+      const fill = part === 'ear' || part === 'nose' ? bcColor('--color-coral-soft') : part === 'tail' ? 'none' : C.animal;
       el(t, Object.assign({}, a, { fill, stroke: part === 'tail' ? C.animal : 'none' }), g);
     });
     el('circle', { cx: 15, cy: -4.2, r: 1.5, fill: C.white }, g);       // eyes as tiny light dots on dark fur

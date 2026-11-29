@@ -1,8 +1,21 @@
+<!-- Built from src/pages/museum/A_Brief_History_of_Inner_Space.html. Edit that file, then run npm run build. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
+<!-- Preview build: keep this tag so the GitHub Pages preview is not indexed in place of brainsconnected.com. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="">
+<link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/colors.css">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/bc-bootstrap.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script src="../assets/bc-color.js"></script>
+<script>document.querySelector('meta[name="theme-color"]').setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--color-page-tan").trim());</script>
 <!--
   BrainsConnected: A Brief History of Inner Space (museum exhibit)
   What it is: How the brain knows where you are: step counting, body maps, and spatially encoding cells such as place, grid, head direction, and speed cells.
@@ -30,14 +43,12 @@
     ../assets/bc-parts.js          shared drawings (rooms, rat, ant, people, heat colors) matched to the videos
     inner_space.js                 all six interactive figures (ant, touch map, place, grid, head direction, speed)
   Kid mode: every explanation has an adult version (class t-a) and a kid version (class t-k); kid mode swaps them.
-  Header: the logo row (same as every page) scrolls away; the exhibit bar under it stays on screen on windows wider than 640px.
+  Header: the logo row (same as every page) scrolls away; the exhibit bar under it stays on screen on windows wider than 40rem.
   Videos: museum/videos/*.mp4 are rendered by the build kit (video/videos/<name>.js); do not edit the MP4s by hand.
 -->
 <script src="../assets/canvas-colors.js"></script>
 <meta name="license" content="CC BY-NC-ND 4.0, Sharena Rice">
 <meta name="author" content="BrainsConnected">
-<meta name="theme-color" content="#F5EDE1">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A Brief History of Inner Space &middot; How your brain knows where you are &middot; BrainsConnected</title>
 <meta name="description" content="An interactive tour of the brain's built-in GPS: spatially encoding cells such as place, grid, head direction, and speed cells, with a kid mode so you can explain each idea to a curious child.">
 
@@ -51,56 +62,63 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@brainsconnected">
 
-<link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
-<link rel="stylesheet" href="../assets/fonts.css">
-<link rel="stylesheet" href="../assets/bc-bootstrap.css">
 <link rel="stylesheet" href="inner_space.css">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <script src="../assets/motion-pause.js"></script>
 </head>
 <body>
 <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
-
-<!-- ===== Site header (the same on every page; copy changes to all pages) =====
-     Logo on the left; the hamburger button in the upper right opens the whole menu as a dropdown on every
-     screen size. On laptops and wider the menu row also shows under the logo, with Museum and Teach grouped
-     under Discover. Bootstrap runs both dropdowns (data-bs-toggle="dropdown"); styles: assets/bc-bootstrap.css,
-     section 5. -->
+<!-- Site header: logo and the top menu. Used on every page. The menu itself is nav.html. -->
 <header class="site-header museum-header">
   <nav class="navbar navbar-expand-lg" aria-label="Main">
     <div class="container">
       <a class="navbar-brand brand" href="../index.html" aria-label="BrainsConnected, The Nexus for Consumer Neurotech Buyers: Home">
-        <svg class="brand-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M20.0 41.0 Q27.4 42.5 28.3 35.0 Q29.3 27.5 36.7 29.0 Q44.0 30.5 45.0 23.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><path d="M45.0 23.0 Q39.3 26.8 44.7 31.0 Q50.0 35.2 44.3 39.0 Q38.7 42.8 44.0 47.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><path d="M20.0 41.0 Q22.9 46.4 28.0 43.0 Q33.1 39.6 36.0 45.0 Q38.9 50.4 44.0 47.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><circle cx="19" cy="41" r="11" fill="#C1694F"/><circle cx="46" cy="22" r="8.5" fill="#C9A84C"/><circle cx="44" cy="48" r="6" fill="#8B9199"/></svg>
+        <svg class="brand-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M20.0 41.0 Q27.4 42.5 28.3 35.0 Q29.3 27.5 36.7 29.0 Q44.0 30.5 45.0 23.0" fill="none" stroke="var(--color-silver-line)" stroke-width="2.4" stroke-linecap="round"/><path d="M45.0 23.0 Q39.3 26.8 44.7 31.0 Q50.0 35.2 44.3 39.0 Q38.7 42.8 44.0 47.0" fill="none" stroke="var(--color-silver-line)" stroke-width="2.4" stroke-linecap="round"/><path d="M20.0 41.0 Q22.9 46.4 28.0 43.0 Q33.1 39.6 36.0 45.0 Q38.9 50.4 44.0 47.0" fill="none" stroke="var(--color-silver-line)" stroke-width="2.4" stroke-linecap="round"/><circle cx="19" cy="41" r="11" fill="var(--color-logo-coral)"/><circle cx="46" cy="22" r="8.5" fill="var(--color-logo-gold)"/><circle cx="44" cy="48" r="6" fill="var(--color-logo-silver)"/></svg>
         <span class="brand-text"><span class="h1"><span class="brand-brains">Brains</span><span class="brand-connected">Connected</span></span><span class="brand-tag">The Nexus for Consumer Neurotech Buyers</span></span>
       </a>
-      <!-- Hamburger menu: always in the upper right -->
-      <div class="dropdown site-menu">
-        <button class="site-menu-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Site menu">
-          <span class="site-menu-icon" aria-hidden="true"><span></span></span>
-        </button>
-        <ul class="dropdown-menu dropdown-menu-end">
-          <li><a class="dropdown-item" href="../index.html">Home</a></li>
-          <li><hr class="dropdown-divider"></li>
-          <li><span class="dropdown-header">Discover</span></li>
-          <li><a class="dropdown-item" href="../museum.html">Museum</a></li>
-          <li><a class="dropdown-item" href="../teach.html">Teach</a></li>
-          <li><hr class="dropdown-divider"></li>
-          <li><a class="dropdown-item" href="../quiz.html">Quizzes</a></li>
-          <li><a class="dropdown-item" href="../resources.html">Resources</a></li>
-          <li><a class="dropdown-item" href="../join.html">Connect</a></li>
-          <li><a class="dropdown-item" href="../team.html">Team</a></li>
-          <li class="site-menu-signup"><a class="btn btn-primary w-100" href="../join.html">Sign up for our free newsletter</a></li>
-        </ul>
-      </div>
+      <!-- Top menu. Edit this file to change the menu on every page.
+     The build prefixes links for pages inside folders and marks the current page. -->
+<div class="dropdown site-menu">
+  <button class="site-menu-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Site menu">
+    <span class="site-menu-icon" aria-hidden="true"><span></span></span>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><a class="dropdown-item" href="../index.html">Home</a></li>
+    <li><a class="dropdown-item" href="../about.html">About</a></li>
+    <li><a class="dropdown-item" href="../team.html">Team</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><span class="dropdown-header">Discover</span></li>
+    <li><a class="dropdown-item" href="../quiz.html">Quizzes</a></li>
+    <li><a class="dropdown-item" href="../museum.html" aria-current="page">Museum</a></li>
+    <li><a class="dropdown-item" href="../teach.html">Teach</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="../resources.html">Resources</a></li>
+    <li><a class="dropdown-item" href="../sponsors.html">Sponsors</a></li>
+    <li><a class="dropdown-item" href="../newsletter.html">Newsletter</a></li>
+  </ul>
+</div>
+<ul class="navbar-nav site-nav-row d-none d-lg-flex">
+  <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+  <li class="nav-item"><a class="nav-link" href="../about.html">About</a></li>
+  <li class="nav-item"><a class="nav-link" href="../team.html">Team</a></li>
+  <li class="nav-item dropdown">
+    <button class="nav-link dropdown-toggle is-current" type="button" data-bs-toggle="dropdown" aria-expanded="false">Discover</button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="../quiz.html">Quizzes</a></li>
+      <li><a class="dropdown-item" href="../museum.html" aria-current="page">Museum</a></li>
+      <li><a class="dropdown-item" href="../teach.html">Teach</a></li>
+    </ul>
+  </li>
+  <li class="nav-item"><a class="nav-link" href="../resources.html">Resources</a></li>
+  <li class="nav-item"><a class="nav-link" href="../sponsors.html">Sponsors</a></li>
+  <li class="nav-item"><a class="nav-link" href="../newsletter.html">Newsletter</a></li>
+</ul>
 
     </div>
   </nav>
 </header>
 
 <!-- ===== Exhibit bar: the museum and its four exhibits, Kid mode, Pause motion, and signup.
-     Stays at the top while scrolling (Bootstrap sticky-top) on screens wider than 640px.
+     Stays at the top while scrolling (Bootstrap sticky-top) on screens wider than 40rem.
      Styles: assets/bc-bootstrap.css, section 11; the two switches are styled in this page's .css. ===== -->
 <nav class="museum-nav sticky-top" aria-label="Exhibits">
   <div class="container">
@@ -148,7 +166,7 @@
   <div class="grid grid-2">
     <div class="card green-card reveal">
       <div class="side-h">Trick 1</div>
-      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><ellipse cx="15" cy="30" rx="6.5" ry="9.5" fill="#C9A84C"/><ellipse cx="33" cy="15" rx="6.5" ry="9.5" fill="#C9A84C"/><ellipse cx="15" cy="43" rx="4.5" ry="3" fill="#C1694F"/><ellipse cx="33" cy="28" rx="4.5" ry="3" fill="#C1694F"/></svg></span><h4>Counting Steps</h4>
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><ellipse cx="15" cy="30" rx="6.5" ry="9.5" fill="var(--color-logo-gold)"/><ellipse cx="33" cy="15" rx="6.5" ry="9.5" fill="var(--color-logo-gold)"/><ellipse cx="15" cy="43" rx="4.5" ry="3" fill="var(--color-logo-coral)"/><ellipse cx="33" cy="28" rx="4.5" ry="3" fill="var(--color-logo-coral)"/></svg></span><h4>Counting Steps</h4>
       <p>
         <span class="t-a">Some creatures know where they are by counting how far they have walked. Like an internal pedometer.</span>
         <span class="t-k">Some animals count how many steps they take, like a tiny walking clock.</span>
@@ -156,7 +174,7 @@
     </div>
     <div class="card green-card reveal">
       <div class="side-h">Trick 2</div>
-      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M7 13 L18 9 V37 L7 41 Z" fill="#E3CD8E"/><path d="M18 9 L30 13 V41 L18 37 Z" fill="#C7CBCF"/><path d="M30 13 L41 9 V37 L30 41 Z" fill="#E3CD8E"/><path d="M11 31 q6 -10 13 -6 t13 -9" fill="none" stroke="#C1694F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/></svg></span><h4>Drawing Maps</h4>
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M7 13 L18 9 V37 L7 41 Z" fill="var(--color-gold-soft)"/><path d="M18 9 L30 13 V41 L18 37 Z" fill="var(--color-silver-line)"/><path d="M30 13 L41 9 V37 L30 41 Z" fill="var(--color-gold-soft)"/><path d="M11 31 q6 -10 13 -6 t13 -9" fill="none" stroke="var(--color-logo-coral)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/></svg></span><h4>Drawing Maps</h4>
       <p>
         <span class="t-a">Other creatures (you included) build internal maps of the places they go. Special cells light up in specific spots.</span>
         <span class="t-k">Other animals, including you, draw maps inside their heads. Special brain cells light up in each spot.</span>
@@ -190,9 +208,9 @@
       </svg>
     </div>
     <ul class="art-key" id="antKey" hidden>
-      <li><span class="key-dot" style="--dot:#C9A84C"></span>Gold box: the feeder, where it found food</li>
-      <li><span class="key-dot" style="--dot:#DDA391"></span>Coral mound: the nest, its home</li>
-      <li><span class="key-dot" style="--dot:#2B2620"></span>Dark ant: it walks the same number of steps every time</li>
+      <li><span class="key-dot" style="--dot:var(--color-logo-gold)"></span>Gold box: the feeder, where it found food</li>
+      <li><span class="key-dot" style="--dot:var(--color-coral-soft)"></span>Coral mound: the nest, its home</li>
+      <li><span class="key-dot" style="--dot:var(--color-ink)"></span>Dark ant: it walks the same number of steps every time</li>
     </ul>
     <p class="nav-note">Feeder to nest: 10 m, drawn to scale. The ant is enlarged.</p>
     <div class="stage-controls">
@@ -224,23 +242,23 @@
   </p>
 
   <div class="stage-card reveal">
-    <div style="padding:8px 4px 4px;">
-      <h3 style="margin-bottom:8px;">The Sensory Homunculus</h3>
-      <p style="color:var(--muted);font-size:15px;">
+    <div style="padding:0.5rem 0.25rem 0.25rem;">
+      <h3 style="margin-bottom:0.5rem;">The Sensory Homunculus</h3>
+      <p style="color:var(--muted);font-size:0.9375rem;">
         <span class="t-a">Tap a body part. See how much sensory cortex it claims. Parts packed with more touch receptors claim more cortex. This is why you read braille with your fingers, not your toes.</span>
         <span class="t-k">Tap a body part. See how much of your brain listens to it. Big pieces mean the part feels a lot. That is why you can feel little things with your fingers, not your toes.</span>
       </p>
     </div>
     <div class="homunculus-grid">
       <!-- Front view body, a node person at adult proportions (about eight head heights), palms forward. Generated by kit/body.py -->
-      <div class="body-wrap"><svg id="bodyMap" viewBox="0 0 220 344" preserveAspectRatio="xMidYMid meet" role="group" aria-label="A man seen from the front in a slate shirt and light shorts. Tap or press a body part."><defs><filter id="bmOutline" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="grow"/><feFlood flood-color="#9A4D36"/><feComposite in2="grow" operator="in" result="edge"/><feMerge><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g stroke-linecap="round" stroke-linejoin="round"><g data-part="foot" class="bm-part" tabindex="0" role="button" aria-label="Foot"><path class="bm-skin" d="M88 312 C83 320 80 329 83 334 C88 339 102 339 106 335 C108 329 105 320 102 312 Z" fill="#DDB08F"/></g><g data-part="foot" class="bm-part" tabindex="0" role="button" aria-label="Foot"><path class="bm-skin" d="M 132 312 C 137 320 140 329 137 334 C 132 339 118 339 114 335 C 112 329 115 320 118 312 Z" fill="#DDB08F"/></g><g data-part="leg" class="bm-part" tabindex="0" role="button" aria-label="Leg"><path class="bm-skin" d="M77 192 C78 214 82 232 84 252 C86 276 88 300 88.5 322 L101.5 322 C101 300 102 276 102 254 C104 232 107 214 108 194 Z" fill="#DDB08F"/></g><g data-part="leg" class="bm-part" tabindex="0" role="button" aria-label="Leg"><path class="bm-skin" d="M 143 192 C 142 214 138 232 136 252 C 134 276 132 300 131.5 322 L 118.5 322 C 119 300 118 276 118 254 C 116 232 113 214 112 194 Z" fill="#DDB08F"/></g><g data-part="hand" class="bm-part" tabindex="0" role="button" aria-label="Hand"><g class="bm-skin" fill="#DDB08F" stroke="#C08E6C" stroke-width="4.00" transform="translate(55 172) scale(0.25 -0.25) translate(-66 -200)"><path d="M40 200 C38 188 32 174 24 160 C12.7 149.2 8.5 123.9 3.5 111.9 A7.6 7.6 0 0 1 16.5 104.1 C21.6 116.1 30.8 118.0 40.0 130.0 C40 124 37 118 38 112 C34.4 89.0 36.3 64.1 36.4 44.3 A7.6 7.6 0 0 1 51.6 43.7 C51.4 63.5 53.8 84.9 55.0 108.0 Q55.5 113.0 56 107 C54.6 80.9 56.4 54.4 56.2 32.1 A7.8 7.8 0 0 1 71.8 31.9 C71.9 54.3 74.0 79.9 73.0 106.0 Q73.5 112.0 74 107 C74.6 83.7 76.2 61.9 75.6 41.9 A7.4 7.4 0 0 1 90.4 42.1 C91.0 62.1 93.0 86.8 90.0 110.0 Q90.5 117.0 91 112 C94.2 96.1 96.0 83.4 95.4 69.4 A6.6 6.6 0 0 1 108.6 70.6 C109.2 84.5 110.6 104.3 105.0 120.0 C110 132 110 152 106 168 C102 182 96 192 92 200 Z"/><path d="M44 182 C38 166 40 146 50 134" stroke-width="0.8" opacity="0.6" fill="none"/><path d="M48 128 C64 132 84 128 100 124 M54 142 C70 146 86 142 100 136" stroke-width="0.8" opacity="0.5" fill="none"/></g></g><g data-part="hand" class="bm-part" tabindex="0" role="button" aria-label="Hand"><g class="bm-skin" fill="#DDB08F" stroke="#C08E6C" stroke-width="4.00" transform="translate(165 172) scale(-0.25 -0.25) translate(-66 -200)"><path d="M40 200 C38 188 32 174 24 160 C12.7 149.2 8.5 123.9 3.5 111.9 A7.6 7.6 0 0 1 16.5 104.1 C21.6 116.1 30.8 118.0 40.0 130.0 C40 124 37 118 38 112 C34.4 89.0 36.3 64.1 36.4 44.3 A7.6 7.6 0 0 1 51.6 43.7 C51.4 63.5 53.8 84.9 55.0 108.0 Q55.5 113.0 56 107 C54.6 80.9 56.4 54.4 56.2 32.1 A7.8 7.8 0 0 1 71.8 31.9 C71.9 54.3 74.0 79.9 73.0 106.0 Q73.5 112.0 74 107 C74.6 83.7 76.2 61.9 75.6 41.9 A7.4 7.4 0 0 1 90.4 42.1 C91.0 62.1 93.0 86.8 90.0 110.0 Q90.5 117.0 91 112 C94.2 96.1 96.0 83.4 95.4 69.4 A6.6 6.6 0 0 1 108.6 70.6 C109.2 84.5 110.6 104.3 105.0 120.0 C110 132 110 152 106 168 C102 182 96 192 92 200 Z"/><path d="M44 182 C38 166 40 146 50 134" stroke-width="0.8" opacity="0.6" fill="none"/><path d="M48 128 C64 132 84 128 100 124 M54 142 C70 146 86 142 100 136" stroke-width="0.8" opacity="0.5" fill="none"/></g></g><g data-part="arm" class="bm-part" tabindex="0" role="button" aria-label="Arm"><path class="bm-skin" d="M56 104 C53 124 50 152 47.6 182 L62.4 182 C63 152 66 126 70 106 Z" fill="#DDB08F"/></g><g data-part="arm" class="bm-part" tabindex="0" role="button" aria-label="Arm"><path class="bm-skin" d="M 164 104 C 167 124 170 152 172.4 182 L 157.6 182 C 157 152 154 126 150 106 Z" fill="#DDB08F"/></g><g data-part="face" class="bm-part" tabindex="0" role="button" aria-label="Face"><path class="bm-skin" d="M102 48 C103 54 102 60 100 66 L120 66 C118 60 117 54 118 48 Z" fill="#DDB08F"/><g transform="translate(110 32) scale(0.56) translate(-100 -100)"><circle class="bm-skin" cx="100" cy="100" r="34" fill="#DDB08F"/><path d="M66 106 C60 72 80 56 102 56 C124 56 140 70 135 104 C132 90 126 80 116 76 C110 82 98 86 86 86 C78 88 72 94 70 106 Z" fill="#6B5A4E"/><path d="M66 100 C66 108 67 114 69 118 L72 117 C71 112 70 106 70 100 Z" fill="#6B5A4E"/><path d="M134 100 C134 108 133 114 131 118 L128 117 C129 112 130 106 130 100 Z" fill="#6B5A4E"/><circle cx="80" cy="112" r="6" fill="#DDA391" opacity="0.6"/><circle cx="120" cy="112" r="6" fill="#DDA391" opacity="0.6"/><circle cx="88" cy="102" r="3.6" fill="#5A5348"/><circle cx="112" cy="102" r="3.6" fill="#5A5348"/></g></g><g data-part="torso" class="bm-part" tabindex="0" role="button" aria-label="Torso, abdomen, upper legs"><path class="bm-cloth" d="M76 146 C98 143 122 143 144 146 C146 162 146 180 145 200 C135 203 122 203 112 200 C112 192 111 186 110 184 C109 186 108 192 108 200 C98 203 85 203 75 200 C74 180 74 162 76 146 Z" fill="#A9BAD6"/><path class="bm-cloth" d="M100 62 C92 64 82 66 74 70 C62 74 56 84 54 98 L52 110 C58 113 66 113 71 110 L73 100 C74 116 74 132 75 150 C88 154 100 155 110 155 C120 155 132 154 145 150 C146 132 146 116 147 100 L149 110 C154 113 162 113 168 110 L166 98 C164 84 158 74 146 70 C138 66 128 64 120 62 C116 68 104 68 100 62 Z" fill="#4F6FA0"/><path d="M98 61 C101 70 106 74 110 74 C114 74 119 70 122 61 C117 66 103 66 98 61 Z" fill="#DCE4F0"/></g><g data-part="lips" class="bm-part" tabindex="0" role="button" aria-label="Lips"><path d="M105.4 41.0 C108 44.4 112 44.4 114.6 41.0 C112 42.8 108 42.8 105.4 41.0 Z" fill="#5A5348"/></g></g></svg><p class="body-hint">Tap or press a body part</p></div>
+      <div class="body-wrap"><svg id="bodyMap" viewBox="0 0 220 344" preserveAspectRatio="xMidYMid meet" role="group" aria-label="A man seen from the front in a slate shirt and light shorts. Tap or press a body part."><defs><filter id="bmOutline" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="grow"/><feFlood flood-color="var(--color-coral-text)"/><feComposite in2="grow" operator="in" result="edge"/><feMerge><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g stroke-linecap="round" stroke-linejoin="round"><g data-part="foot" class="bm-part" tabindex="0" role="button" aria-label="Foot"><path class="bm-skin" d="M88 312 C83 320 80 329 83 334 C88 339 102 339 106 335 C108 329 105 320 102 312 Z" fill="var(--color-light-orange)"/></g><g data-part="foot" class="bm-part" tabindex="0" role="button" aria-label="Foot"><path class="bm-skin" d="M 132 312 C 137 320 140 329 137 334 C 132 339 118 339 114 335 C 112 329 115 320 118 312 Z" fill="var(--color-light-orange)"/></g><g data-part="leg" class="bm-part" tabindex="0" role="button" aria-label="Leg"><path class="bm-skin" d="M77 192 C78 214 82 232 84 252 C86 276 88 300 88.5 322 L101.5 322 C101 300 102 276 102 254 C104 232 107 214 108 194 Z" fill="var(--color-light-orange)"/></g><g data-part="leg" class="bm-part" tabindex="0" role="button" aria-label="Leg"><path class="bm-skin" d="M 143 192 C 142 214 138 232 136 252 C 134 276 132 300 131.5 322 L 118.5 322 C 119 300 118 276 118 254 C 116 232 113 214 112 194 Z" fill="var(--color-light-orange)"/></g><g data-part="hand" class="bm-part" tabindex="0" role="button" aria-label="Hand"><g class="bm-skin" fill="var(--color-light-orange)" stroke="var(--color-mid-orange-2)" stroke-width="4.00" transform="translate(55 172) scale(0.25 -0.25) translate(-66 -200)"><path d="M40 200 C38 188 32 174 24 160 C12.7 149.2 8.5 123.9 3.5 111.9 A7.6 7.6 0 0 1 16.5 104.1 C21.6 116.1 30.8 118.0 40.0 130.0 C40 124 37 118 38 112 C34.4 89.0 36.3 64.1 36.4 44.3 A7.6 7.6 0 0 1 51.6 43.7 C51.4 63.5 53.8 84.9 55.0 108.0 Q55.5 113.0 56 107 C54.6 80.9 56.4 54.4 56.2 32.1 A7.8 7.8 0 0 1 71.8 31.9 C71.9 54.3 74.0 79.9 73.0 106.0 Q73.5 112.0 74 107 C74.6 83.7 76.2 61.9 75.6 41.9 A7.4 7.4 0 0 1 90.4 42.1 C91.0 62.1 93.0 86.8 90.0 110.0 Q90.5 117.0 91 112 C94.2 96.1 96.0 83.4 95.4 69.4 A6.6 6.6 0 0 1 108.6 70.6 C109.2 84.5 110.6 104.3 105.0 120.0 C110 132 110 152 106 168 C102 182 96 192 92 200 Z"/><path d="M44 182 C38 166 40 146 50 134" stroke-width="0.8" opacity="0.6" fill="none"/><path d="M48 128 C64 132 84 128 100 124 M54 142 C70 146 86 142 100 136" stroke-width="0.8" opacity="0.5" fill="none"/></g></g><g data-part="hand" class="bm-part" tabindex="0" role="button" aria-label="Hand"><g class="bm-skin" fill="var(--color-light-orange)" stroke="var(--color-mid-orange-2)" stroke-width="4.00" transform="translate(165 172) scale(-0.25 -0.25) translate(-66 -200)"><path d="M40 200 C38 188 32 174 24 160 C12.7 149.2 8.5 123.9 3.5 111.9 A7.6 7.6 0 0 1 16.5 104.1 C21.6 116.1 30.8 118.0 40.0 130.0 C40 124 37 118 38 112 C34.4 89.0 36.3 64.1 36.4 44.3 A7.6 7.6 0 0 1 51.6 43.7 C51.4 63.5 53.8 84.9 55.0 108.0 Q55.5 113.0 56 107 C54.6 80.9 56.4 54.4 56.2 32.1 A7.8 7.8 0 0 1 71.8 31.9 C71.9 54.3 74.0 79.9 73.0 106.0 Q73.5 112.0 74 107 C74.6 83.7 76.2 61.9 75.6 41.9 A7.4 7.4 0 0 1 90.4 42.1 C91.0 62.1 93.0 86.8 90.0 110.0 Q90.5 117.0 91 112 C94.2 96.1 96.0 83.4 95.4 69.4 A6.6 6.6 0 0 1 108.6 70.6 C109.2 84.5 110.6 104.3 105.0 120.0 C110 132 110 152 106 168 C102 182 96 192 92 200 Z"/><path d="M44 182 C38 166 40 146 50 134" stroke-width="0.8" opacity="0.6" fill="none"/><path d="M48 128 C64 132 84 128 100 124 M54 142 C70 146 86 142 100 136" stroke-width="0.8" opacity="0.5" fill="none"/></g></g><g data-part="arm" class="bm-part" tabindex="0" role="button" aria-label="Arm"><path class="bm-skin" d="M56 104 C53 124 50 152 47.6 182 L62.4 182 C63 152 66 126 70 106 Z" fill="var(--color-light-orange)"/></g><g data-part="arm" class="bm-part" tabindex="0" role="button" aria-label="Arm"><path class="bm-skin" d="M 164 104 C 167 124 170 152 172.4 182 L 157.6 182 C 157 152 154 126 150 106 Z" fill="var(--color-light-orange)"/></g><g data-part="face" class="bm-part" tabindex="0" role="button" aria-label="Face"><path class="bm-skin" d="M102 48 C103 54 102 60 100 66 L120 66 C118 60 117 54 118 48 Z" fill="var(--color-light-orange)"/><g transform="translate(110 32) scale(0.56) translate(-100 -100)"><circle class="bm-skin" cx="100" cy="100" r="34" fill="var(--color-light-orange)"/><path d="M66 106 C60 72 80 56 102 56 C124 56 140 70 135 104 C132 90 126 80 116 76 C110 82 98 86 86 86 C78 88 72 94 70 106 Z" fill="var(--color-deep-orange)"/><path d="M66 100 C66 108 67 114 69 118 L72 117 C71 112 70 106 70 100 Z" fill="var(--color-deep-orange)"/><path d="M134 100 C134 108 133 114 131 118 L128 117 C129 112 130 106 130 100 Z" fill="var(--color-deep-orange)"/><circle cx="80" cy="112" r="6" fill="var(--color-coral-soft)" opacity="0.6"/><circle cx="120" cy="112" r="6" fill="var(--color-coral-soft)" opacity="0.6"/><circle cx="88" cy="102" r="3.6" fill="var(--color-ink-soft)"/><circle cx="112" cy="102" r="3.6" fill="var(--color-ink-soft)"/></g></g><g data-part="torso" class="bm-part" tabindex="0" role="button" aria-label="Torso, abdomen, upper legs"><path class="bm-cloth" d="M76 146 C98 143 122 143 144 146 C146 162 146 180 145 200 C135 203 122 203 112 200 C112 192 111 186 110 184 C109 186 108 192 108 200 C98 203 85 203 75 200 C74 180 74 162 76 146 Z" fill="var(--color-slate-soft)"/><path class="bm-cloth" d="M100 62 C92 64 82 66 74 70 C62 74 56 84 54 98 L52 110 C58 113 66 113 71 110 L73 100 C74 116 74 132 75 150 C88 154 100 155 110 155 C120 155 132 154 145 150 C146 132 146 116 147 100 L149 110 C154 113 162 113 168 110 L166 98 C164 84 158 74 146 70 C138 66 128 64 120 62 C116 68 104 68 100 62 Z" fill="var(--color-slate)"/><path d="M98 61 C101 70 106 74 110 74 C114 74 119 70 122 61 C117 66 103 66 98 61 Z" fill="var(--color-pale-blue)"/></g><g data-part="lips" class="bm-part" tabindex="0" role="button" aria-label="Lips"><path d="M105.4 41.0 C108 44.4 112 44.4 114.6 41.0 C112 42.8 108 42.8 105.4 41.0 Z" fill="var(--color-ink-soft)"/></g></g></svg><p class="body-hint">Tap or press a body part</p></div>
       <div>
-        <h4 id="partName" style="font-size:24px;margin-bottom:10px;">The Body</h4>
-        <p id="partInfo" style="color:var(--muted);font-size:14.5px;"><span class="t-a">Each body part takes up a slice of the sensory cortex. Parts packed with more touch receptors, like fingertips and lips, claim bigger slices.</span><span class="t-k">Each part of your body gets its own piece of your brain&rsquo;s touch map. Fingertips and lips have lots of touch sensors, so they get the biggest pieces.</span></p>
+        <h4 id="partName" style="font-size:1.5rem;margin-bottom:0.625rem;">The Body</h4>
+        <p id="partInfo" style="color:var(--muted);font-size:0.90625rem;"><span class="t-a">Each body part takes up a slice of the sensory cortex. Parts packed with more touch receptors, like fingertips and lips, claim bigger slices.</span><span class="t-k">Each part of your body gets its own piece of your brain&rsquo;s touch map. Fingertips and lips have lots of touch sensors, so they get the biggest pieces.</span></p>
         <div class="part-real-estate">
           <div class="label">Brain real estate</div>
           <div class="bar-track"><div id="partBar" class="bar-fill"></div></div>
-          <div id="partRank" style="font-size:12px;margin-top:6px;color:var(--muted);font-family:'Atkinson Hyperlegible Next',sans-serif;letter-spacing:0.5px;">Average</div>
+          <div id="partRank" style="font-size:0.75rem;margin-top:0.375rem;color:var(--muted);font-family:'Atkinson Hyperlegible Next',sans-serif;letter-spacing:0.03125rem;">Average</div>
         </div>
       </div>
     </div>
@@ -281,10 +299,10 @@
       </svg>
     </div>
     <ul class="art-key" id="placeKey" hidden>
-      <li><span class="key-line" style="--line:#8B9199"></span>Grey line: the path the rat ran</li>
-      <li><span class="key-dot key-dot--square" style="--dot:#FBF6EE"></span>Plain floor: not visited yet</li>
+      <li><span class="key-line" style="--line:var(--color-logo-silver)"></span>Grey line: the path the rat ran</li>
+      <li><span class="key-dot key-dot--square" style="--dot:var(--color-floor-cream)"></span>Plain floor: not visited yet</li>
       <li><span class="key-bar" aria-hidden="true"></span><span>Heat map: how often this cell&rsquo;s voltage spikes there <span class="key-ends">(left: rarely, right: often)</span></span></li>
-      <li><span class="key-ring" style="--line:#C1694F"></span>Dashed coral circle: the one spot where it fires</li>
+      <li><span class="key-ring" style="--line:var(--color-logo-coral)"></span>Dashed coral circle: the one spot where it fires</li>
     </ul>
     <div class="stage-controls">
       <button class="btn btn-primary btn-sm" id="placeStart">Start foraging</button>
@@ -330,10 +348,10 @@
       </svg>
     </div>
     <ul class="art-key" id="gridKey" hidden>
-      <li><span class="key-line" style="--line:#8B9199"></span>Grey line: the path the rat ran</li>
-      <li><span class="key-dot key-dot--square" style="--dot:#FBF6EE"></span>Plain floor: not visited yet</li>
+      <li><span class="key-line" style="--line:var(--color-logo-silver)"></span>Grey line: the path the rat ran</li>
+      <li><span class="key-dot key-dot--square" style="--dot:var(--color-floor-cream)"></span>Plain floor: not visited yet</li>
       <li><span class="key-bar" aria-hidden="true"></span><span>Heat map: how often this cell&rsquo;s voltage spikes there <span class="key-ends">(left: rarely, right: often)</span></span></li>
-      <li><span class="key-line key-line--dash" style="--line:#C1694F"></span>Dashed coral lines: the triangle pattern its hot spots follow (predicted where the rat has not been)</li>
+      <li><span class="key-line key-line--dash" style="--line:var(--color-logo-coral)"></span>Dashed coral lines: the triangle pattern its hot spots follow (predicted where the rat has not been)</li>
     </ul>
     <div class="stage-controls">
       <button class="btn btn-primary btn-sm" id="gridStart">Auto walk</button>
@@ -372,11 +390,11 @@
         </svg>
       </div>
       <ul class="art-key art-key--flow">
-        <li><span class="key-dot" style="--dot:#C9A84C"></span>Gold hair and coral shoulders: her, seen from above</li>
-        <li><span class="key-arrow" style="--line:#4F6FA0"></span>Slate arrow: the way she faces</li>
-        <li><span class="key-dot" style="--dot:#E2EBF5"></span>Pale blue: the window, the room&rsquo;s landmark</li>
+        <li><span class="key-dot" style="--dot:var(--color-logo-gold)"></span>Gold hair and coral shoulders: her, seen from above</li>
+        <li><span class="key-arrow" style="--line:var(--color-slate)"></span>Slate arrow: the way she faces</li>
+        <li><span class="key-dot" style="--dot:var(--color-pale-blue-3)"></span>Pale blue: the window, the room&rsquo;s landmark</li>
         <li><span class="key-bar" aria-hidden="true"></span><span>Heat ring: how often this cell spikes facing each way <span class="key-ends">(left: rarely, right: often)</span></span></li>
-        <li><span class="key-wedge" style="--line:#C1694F"></span>Dashed coral wedge: the directions where it fires</li>
+        <li><span class="key-wedge" style="--line:var(--color-logo-coral)"></span>Dashed coral wedge: the directions where it fires</li>
       </ul>
       <div class="stage-controls">
         <button class="btn btn-primary btn-sm" id="hdTurn">Turn a full circle</button>
@@ -400,7 +418,7 @@
         </svg>
       </div>
       <ul class="art-key art-key--flow">
-        <li><span class="key-line" style="--line:#9C7C26"></span>Gold line: one speed cell&rsquo;s voltage, recorded by a wire next to the cell</li>
+        <li><span class="key-line" style="--line:var(--color-gold-trace)"></span>Gold line: one speed cell&rsquo;s voltage, recorded by a wire next to the cell</li>
         <li><span class="key-spike" aria-hidden="true"></span>Each sharp dip and rise is one spike (widened to be seen)</li>
       </ul>
       <div class="stage-controls">
@@ -429,22 +447,22 @@
   <div class="grid grid-2">
     <div class="card green-card reveal">
       <div class="cell-badge">Where</div>
-      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><ellipse cx="24" cy="41" rx="11" ry="3.5" fill="#C7CBCF"/><g transform="translate(24,20) scale(1.45)"><path d="M0 -12 c-5 0 -8.5 3.6 -8.5 8.2 c0 6.4 8.5 14 8.5 14 s8.5 -7.6 8.5 -14 c0 -4.6 -3.5 -8.2 -8.5 -8.2 z" fill="#C1694F"/><circle cx="0" cy="-4" r="3" fill="#FFFFFF"/></g></svg></span><h4>Place Cells</h4>
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><ellipse cx="24" cy="41" rx="11" ry="3.5" fill="var(--color-silver-line)"/><g transform="translate(24,20) scale(1.45)"><path d="M0 -12 c-5 0 -8.5 3.6 -8.5 8.2 c0 6.4 8.5 14 8.5 14 s8.5 -7.6 8.5 -14 c0 -4.6 -3.5 -8.2 -8.5 -8.2 z" fill="var(--color-logo-coral)"/><circle cx="0" cy="-4" r="3" fill="var(--color-white)"/></g></svg></span><h4>Place Cells</h4>
       <p><span class="t-a">Hippocampus. Fire in single locations.</span><span class="t-k">They light up in one special spot.</span></p>
     </div>
     <div class="card green-card reveal">
       <div class="cell-badge">Map</div>
-      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M8 11 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="#C9A84C"/><path d="M19 11 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="#E3CD8E"/><path d="M30 11 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="#C9A84C"/><path d="M13.5 21 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="#E3CD8E"/><path d="M24.5 21 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="#C1694F"/><path d="M35.5 21 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="#E3CD8E"/><path d="M8 31 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="#C9A84C"/><path d="M19 31 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="#E3CD8E"/><path d="M30 31 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="#C9A84C"/></svg></span><h4>Grid Cells</h4>
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M8 11 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="var(--color-logo-gold)"/><path d="M19 11 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="var(--color-gold-soft)"/><path d="M30 11 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="var(--color-logo-gold)"/><path d="M13.5 21 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="var(--color-gold-soft)"/><path d="M24.5 21 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="var(--color-logo-coral)"/><path d="M35.5 21 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="var(--color-gold-soft)"/><path d="M8 31 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="var(--color-logo-gold)"/><path d="M19 31 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="var(--color-gold-soft)"/><path d="M30 31 l5 -3 l5 3 v6 l-5 3 l-5 -3 z" fill="var(--color-logo-gold)"/></svg></span><h4>Grid Cells</h4>
       <p><span class="t-a">Medial entorhinal cortex. Fire in hexagonal patterns.</span><span class="t-k">They light up in a honeycomb pattern.</span></p>
     </div>
     <div class="card green-card reveal">
       <div class="cell-badge">Which way</div>
-      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="18" fill="#C7CBCF"/><path d="M24 9 l5.5 15 h-11 z" fill="#C1694F"/><path d="M24 39 l5.5 -15 h-11 z" fill="#8B9199"/><circle cx="24" cy="24" r="2.6" fill="#FFFFFF"/></svg></span><h4>Head Direction Cells</h4>
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="18" fill="var(--color-silver-line)"/><path d="M24 9 l5.5 15 h-11 z" fill="var(--color-logo-coral)"/><path d="M24 39 l5.5 -15 h-11 z" fill="var(--color-logo-silver)"/><circle cx="24" cy="24" r="2.6" fill="var(--color-white)"/></svg></span><h4>Head Direction Cells</h4>
       <p><span class="t-a">Fire based on which direction your head points.</span><span class="t-k">They light up when your head points one way, like a compass.</span></p>
     </div>
     <div class="card green-card reveal">
       <div class="cell-badge">How fast</div>
-      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M8 33 a16 16 0 0 1 32 0" fill="none" stroke="#C7CBCF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 33 a16 16 0 0 1 9 -14.4" fill="none" stroke="#C9A84C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 33 l9 -10" fill="none" stroke="#C1694F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="33" r="3.6" fill="#C1694F"/></svg></span><h4>Speed Cells</h4>
+      <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M8 33 a16 16 0 0 1 32 0" fill="none" stroke="var(--color-silver-line)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 33 a16 16 0 0 1 9 -14.4" fill="none" stroke="var(--color-logo-gold)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 33 l9 -10" fill="none" stroke="var(--color-logo-coral)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="33" r="3.6" fill="var(--color-logo-coral)"/></svg></span><h4>Speed Cells</h4>
       <p><span class="t-a">Fire faster as you move faster.</span><span class="t-k">They fire faster when you move faster, like a speedometer.</span></p>
     </div>
   </div>
@@ -487,13 +505,22 @@
 </section>
 </main>
 <!-- ===== Site footer, with the exhibit list on top (styles: assets/bc-bootstrap.css, section 7) ===== -->
+<!-- Site footer. Used on every page. Exhibit pages add their exhibit list above these links. -->
 <footer class="site-footer bc-foot">
   <div class="container">
     <nav class="bc-foot-ex" aria-label="More exhibits"><a href="A_Brief_History_of_Inner_Space.html" aria-current="page">A Brief History of Inner Space</a><a href="reflex_arcs.html">Reflex Arcs</a><a href="waves_of_the_brain.html">Waves of the Brain</a><a href="chemistry_of_the_brain.html">Chemistry of the Brain</a><a href="../museum.html">All exhibits</a></nav>
     <nav class="bc-foot-nav footer-nav" aria-label="Footer">
-      <a href="../index.html">Home</a><a href="../museum.html">Museum</a><a href="../quiz.html">Quizzes</a><a href="../resources.html">Resources</a><a href="../teach.html">Teach</a><a href="../team.html">Team</a>
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../team.html">Team</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../museum.html" aria-current="page">Museum</a>
+      <a href="../teach.html">Teach</a>
+      <a href="../resources.html">Resources</a>
+      <a href="../sponsors.html">Sponsors</a>
+      <a href="../newsletter.html">Newsletter</a>
     </nav>
-    <div class="foot-brand-row"><a class="foot-brand" href="../index.html" aria-label="BrainsConnected: Home"><svg class="brand-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M20.0 41.0 Q27.4 42.5 28.3 35.0 Q29.3 27.5 36.7 29.0 Q44.0 30.5 45.0 23.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><path d="M45.0 23.0 Q39.3 26.8 44.7 31.0 Q50.0 35.2 44.3 39.0 Q38.7 42.8 44.0 47.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><path d="M20.0 41.0 Q22.9 46.4 28.0 43.0 Q33.1 39.6 36.0 45.0 Q38.9 50.4 44.0 47.0" fill="none" stroke="#C7CBCF" stroke-width="2.4" stroke-linecap="round"/><circle cx="19" cy="41" r="11" fill="#C1694F"/><circle cx="46" cy="22" r="8.5" fill="#C9A84C"/><circle cx="44" cy="48" r="6" fill="#8B9199"/></svg><span class="foot-word"><span class="foot-name"><span class="fb">Brains</span><span class="fc">Connected</span></span><span class="foot-tag">The Nexus for Consumer Neurotech Buyers</span></span></a></div>
+    <div class="foot-brand-row"><a class="foot-brand" href="../index.html" aria-label="BrainsConnected: Home"><svg class="brand-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M20.0 41.0 Q27.4 42.5 28.3 35.0 Q29.3 27.5 36.7 29.0 Q44.0 30.5 45.0 23.0" fill="none" stroke="var(--color-silver-line)" stroke-width="2.4" stroke-linecap="round"/><path d="M45.0 23.0 Q39.3 26.8 44.7 31.0 Q50.0 35.2 44.3 39.0 Q38.7 42.8 44.0 47.0" fill="none" stroke="var(--color-silver-line)" stroke-width="2.4" stroke-linecap="round"/><path d="M20.0 41.0 Q22.9 46.4 28.0 43.0 Q33.1 39.6 36.0 45.0 Q38.9 50.4 44.0 47.0" fill="none" stroke="var(--color-silver-line)" stroke-width="2.4" stroke-linecap="round"/><circle cx="19" cy="41" r="11" fill="var(--color-logo-coral)"/><circle cx="46" cy="22" r="8.5" fill="var(--color-logo-gold)"/><circle cx="44" cy="48" r="6" fill="var(--color-logo-silver)"/></svg><span class="foot-word"><span class="foot-name"><span class="fb">Brains</span><span class="fc">Connected</span></span><span class="foot-tag">The Nexus for Consumer Neurotech Buyers</span></span></a></div>
     <p class="foot-address">BrainsConnected, 461 Second St. #124, San Francisco, CA 94107 &middot; <a href="tel:+14155461259">415 546 1259</a></p>
     <div class="social-row"><a href="https://twitter.com/neurotechwriter" aria-label="X, formerly Twitter">X</a><a href="https://www.linkedin.com/company/neurotechreports/" aria-label="LinkedIn">in</a></div>
     <p class="fine">Follow @brainsconnected &middot; brainsconnected.com &middot; &copy; 2026 BrainsConnected. All rights reserved.</p>
@@ -506,6 +533,5 @@
 <script src="../assets/share.js"></script>
 <script src="../assets/bc-parts.js"></script>
 <script src="inner_space.js"></script>
-
 </body>
 </html>

@@ -1,0 +1,11 @@
+{
+  "name": "BrainsConnected",
+  "install": "[ ! -d '/agent/repos/brainsconnected-preview' ] || cd '/agent/repos/brainsconnected-preview' || exit $?\nif [ -f package.json ]; then npm ci; fi",
+  "start": "[ ! -d '/agent/repos/brainsconnected-preview' ] || cd '/agent/repos/brainsconnected-preview' || exit $?\nif [ -f package.json ]; then npm run build && exec npm run preview; fi",
+  "terminals": [
+    {
+      "name": "preview",
+      "command": "cd /agent/repos/brainsconnected-preview && sleep 8 && if curl -sf -o /dev/null http://127.0.0.1:4173/; then echo preview is at http://127.0.0.1:4173/; exec sleep infinity; else exec npm run preview; fi"
+    }
+  ]
+}
