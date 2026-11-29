@@ -19,8 +19,9 @@ footerNavClass: footer-nav
     5. Footer (shared with every page)
 
   Depends on: assets/fonts.css, assets/site.css (the "Join" and "Signup form" blocks), assets/bootstrap/ (Bootstrap 5.3: the menu, grid, buttons, cards, tabs, and pop up window), assets/bc-bootstrap.css (the brand theme for Bootstrap, with the shared header and footer styles), assets/site.js (opens a pop up window from the address),
-  assets/collect.js (saves answers to api/collect.php), assets/connect.js (draws the signup form, the follow links, and the events from its CONFIG).
-  Links in: the signup button in every header, the home page's newsletter button, welcome.html, connect.html (forwards here).
+  assets/connect.js (draws the follow links and the events from its CONFIG).
+  Links in: pages that still point at this address, and connect.html (forwards here).
+  Newsletter signup is the Kit list linked from the header button: https://brainsconnected.kit.com/c40ee1a7a9.
   Links out: none beyond the social profiles listed in assets/connect.js.
 
   Accuracy ledger:
@@ -39,7 +40,6 @@ footerNavClass: footer-nav
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js" defer></script>
-<script src="assets/collect.js" defer></script>
 <script src="assets/connect.js" defer></script>
 <!-- @footer-extra -->
 
@@ -58,8 +58,7 @@ footerNavClass: footer-nav
   </div>
 </section>
 
-<!-- ===== Sign up beside the four perks =====
-     The form is drawn by assets/connect.js (section 5) from CONFIG.signup; "join" is sent as its source. -->
+<!-- ===== Sign up beside the four perks. The button opens the Kit list, the same address as the header button. ===== -->
 <div class="container">
   <div class="join-layout-row row g-4 align-items-start">
 
@@ -67,9 +66,7 @@ footerNavClass: footer-nav
     <span class="connect-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44"><rect x="6" y="11" width="36" height="26" rx="6" fill="none" stroke="var(--color-ink-soft)" stroke-width="2.2"/><path d="M8 14 Q24 29 40 14" fill="none" stroke="var(--color-ink-soft)" stroke-width="2.2" stroke-linecap="round"/><circle cx="38" cy="12" r="5" fill="var(--color-coral-punch)"/></svg></span>
     <h2 id="signup-h">Sign Up for Our Free Newsletter</h2>
     <p>Consumer neurotech news and honest product guidance, written for the people who wear the devices.</p>
-    <div data-bc-signup="join">
-      <noscript><p>Turn on JavaScript to sign up.</p></noscript>
-    </div>
+    <a class="btn btn-primary btn-lg" href="https://brainsconnected.kit.com/c40ee1a7a9">Sign up for our free newsletter</a>
   </section></div>
 
   <!-- Perks: each tagged with the home page's stage, so its color is named in words -->
@@ -130,8 +127,8 @@ footerNavClass: footer-nav
         <li><span class="dot gold" aria-hidden="true"></span>The email newsletter</li>
         <li><span class="dot silver" aria-hidden="true"></span>Museum exhibits and educational content</li>
       </ul>
-      <p>To get the sponsor packet, sign up with Sponsor information ticked under your topics.</p>
-      <a class="btn btn-outline-primary" href="#signup" data-bc-topic="sponsor">Request sponsor information</a>
+      <p>To get the sponsor packet, sign up for the newsletter.</p>
+      <a class="btn btn-outline-primary" href="https://brainsconnected.kit.com/c40ee1a7a9">Request sponsor information</a>
     </section></div>
 
     <!-- Upcoming events: drawn from CONFIG.events, hidden automatically when none are upcoming -->
