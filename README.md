@@ -43,7 +43,7 @@ footerNavClass: footer-nav
 <!-- @after -->
 ```
 
-The menu is Home, About (Team), Discover (Quizzes, Museum, Teach), Resources, Sponsors, Newsletter. About is the menu label; Team is the page under it. Sponsors and Newsletter are placeholders until real copy exists. Resources is the existing `resources.html`.
+The menu is Home, About (Team), Discover (Quizzes, Museum, Teach), Resources, Sponsors, Newsletter, then a “Sign up for our free newsletter” button. About is the menu label; Team is the page under it. Newsletter and that button open the Kit list at https://brainsconnected.kit.com/c40ee1a7a9. Sponsors is a placeholder until real copy exists. Resources is the existing `resources.html`.
 
 ## Colors and type
 

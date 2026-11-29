@@ -216,7 +216,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
   letter-spacing: 0.04em;                    /* letters spaced 4% of the text size apart */
   text-transform: uppercase;
 }
-.site-header .navbar-nav { gap: 1.375rem; align-items: center; }   /* 1.375rem between menu items */
+.site-header .navbar-nav { gap: 1.375rem; align-items: center; flex-wrap: wrap; }   /* 1.375rem between menu items; the row wraps when the signup button does not fit */
 .site-header .nav-link {
   --bs-nav-link-padding-x: 0;                /* no side padding: the 1.375rem gap spaces the items */
   --bs-nav-link-padding-y: 0.25rem;              /* 0.25rem above and below each item */
