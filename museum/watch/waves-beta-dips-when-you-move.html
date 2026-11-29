@@ -56,7 +56,8 @@
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
     <li><a class="dropdown-item" href="../../index.html">Home</a></li>
-    <li><a class="dropdown-item" href="../../about.html">About</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><span class="dropdown-header">About</span></li>
     <li><a class="dropdown-item" href="../../team.html">Team</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><span class="dropdown-header">Discover</span></li>
@@ -71,8 +72,12 @@
 </div>
 <ul class="navbar-nav site-nav-row d-none d-lg-flex">
   <li class="nav-item"><a class="nav-link" href="../../index.html">Home</a></li>
-  <li class="nav-item"><a class="nav-link" href="../../about.html">About</a></li>
-  <li class="nav-item"><a class="nav-link" href="../../team.html">Team</a></li>
+  <li class="nav-item dropdown">
+    <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">About</button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="../../team.html">Team</a></li>
+    </ul>
+  </li>
   <li class="nav-item dropdown">
     <button class="nav-link dropdown-toggle is-current" type="button" data-bs-toggle="dropdown" aria-expanded="false">Discover</button>
     <ul class="dropdown-menu">
@@ -97,7 +102,6 @@
     
     <nav class="footer-nav" aria-label="Footer">
       <a href="../../index.html">Home</a>
-      <a href="../../about.html">About</a>
       <a href="../../team.html">Team</a>
       <a href="../../quiz.html">Quizzes</a>
       <a href="../../museum.html" aria-current="page">Museum</a>

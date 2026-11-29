@@ -295,7 +295,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 /* Discover in the menu row: looks like the other menu words, with a small arrow */
 .site-header .dropdown-toggle { background: none; border: 0; border-bottom: 0.125rem solid transparent; }
 .site-header .dropdown-toggle::after { margin-left: 0.375rem; vertical-align: 0.125rem; }   /* the arrow: 0.375rem after the word, raised 0.125rem */
-.site-header .dropdown-toggle.is-current { color: var(--color-coral-text); border-bottom-color: var(--color-logo-gold); }   /* on Museum or Teach pages: coral text, gold underline */
+.site-header .dropdown-toggle.is-current { color: var(--color-coral-text); border-bottom-color: var(--color-logo-gold); }   /* when this menu contains the current page: coral text, gold underline */
 .site-header .site-nav-row .dropdown-menu { --bs-dropdown-min-width: 12.5rem; margin-top: 0.625rem; }   /* Discover's menu: at least 12.5rem wide, 0.625rem below the word */
 @media (max-width: 40rem) {                  /* phones */
   .site-header { padding: 1rem 0 0.625rem; }

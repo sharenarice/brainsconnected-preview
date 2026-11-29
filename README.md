@@ -19,21 +19,21 @@ A static Node build is used instead of a template language such as Eleventy. Sev
 
 ## Add a page
 
-1. Copy `src/pages/about.html` to a new file under `src/pages/`. A file in a subfolder is served from that subfolder (`src/pages/museum/example.html` becomes `museum/example.html`).
-2. Set `id` in the `@meta` block to one of `home`, `about`, `team`, `quizzes`, `museum`, `teach`, `resources`, `sponsors`, or `newsletter`. That id marks the current item in the menu. Use `headerExtra: museum-header` on a museum exhibit.
+1. Copy `src/pages/newsletter.html` to a new file under `src/pages/`. A file in a subfolder is served from that subfolder (`src/pages/museum/example.html` becomes `museum/example.html`).
+2. Set `id` in the `@meta` block to one of `home`, `team`, `quizzes`, `museum`, `teach`, `resources`, `sponsors`, or `newsletter`. That id marks the current item in the menu. `team` also marks the About menu. Use `headerExtra: museum-header` on a museum exhibit.
 3. Put the page `<title>` and any extra stylesheets in `@head`, the visible page in `@content`, and page scripts in `@after`.
 4. Run `npm run build`. Open the new HTML file. The menu and footer update everywhere when you edit the include files, then rebuild.
 
 ```html
 <!-- @meta
-id: about
+id: newsletter
 bodyClass:
 headerExtra:
 footerClass: site-footer
 footerNavClass: footer-nav
 -->
 <!-- @head -->
-<title>About · BrainsConnected</title>
+<title>Newsletter · BrainsConnected</title>
 <link rel="stylesheet" href="assets/site.css">
 <!-- @footer-extra -->
 <!-- @content -->
@@ -43,7 +43,7 @@ footerNavClass: footer-nav
 <!-- @after -->
 ```
 
-The menu is Home, About, Team, Discover (Quizzes, Museum, Teach), Resources, Sponsors, Newsletter. About, Sponsors, and Newsletter are placeholders until real copy exists. Resources is the existing `resources.html`.
+The menu is Home, About (Team), Discover (Quizzes, Museum, Teach), Resources, Sponsors, Newsletter. About is the menu label; Team is the page under it. Sponsors and Newsletter are placeholders until real copy exists. Resources is the existing `resources.html`.
 
 ## Colors and type
 
