@@ -6,6 +6,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pagesDir = path.join(root, "src", "pages");
 const includesDir = path.join(root, "src", "_includes");
 const discoverIds = new Set(["quizzes", "museum", "teach"]);
+const aboutIds = new Set(["team"]);
 
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -74,6 +75,7 @@ function buildPage(rel, source, includes) {
     "@@FOOTER_NAV_CLASS@@": source.meta.footerNavClass || "footer-nav",
     "@@BODY_ATTRS@@": source.meta.bodyClass ? ` class="${source.meta.bodyClass}"` : "",
     "@@DISCOVER_CLASS@@": discoverIds.has(id) ? " is-current" : "",
+    "@@ABOUT_CLASS@@": aboutIds.has(id) ? " is-current" : "",
   };
   for (const [token, value] of Object.entries(tokens)) html = html.replaceAll(token, value);
   html = html.replace(/@@ARIA:([a-z]+)@@/g, (_, key) => (key === id ? ' aria-current="page"' : ""));

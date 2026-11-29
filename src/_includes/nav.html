@@ -6,7 +6,8 @@
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
     <li><a class="dropdown-item" href="@@ROOT@@index.html"@@ARIA:home@@>Home</a></li>
-    <li><a class="dropdown-item" href="@@ROOT@@about.html"@@ARIA:about@@>About</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><span class="dropdown-header">About</span></li>
     <li><a class="dropdown-item" href="@@ROOT@@team.html"@@ARIA:team@@>Team</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><span class="dropdown-header">Discover</span></li>
@@ -21,8 +22,12 @@
 </div>
 <ul class="navbar-nav site-nav-row d-none d-lg-flex">
   <li class="nav-item"><a class="nav-link" href="@@ROOT@@index.html"@@ARIA:home@@>Home</a></li>
-  <li class="nav-item"><a class="nav-link" href="@@ROOT@@about.html"@@ARIA:about@@>About</a></li>
-  <li class="nav-item"><a class="nav-link" href="@@ROOT@@team.html"@@ARIA:team@@>Team</a></li>
+  <li class="nav-item dropdown">
+    <button class="nav-link dropdown-toggle@@ABOUT_CLASS@@" type="button" data-bs-toggle="dropdown" aria-expanded="false">About</button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="@@ROOT@@team.html"@@ARIA:team@@>Team</a></li>
+    </ul>
+  </li>
   <li class="nav-item dropdown">
     <button class="nav-link dropdown-toggle@@DISCOVER_CLASS@@" type="button" data-bs-toggle="dropdown" aria-expanded="false">Discover</button>
     <ul class="dropdown-menu">

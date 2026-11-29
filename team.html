@@ -29,7 +29,7 @@
 
   Files this page uses: assets/fonts.css (fonts), assets/bootstrap/ (Bootstrap 5.3: the menu, grid, buttons, cards, tabs, and pop up window), assets/bc-bootstrap.css (the brand theme for Bootstrap, with the shared header and footer styles),
   assets/site.css (page parts), assets/site.js (opens a pop up window from the address).
-  Header and footer are copied on every page (Bootstrap navbar and footer): change the menu on all pages together (see README-for-Jim.txt).
+  The shared header, menu, and footer come from src/_includes/. Edit those files, then run npm run build.
 -->
 <meta name="author" content="BrainsConnected">
 <title>Team · BrainsConnected</title>
@@ -69,7 +69,8 @@
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
     <li><a class="dropdown-item" href="index.html">Home</a></li>
-    <li><a class="dropdown-item" href="about.html">About</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><span class="dropdown-header">About</span></li>
     <li><a class="dropdown-item" href="team.html" aria-current="page">Team</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><span class="dropdown-header">Discover</span></li>
@@ -84,8 +85,12 @@
 </div>
 <ul class="navbar-nav site-nav-row d-none d-lg-flex">
   <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-  <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-  <li class="nav-item"><a class="nav-link" href="team.html" aria-current="page">Team</a></li>
+  <li class="nav-item dropdown">
+    <button class="nav-link dropdown-toggle is-current" type="button" data-bs-toggle="dropdown" aria-expanded="false">About</button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="team.html" aria-current="page">Team</a></li>
+    </ul>
+  </li>
   <li class="nav-item dropdown">
     <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Discover</button>
     <ul class="dropdown-menu">
@@ -187,7 +192,6 @@
     
     <nav class="footer-nav" aria-label="Footer">
       <a href="index.html">Home</a>
-      <a href="about.html">About</a>
       <a href="team.html" aria-current="page">Team</a>
       <a href="quiz.html">Quizzes</a>
       <a href="museum.html">Museum</a>
