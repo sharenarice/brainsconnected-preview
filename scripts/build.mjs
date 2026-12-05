@@ -95,7 +95,20 @@ if (!files.length) {
 }
 for (const file of files) {
   const rel = path.relative(pagesDir, file).split(path.sep).join("/");
-  const source = parseSource(await readFile(file, "utf8"));
+  const raw = await readFile(file, "utf8");
+  // The December 5 homepage is a complete saved document. Copy it through so
+  // the shared layout cannot replace that page on the next build.
+  if (rel === "index.html") {
+    if (!/^\s*<!DOCTYPE html>/i.test(raw)) {
+      throw new Error("src/pages/index.html must be the full homepage document");
+    }
+    const out = path.join(root, rel);
+    await mkdir(path.dirname(out), { recursive: true });
+    await writeFile(out, raw);
+    console.log("copied", rel);
+    continue;
+  }
+  const source = parseSource(raw);
   const html = buildPage(rel, source, includes);
   const out = path.join(root, rel);
   await mkdir(path.dirname(out), { recursive: true });

@@ -9,6 +9,9 @@ const skipDir = new Set(["node_modules", ".git", "assets/bootstrap"]);
 const allow = new Set([
   "assets/colors.css",
   "favicon.svg",
+  // Saved December 5 homepage. Its colors stay as written on that page.
+  "index.html",
+  "src/pages/index.html",
 ]);
 
 async function walk(dir, relBase = "") {
@@ -39,4 +42,4 @@ if (hits.length) {
   for (const hit of hits) console.error(`  ${hit.rel}: hex ${hit.hex}, rgb ${hit.rgb}, sample ${hit.sample}`);
   process.exit(1);
 }
-console.log("Color check passed. Raw hex and rgb colors are only in assets/colors.css (favicon.svg is the icon file).");
+console.log("Color check passed. Raw hex and rgb colors are only in assets/colors.css, favicon.svg, and the saved homepage.");
